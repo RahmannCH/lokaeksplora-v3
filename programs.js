@@ -1,0 +1,443 @@
+export const programs=[
+  {
+    "id": 1,
+    "unit": "Pengurus Inti",
+    "field": "Umum",
+    "name": "OPREC Kabinet Loka Eksplora",
+    "desc": "Rekrutmen terbuka calon pengurus, wawancara, dan pengumuman hasil seleksi.",
+    "status": "Sudah terjadwal",
+    "when": "5 Jan – 5 Feb 2027"
+  },
+  {
+    "id": 2,
+    "unit": "Pengurus Inti",
+    "field": "Umum",
+    "name": "Musyawarah Kerja (MUKER)",
+    "desc": "Musyawarah kerja sekaligus peresmian atau pelantikan pengurus baru. Tanggalnya masih berupa opsi.",
+    "status": "Opsi tanggal, belum pasti",
+    "when": "27–28 Feb/27–28 Mar/3–4 Apr 2027"
+  },
+  {
+    "id": 3,
+    "unit": "Wakil Ketua",
+    "field": "ICRC",
+    "name": "Internal Connections and Resource Control (ICRC)",
+    "desc": "Mengelola sumber daya manusia serta memantau koneksi dan kinerja pengurus.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 4,
+    "unit": "Wakil Ketua",
+    "field": "Umum",
+    "name": "Kalender HIMAKOM",
+    "desc": "Mengatur, mengelola, dan merincikan jadwal HIMAKOM sepanjang 2027.",
+    "status": "Berjalan sepanjang 2027",
+    "when": "Sepanjang 2027"
+  },
+  {
+    "id": 5,
+    "unit": "Sekretaris Umum",
+    "field": "Tugas tertulis",
+    "name": "Pencatatan Administratif (Surat Menyurat)",
+    "desc": "Mencatat administrasi surat-menyurat HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 6,
+    "unit": "Sekretaris Umum",
+    "field": "Tugas tertulis",
+    "name": "Pengelolaan dan Pemeliharaan Sekretariat",
+    "desc": "Mengelola dan memelihara sekretariat HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 7,
+    "unit": "Sekretaris Umum",
+    "field": "Tugas tertulis",
+    "name": "Basis Data Anggota HIMAKOM",
+    "desc": "Mendata dan mengelola basis data anggota HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 8,
+    "unit": "Sekretaris Umum",
+    "field": "Pendampingan",
+    "name": "Pengawasan Sekretaris Kegiatan",
+    "desc": "Mengawasi dan mengarahkan sekretaris pada kegiatan HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 9,
+    "unit": "Bendahara Umum",
+    "field": "Umum",
+    "name": "Iuran HIMAKOM",
+    "desc": "Mengelola iuran pengurus dan anggota HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 10,
+    "unit": "Bendahara Umum",
+    "field": "Umum",
+    "name": "Pencatatan dan Transparansi Keuangan",
+    "desc": "Mencatat keuangan HIMAKOM dan menyampaikannya secara terbuka.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 11,
+    "unit": "Bendahara Umum",
+    "field": "Umum",
+    "name": "Pengawasan Aliran Dana Program Kerja",
+    "desc": "Memegang dan mengawasi aliran dana pada program kerja.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 12,
+    "unit": "Bendahara Umum",
+    "field": "Pendampingan",
+    "name": "Pengawasan Bendahara Kegiatan",
+    "desc": "Mengawasi dan mengarahkan bendahara pada kegiatan HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 13,
+    "unit": "HR",
+    "field": "Relasi Eksternal",
+    "name": "HIMAKOM Visit",
+    "desc": "Menjalin silaturahmi melalui kunjungan ke organisasi mahasiswa, instansi, dan mitra eksternal.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 14,
+    "unit": "HR",
+    "field": "Relasi Eksternal",
+    "name": "ORMAWA Visit",
+    "desc": "Mengunjungi organisasi mahasiswa lain sebagai bagian dari HIMAKOM Visit.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 15,
+    "unit": "HR",
+    "field": "Relasi Eksternal",
+    "name": "Company Visit",
+    "desc": "Mengunjungi perusahaan atau instansi sebagai bagian dari HIMAKOM Visit.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 16,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "HIMAKOM Partnership",
+    "desc": "Membangun kerja sama dengan mitra yang mendukung program kerja HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 17,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "HIMAKOM Business",
+    "desc": "Mendata dan mendukung mahasiswa Ilmu Komputer yang memiliki usaha.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 18,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "Code Commerce",
+    "desc": "Mempromosikan dan mengembangkan usaha warga HIMAKOM melalui platform digital.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 19,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "Merchandise HIMAKOM",
+    "desc": "Menyiapkan cenderamata HIMAKOM, misalnya gantungan kunci, stiker, kipas, kantong kecil, PDH, dan KTA.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 20,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "Pendataan Bisnis Mahasiswa Ilkom",
+    "desc": "Mendata usaha mahasiswa Ilmu Komputer sebagai bagian dari HIMAKOM Business.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 21,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "Penyewaan Barang Inventaris",
+    "desc": "Mengelola penyewaan barang inventaris HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 22,
+    "unit": "HR",
+    "field": "Bisnis dan Kerja Sama",
+    "name": "Danusan",
+    "desc": "Berjualan pada acara atau program kerja untuk menambah dana usaha.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 23,
+    "unit": "PSDM",
+    "field": "Pengembangan",
+    "name": "LKMM Pra Dasar",
+    "desc": "Latihan Kepemimpinan Manajemen Mahasiswa Pra Dasar dari program studi: audiensi, dua sesi dalam ruangan, dan satu sesi luar ruangan.",
+    "status": "Sudah terjadwal",
+    "when": "21, 28 Agu dan 11, 25–26 Sep 2027"
+  },
+  {
+    "id": 24,
+    "unit": "PSDM",
+    "field": "Pengembangan",
+    "name": "PKKMB",
+    "desc": "Pengenalan Kehidupan Kampus bagi Mahasiswa Baru.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 25,
+    "unit": "PSDM",
+    "field": "Pengembangan",
+    "name": "Training Organization",
+    "desc": "Pelatihan organisasi bagi pengurus HIMAKOM.",
+    "status": "Sudah terjadwal",
+    "when": "24–25 April 2027"
+  },
+  {
+    "id": 26,
+    "unit": "PSDM",
+    "field": "Pemberdayaan",
+    "name": "Suporteran",
+    "desc": "Memberi dukungan kepada warga HIMAKOM yang mengikuti kegiatan.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 27,
+    "unit": "PSDM",
+    "field": "Pemberdayaan",
+    "name": "Pemetaan Kader",
+    "desc": "Memetakan kader HIMAKOM untuk pembinaan dan regenerasi.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 28,
+    "unit": "PSDM",
+    "field": "Pemberdayaan",
+    "name": "Apresiasi Staf dan Wisudawan",
+    "desc": "Memberi apresiasi kepada staf dan wisudawan.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 29,
+    "unit": "PSDM",
+    "field": "Pemberdayaan",
+    "name": "Forum Angkatan",
+    "desc": "Mengadakan forum angkatan untuk menyiapkan kegiatan bersama.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 30,
+    "unit": "ORSE",
+    "field": "Umum",
+    "name": "Pekan Minat Bakat",
+    "desc": "Mengadakan pekan pengembangan minat dan bakat warga HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 31,
+    "unit": "ORSE",
+    "field": "Olahraga",
+    "name": "Latrut Olahraga",
+    "desc": "Latihan rutin bulu tangkis, voli, tenis meja, basket, dan futsal.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 32,
+    "unit": "ORSE",
+    "field": "Olahraga",
+    "name": "Fun Run",
+    "desc": "Lari sore rutin satu sampai dua kali seminggu.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 33,
+    "unit": "ORSE",
+    "field": "Kesenian",
+    "name": "Latrut Tari dan Olahraga Elektronik",
+    "desc": "Latihan rutin tari dan olahraga elektronik (esport).",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 34,
+    "unit": "ORSE",
+    "field": "Kesenian",
+    "name": "Info Konser dan Seni Budaya",
+    "desc": "Menyampaikan informasi konser dan kegiatan seni budaya lainnya.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 35,
+    "unit": "SOSMA",
+    "field": "Pengabdian Masyarakat",
+    "name": "Pijar HIMAKOM",
+    "desc": "Mencari desa untuk menerapkan teknologi informasi. Kegiatan dapat menginap beberapa hari bila memungkinkan, dan laporannya disusun sebagai satu rangkaian.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 36,
+    "unit": "SOSMA",
+    "field": "Aksi Sosial",
+    "name": "Rohani",
+    "desc": "Mengadakan kegiatan hari besar keagamaan, ayat mingguan atau bulanan, dan kunjungan ke tempat ibadah bila memungkinkan.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 37,
+    "unit": "SOSMA",
+    "field": "Aksi Sosial",
+    "name": "HIMAKOM Peduli",
+    "desc": "Mengadakan kegiatan berbagi, donasi terbuka, dan kepedulian sosial lainnya.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 38,
+    "unit": "KOMINFO",
+    "field": "Umum",
+    "name": "Fun Post IG",
+    "desc": "Membuat unggahan hiburan di Instagram dengan materi dari setiap departemen.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 39,
+    "unit": "KOMINFO",
+    "field": "Umum",
+    "name": "Post Info Lomba dan Beasiswa",
+    "desc": "Mempublikasikan informasi lomba dan beasiswa bersama PADI.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 40,
+    "unit": "KOMINFO",
+    "field": "Umum",
+    "name": "Feeds Activity Recap",
+    "desc": "Membuat laporan langsung, video rangkuman, dan rekap kegiatan di Instagram.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 41,
+    "unit": "KOMINFO",
+    "field": "Umum",
+    "name": "Tech Pedia",
+    "desc": "Membuat konten teknologi informasi di Instagram.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 42,
+    "unit": "KOMINFO",
+    "field": "Umum",
+    "name": "Struktural Kabinet",
+    "desc": "Mempublikasikan struktur kabinet dan logo setiap departemen.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 43,
+    "unit": "KOMINFO",
+    "field": "Umum",
+    "name": "Appreciation Hima Prestasi dan Organisasi",
+    "desc": "Memberi apresiasi atas prestasi dan kontribusi organisasi bersama PSDM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 44,
+    "unit": "HARMONI",
+    "field": "Umum",
+    "name": "Imagine Week of HIMAKOM",
+    "desc": "Rangkaian acara Cosmyc dan Mirai dalam Imagine Week of HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 45,
+    "unit": "HARMONI",
+    "field": "Umum",
+    "name": "Rakat Keluarga HIMAKOM",
+    "desc": "Mempererat kebersamaan keluarga HIMAKOM, antara lain melalui potong tumpeng.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 46,
+    "unit": "PADI",
+    "field": "Umum",
+    "name": "HIMAKOM Tech Club",
+    "desc": "Kelompok minat teknologi bidang web, Internet of Things (IoT), keamanan siber, dan laboratorium.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 47,
+    "unit": "PADI",
+    "field": "Umum",
+    "name": "HIMAKOM Cendekia",
+    "desc": "Menyampaikan informasi lomba dan beasiswa, mengadakan responsi, dan mendampingi kompetisi PKM, P2MW, serta Satria Data.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 48,
+    "unit": "PADI",
+    "field": "Umum",
+    "name": "Borneo Youth Tech Competition (BYTECOMP)",
+    "desc": "Mengadakan kompetisi teknologi bagi pemuda Borneo.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  },
+  {
+    "id": 49,
+    "unit": "PADI",
+    "field": "Umum",
+    "name": "Kalender Akademik",
+    "desc": "Menyusun kalender akademik untuk warga HIMAKOM.",
+    "status": "Belum dijadwalkan",
+    "when": "—"
+  }
+]
