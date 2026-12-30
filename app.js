@@ -266,7 +266,7 @@ function datePanel() {
       'Opsi, belum ditetapkan',
       'Tanggal alternatif. Tiga opsi Musyawarah Kerja (MUKER) adalah satu kegiatan, bukan tiga kegiatan.',
     ],
-    ['postponed','Ditunda', pub.some((e) => e.status === 'Ditunda') ? 'Kegiatan ditunda tetap tampil berlabel dan tidak masuk agenda terdekat.' : 'Belum ada kegiatan ditunda saat ini. Bila ada, kegiatan itu tetap tampil berlabel dan tidak masuk agenda terdekat.'],
+    ...(pub.some((e) => e.status === 'Ditunda') ? [['postponed','Ditunda','Kegiatan ditunda tetap tampil berlabel dan tidak masuk agenda terdekat.']] : []),
   ]
   return (
     '<aside class="card datepanel" aria-label="Cara membaca tanggal"><h3>Cara membaca tanggal</h3><ul>' +
@@ -320,7 +320,7 @@ function agenda(home = false) {
             ['all', 'Semua'],
             ['terjadwal', 'Terjadwal (rencana)'],
             ['pilihan', 'Opsi'],
-            ['ditunda', 'Ditunda'],
+            ...(pub.some((e) => e.status === 'Ditunda') ? [['ditunda', 'Ditunda']] : []),
           ],
           filter,
         ) +
@@ -359,7 +359,7 @@ function home() {
       .filter(Boolean)
       .map(progCard)
       .join('') +
-    '</div></div></section><section class="wrap section bar homefoot"><div><h2>Kanal aspirasi belum dibuka</h2><p>Pengiriman aspirasi resmi belum dibuka. Tanggal pembukaannya belum diumumkan. Formulir di situs ini hanya simulasi pengisian dan tidak mengirim pesan ke pengurus.</p></div>' +
+    '</div></div></section><section class="wrap section bar homefoot"><div><h2>Kanal aspirasi belum dibuka</h2><p>Tanggal pembukaannya belum diumumkan. Formulir di situs ini hanya simulasi pengisian dan tidak mengirim pesan ke pengurus.</p></div>' +
     link('bantuan', 'Baca penjelasan di Bantuan', 'messages-square', 'btn alt') +
     '</section>'
   )
@@ -453,7 +453,7 @@ const matches = (p, q) => {
   return wordMatch(
     [
       p.name,
-      'himakom 2027',
+      '',
       p.desc,
       p.status,
       pub.filter((e) => e.pid === p.id).map((e) => (e.cat || '') + ' ' + e.name).join(' '),
@@ -496,7 +496,7 @@ function progResults() {
     a.length +
     ' dari ' +
     progs.length +
-    ' entri. Label status tampil apa adanya, termasuk Belum dijadwalkan.</p>' +
+    ' entri.</p>' +
     (term||category||status||onlySaved ? btn('clear', 'Atur ulang', 'rotate-ccw', 'txt') : '') +
     '</div>' +
     (groups
@@ -524,7 +524,7 @@ function directory() {
       '49 program dan tanggung jawab, berkelompok per departemen dan pengurus inti. 44 belum dijadwalkan, artinya tanggalnya belum dikunci, pelaksanaannya belum dipastikan.',
     ) +
     '<h2 class="sr-only">Daftar program</h2><div class="filters program-filters"><div class="field grow"><span>Cari program</span>' +
-    search('find', 'Contoh: lomba, tari, teknologi', 'Cari program') +
+    search('find', 'Contoh: lomba, tari', 'Cari program') +
     '</div><label class="field"><span>Departemen dan pengurus inti</span><select id="unit">' +
     opt([['', 'Semua'], ...units.map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])], category) +
     '</select></label><label class="field"><span>Status jadwal</span><select id="status">' +
@@ -677,7 +677,7 @@ function help() {
     title('Pratinjau · Pertanyaan dan simulasi', 'Bantuan dan simulasi aspirasi') +
     '<div class="split"><div>' +
     faq.map(([q, a]) => fold(q, esc(a))).join('') +
-    '</div><aside class="card" aria-label="Simulasi aspirasi"><h3>Simulasi aspirasi</h3><p>Pratinjau. Formulir ini tidak mengirim data ke pengurus dan tidak menyimpan identitas. Gunakan data contoh.</p>' +
+    '</div><aside class="card" aria-label="Simulasi aspirasi"><h2>Simulasi aspirasi</h2><p>Pratinjau. Formulir ini tidak mengirim data ke pengurus dan tidak menyimpan identitas. Gunakan data contoh.</p>' +
     link('aspirasi', 'Coba formulir simulasi', 'messages-square', 'btn alt') +
     '</aside></div>'
   )
@@ -873,7 +873,7 @@ function program(id) {
       (['HARMONI', 'PADI'].includes(p.unit)
         ? '<span class="small">Kepanjangan nama menunggu pengesahan</span>'
         : '') +
-      (isException(p) ? badge(progStatus(p), statusClass(progStatus(p))) : '') +
+      badge(progStatus(p), statusClass(progStatus(p))) +
       '</div><p>' +
       esc(p.desc) +
       '</p>' +
@@ -1348,7 +1348,7 @@ $('#header').addEventListener('focusout', (e) => {
   if (document.body.classList.contains('menu') && !$('#header').contains(e.relatedTarget)) closeMenu()
 })
 let lastDrawHash='',lastDrawAt=0
-function drawOnce(){const h=location.hash,t=Date.now();if(h===lastDrawHash&&t-lastDrawAt<80)return;lastDrawHash=h;lastDrawAt=t;draw()}
+function drawOnce(){const h=location.hash,t=Date.now();if(t-lastDrawAt<80&&(h===lastDrawHash||h==='#bantuan'||h==='#agenda'))return;lastDrawHash=h;lastDrawAt=t;draw()}
 window.addEventListener('hashchange', drawOnce)
 window.addEventListener('popstate', drawOnce)
 window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled', scrollY > 8), {
