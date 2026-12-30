@@ -88,28 +88,33 @@ export function conflicts(e, events) {
       return tags.length ? [{ o, tags }] : []
     })
 }
-export function ics(e) {
-  if (!isPublic(e) || e.option || e.status === 'Ditunda' || e.end < wita())
+export function ics(input) {
+  const list = Array.isArray(input) ? input : [input]
+  if (!list.length || list.some((e) => !isPublic(e) || e.option || e.status === 'Ditunda' || e.end < wita()))
     throw Error('Jadwal belum terjadwal')
   const clean = (s) =>
     s
       .replace(/\\/g, '\\\\')
       .replace(/\r?\n/g, '\\n')
       .replace(/[,;]/g, (c) => '\\' + c)
-  const rows = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//HIMAKOM//Loka Eksplora//ID',
+  const eventRows = (e) => [
     'BEGIN:VEVENT',
     'UID:loka-2027-' + e.id + '@himakom.invalid',
     'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''),
     'DTSTART;VALUE=DATE:' + e.start.replaceAll('-', ''),
     'DTEND;VALUE=DATE:' + plusOne(e.end).replaceAll('-', ''),
     'SUMMARY:' + clean('[Pratinjau rencana] ' + e.name),
-    'LOCATION:' + clean(!e.room || e.room === 'Belum dikonfirmasi' ? 'Belum ditentukan' : e.room),
-    'DESCRIPTION:Pratinjau rencana HIMAKOM 2027, belum pengumuman resmi. Tanggal, jam, dan tempat dapat berubah. Periksa pengumuman resmi sebelum membuat komitmen.',
+    'LOCATION:' + clean(!e.room || ['belum dikonfirmasi','belum ditentukan'].includes(e.room.trim().toLowerCase()) ? 'Belum ditentukan' : e.room),
+    'DESCRIPTION:' + clean('Pratinjau rencana HIMAKOM 2027, belum pengumuman resmi. Unit: ' + (e.unit||'') + '. Jam belum ditentukan. Tanggal dan tempat dapat berubah. Periksa pengumuman resmi sebelum membuat komitmen.'),
     'STATUS:TENTATIVE',
+    'TRANSP:TRANSPARENT',
     'END:VEVENT',
+  ]
+  const rows = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//HIMAKOM//Loka Eksplora//ID',
+    ...list.flatMap(eventRows),
     'END:VCALENDAR',
     '',
   ]

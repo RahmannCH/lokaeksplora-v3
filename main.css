@@ -1780,3 +1780,102 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 
 /* v24 */
 @media(max-width:340px){.filters select{padding-inline:10px 28px}.hero .actions a:last-child{background:rgba(5,24,60,.72);padding-inline:12px;border-radius:8px}}
+
+/* v25 visualisasi fungsional + mobile */
+.roles{white-space:pre-line}
+.yearstrip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:16px 0 4px}
+.monthcell{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 2px;border:1px solid var(--line,#d7dee9);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.monthcell b{font-size:.78rem}.monthcell small{font-size:.75rem;opacity:.75}
+.monthcell .monthbar{display:block;width:70%;min-height:6px;border-radius:4px 4px 0 0;background:var(--accent,#1456c8)}
+.monthcell.zero .monthbar{background:var(--line,#d7dee9)}
+.monthcell.active{outline:2px solid var(--accent,#1456c8);outline-offset:1px}
+.statusbar{display:flex;gap:4px;margin:14px 0}
+.statusseg{min-height:52px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 10px;border:1px solid var(--line,#d7dee9);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit;text-align:left;min-width:0}
+.statusseg b{font-size:1.05rem}.statusseg span{font-size:.72rem;line-height:1.25;overflow:hidden}
+.statusseg.active{outline:2px solid var(--accent,#1456c8);outline-offset:1px}
+.fx1{flex:1}
+.fx2{flex:2}
+.fx3{flex:3}
+.fx4{flex:4}
+.fx5{flex:5}
+.fx6{flex:6}
+.fx7{flex:7}
+.fx8{flex:8}
+.fx9{flex:9}
+.fx10{flex:10}
+.fx11{flex:11}
+.fx12{flex:12}
+.fx13{flex:13}
+.fx14{flex:14}
+.fx15{flex:15}
+.fx16{flex:16}
+.fx17{flex:17}
+.fx18{flex:18}
+.fx19{flex:19}
+.fx20{flex:20}
+.fx21{flex:21}
+.fx22{flex:22}
+.fx23{flex:23}
+.fx24{flex:24}
+.fx25{flex:25}
+.fx26{flex:26}
+.fx27{flex:27}
+.fx28{flex:28}
+.fx29{flex:29}
+.fx30{flex:30}
+.fx31{flex:31}
+.fx32{flex:32}
+.fx33{flex:33}
+.fx34{flex:34}
+.fx35{flex:35}
+.fx36{flex:36}
+.fx37{flex:37}
+.fx38{flex:38}
+.fx39{flex:39}
+.fx40{flex:40}
+.fx41{flex:41}
+.fx42{flex:42}
+.fx43{flex:43}
+.fx44{flex:44}
+.fx45{flex:45}
+.fx46{flex:46}
+.fx47{flex:47}
+.fx48{flex:48}
+.fx49{flex:49}
+.mh6{height:6px}
+.mh7{height:7px}
+.mh8{height:8px}
+.mh9{height:9px}
+.mh10{height:10px}
+.mh11{height:11px}
+.mh12{height:12px}
+.mh13{height:13px}
+.mh14{height:14px}
+.mh15{height:15px}
+.mh16{height:16px}
+.mh17{height:17px}
+.mh18{height:18px}
+.mh19{height:19px}
+.mh20{height:20px}
+.mh21{height:21px}
+.mh22{height:22px}
+.mh23{height:23px}
+.mh24{height:24px}
+.mh25{height:25px}
+.mh26{height:26px}
+.mh27{height:27px}
+.mh28{height:28px}
+.mh29{height:29px}
+.mh30{height:30px}
+.mh31{height:31px}
+.mh32{height:32px}
+
+@media(max-width:760px){.hero .actions .txt{background:rgba(5,24,60,.78);color:#fff;padding-inline:14px;border-radius:8px}}
+@media(max-width:480px){.program-filters,.agenda-filters{grid-template-columns:1fr!important}.statusbar{flex-wrap:wrap}.statusseg{flex:1 1 40%!important}.yearstrip{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:340px){.agenda-cal{padding-inline:0!important}.cal{padding-inline:5px!important}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none!important}}
+@media(forced-colors:active){select{appearance:auto}.txt{text-decoration:underline}.toast{border:1px solid CanvasText}.monthcell,.statusseg{border:1px solid CanvasText}.monthcell.active,.statusseg.active{outline:2px solid Highlight}}
+@media print{:root{color-scheme:light}}
+
+.progrow{grid-template-columns:1fr auto!important}
+@media(max-width:760px){.progrow{grid-template-columns:minmax(0,1fr)!important}.progmeta{grid-column:1!important;justify-content:flex-start}}

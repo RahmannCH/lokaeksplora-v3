@@ -2,31 +2,31 @@
 
 # Loka Eksplora
 
-Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program dan tanggung jawab, dan struktur organisasi.
+Pratinjau portal perencanaan Kabinet Himpunan Mahasiswa Ilmu Komputer (HIMAKOM), Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA), Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program dan tanggung jawab, dan struktur organisasi.
 
 **Demo pratinjau:** https://lokaeksplora-v3.vercel.app (versi Jono, pratinjau; snapshot ini belum tentu sama dengan deployment sampai diverifikasi sesudah push). Ini pratinjau perencanaan, belum situs resmi.
 
-> Status pratinjau, belum situs resmi dan diarahkan `noindex` melalui meta dan header. Konten 2027 adalah rencana: tanggal Opsi belum ditetapkan, nama dan foto pengurus belum ditampilkan, kontak resmi belum ditentukan. Formulir OPREC dan aspirasi adalah simulasi lokal yang tidak mengirim atau menyimpan data. Ilustrasi hero adalah ilustrasi, bukan dokumentasi kegiatan.
+> Status pratinjau, belum situs resmi dan diarahkan `noindex` melalui meta dan header. Konten 2027 adalah rencana: tanggal Opsi belum ditetapkan, nama dan foto pengurus belum ditampilkan, kontak resmi belum ditentukan. Formulir OPREC (rekrutmen terbuka) dan aspirasi adalah simulasi lokal yang tidak dikirim ke server dan tidak disimpan permanen, isian hanya tampil di dialog sampai dialog ditutup. Ilustrasi hero adalah ilustrasi, bukan dokumentasi kegiatan.
 
 ## Visualisasi
 
-![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v22.png)
+![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v25.png)
 
 Beranda pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
 
-![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v22.png)
+![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v25.png)
 
 Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal. Ini bukti viewport emulasi, bukan perangkat HP nyata.
 
 ## Fitur
 
 1. **Beranda** judul satu warna, satu tombol kotak utama, agenda terdekat, panel cara membaca tanggal, dan contoh program dari tiga departemen. Kalender bulan hanya ada di halaman Agenda.
-2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 4 program (5 tahap OPREC, 3 opsi untuk 1 MUKER, 1 Training Organization, 4 sesi LKMM Pra Dasar): 10 bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, kalender per bulan dengan tiga nada semantik (hijau terjadwal, kuning tua opsi, merah bata ditunda), pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Kegiatan berlabel Ditunda tampil pada filter Semua dan Ditunda, tetapi tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
-3. **Program** direktori 49 program dan tanggung jawab sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Label status tampil di daftar. Hasil saring dan pencarian tetap berkelompok per unit.
+2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 4 program (5 entri OPREC, 3 opsi untuk 1 MUKER, 1 Training Organization, 4 sesi LKMM Pra Dasar): 10 entri bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, strip tahun 12 bulan yang dapat diklik sebagai filter, kalender per bulan dengan dua warna status yang tampil saat ini (hijau terjadwal rencana, kuning tua opsi; belum ada kegiatan ditunda), tombol simpan semua tanggal terjadwal ke kalender, pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Bila nanti ada kegiatan berlabel Ditunda, ia tampil hanya pada filter Semua dan Ditunda, dan tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
+3. **Program** direktori 49 program dan tanggung jawab sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat, sinonim proker dan e-sport dikenali), bar status tersegmentasi yang dapat diklik sebagai filter, filter unit dan status jadwal, detail, dan simpan program di browser ini. Label status tampil di daftar. Hasil saring dan pencarian tetap berkelompok per unit.
 4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola Internal Connections and Resource Control (ICRC), dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. HARMONI dan PADI berpenanda kepanjangan nama menunggu pengesahan. Nama pengurus serta visi dan misi belum ditampilkan.
-5. **Kabar, galeri, arsip, transparansi** belum ditampilkan di navigasi utama selama belum ada isi yang disahkan. Rutenya tetap bisa dibuka dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
+5. **Kabar, galeri, arsip, transparansi** saat ini tidak ditampilkan di navigasi utama. Rutenya tetap bisa dibuka sebagai pratinjau dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
 6. **Bantuan** pertanyaan umum soal OPREC, status tanggal, aspirasi, kontak, dan sumber data.
-7. **Simulasi OPREC dan aspirasi** latihan pengisian di browser. Tidak mengirim, tidak menyimpan, bukan bukti pendaftaran.
+7. **Simulasi OPREC dan aspirasi** latihan pengisian di browser. Tidak dikirim ke server, tidak disimpan permanen, bukan bukti pendaftaran dan bukan aspirasi terkirim.
 
 ## Cara memakai
 
@@ -40,9 +40,9 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 ## Data dan logic
 
 - Sumber data: Kalender HIMAKOM 2027, Organigram, dan Pendataan Program Kerja 2027, tiga spreadsheet terpisah yang tidak digabung. Salinan di repo diperiksa 30 Desember 2026. Bila berbeda, dokumen yang disahkan forum yang berlaku.
-- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 terjadwal (rencana), 1 opsi tanggal MUKER, 1 direncanakan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, pelaksanaannya belum dipastikan. Istilah pertama di tiap halaman diberi kepanjangan atau glosa: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM).
+- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 terjadwal (rencana), 1 opsi tanggal MUKER, 1 direncanakan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, pelaksanaannya belum dipastikan. Istilah utama diglosakan pada kemunculan penting: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar.
 - `events.js` 13 agenda, tiap agenda terhubung ke program lewat `pid`. Agenda tersembunyi, batal, contoh, atau bertanggal tidak valid tidak dirender di antarmuka. Karena data klien tetap dapat dibaca, agenda internal tidak boleh dimasukkan ke `events.js`.
-- Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Kegiatan Ditunda dikecualikan dari pemeriksaan bentrok, agenda terdekat, dan berkas kalender, tetapi tetap tampil berlabel di daftar dan kalender semua filter kepastian. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal. Belum ada kegiatan ditunda saat ini.
+- Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Kegiatan Ditunda dikecualikan dari pemeriksaan bentrok, agenda terdekat, dan berkas kalender, tetapi tetap tampil berlabel di daftar dan kalender hanya pada filter Semua dan Ditunda. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal. Belum ada kegiatan ditunda saat ini.
 - Tautan dalam yang tidak valid membuka modal Tautan tidak tersedia dan alamat diarahkan ke halaman terdekat yang tersedia. Fokus keyboard kembali ke elemen pembuka sesudah dialog ditutup, dan Ctrl+K tidak mengganti dialog formulir yang sedang terbuka.
 - `departments.js` tujuh departemen dan bidangnya. Kepanjangan nama HARMONI dan PADI menunggu pengesahan, jadi di situs hanya singkatan HARMONI dan PADI yang tampil, dengan penanda kepanjangan nama menunggu pengesahan.
 - Pencarian memakai kata utuh dan awalan kata minimal empat huruf, jadi mencari tari hanya menemukan program tari, bukan kata sekretariat atau inventaris. Sinonim proker dan e-sport dikenali. Kepanjangan HARMONI dan PADI yang belum disahkan tidak dipakai sebagai kata kunci tersembunyi.
@@ -55,7 +55,7 @@ Ringkasan referensi periode sebelumnya belum tersedia di halaman publik ini.
 
 ## Privasi
 
-Tidak ada backend aplikasi dan formulir tidak dikirim ke server. Hosting tetap menerima permintaan halaman dan aset seperti situs statis pada umumnya. Browser menyimpan dua hal secara lokal: pilihan tema dan daftar program yang disimpan pengguna. Isian formulir simulasi hilang saat dialog ditutup.
+Tidak ada backend aplikasi dan formulir tidak dikirim ke server. Hosting tetap menerima permintaan halaman dan aset seperti situs statis pada umumnya. Browser menyimpan dua hal secara lokal sampai pengguna menghapus simpanan atau membersihkan data browser: pilihan tema dan daftar program yang disimpan pengguna. Isian formulir simulasi hilang saat dialog ditutup.
 
 ## Menjalankan lokal
 
@@ -69,7 +69,7 @@ Buka http://localhost:8080. Server HTTP diperlukan karena kode memakai modul ES,
 
 ## Memelihara data
 
-Data diubah dari spreadsheet sumbernya dulu, lalu disalin ke `programs.js`, `events.js`, atau `departments.js`. Sesudah mengubah data, periksa: angka di banner README dan gambar Open Graph, screenshot visualisasi, tanggal periksa di FAQ dan footer, status jadwal di bagian Data dan logic, dan daftar sederhana tanpa JavaScript di `index.html`. Jangan mengedit angka di README tanpa mengubah datanya, dan jangan mengubah data tanpa memperbarui README.
+Data diubah dari spreadsheet sumbernya dulu, lalu disalin ke `programs.js`, `events.js`, atau `departments.js`. Sesudah mengubah data, periksa: judul, deskripsi, URL, dan gambar pratinjau tautan, screenshot visualisasi, tanggal sumber data dan tanggal periksa di FAQ dan footer, angka hero, direktori, dan agenda, status jadwal di bagian Data dan logic, dan daftar sederhana tanpa JavaScript di `index.html`. Jalankan `node scripts/check-data.mjs`. Jangan mengedit angka di README tanpa mengubah datanya, dan jangan mengubah data tanpa memperbarui README.
 
 ## Struktur
 
@@ -79,6 +79,8 @@ app.js base.js icons.js rules.js work.js
 programs.js events.js departments.js
 assets/ logo dan ilustrasi SVG berisi gambar WebP, serta lisensi font dan ikon
 docs/readme/ banner dan screenshot README
+scripts/check-data.mjs pemeriksaan data terkunci
+README.md DESIGN.md LICENSE .vercelignore (tidak ikut deployment)
 ```
 
 Font Plus Jakarta Sans dan DM Sans tertanam sebagai data URI di `main.css`; lisensinya di `assets/`.
@@ -89,4 +91,4 @@ Belum ada backend, login pengurus, sinkronisasi Drive, kabar terbit, dokumentasi
 
 ## Lisensi
 
-Kode berlisensi MIT, lihat [LICENSE](LICENSE). Nama dan logo Loka Eksplora dan HIMAKOM, data program kerja, serta dokumen organisasi adalah milik organisasi dan tidak ikut dilisensikan MIT.
+Kode berlisensi MIT, lihat [LICENSE](LICENSE). Font Plus Jakarta Sans dan DM Sans berlisensi OFL, ikon Lucide berlisensi ISC, lisensinya di `assets/`. Nama dan logo Loka Eksplora dan HIMAKOM, data program kerja, dokumen organisasi, ilustrasi hero, banner, dan screenshot tidak ikut dilisensikan MIT.
