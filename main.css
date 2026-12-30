@@ -1729,3 +1729,9 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 .caldots small{font-size:.72rem}
 @media(forced-colors:active){.navtools .ib{border:1px solid ButtonText}.dot{border:1px solid CanvasText}}
 @media(max-width:480px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters>*{min-width:0}}
+
+/* v17 swarm */
+@media(max-width:480px){.filters{grid-template-columns:1fr 1fr}.filters .field.grow{grid-column:1/-1;min-width:0}.filters .field{min-width:0}}
+#modalTitle:focus-visible{outline:3px solid var(--star,#f2b705);outline-offset:3px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.5rem)}
+@media(max-width:400px){.calgrid{padding-inline:2px}}

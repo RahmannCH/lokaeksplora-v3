@@ -85,7 +85,7 @@ export const programs=[
     "unit": "Bendahara Umum",
     "field": "Umum",
     "name": "Pencatatan dan Transparansi Keuangan",
-    "desc": "Mencatat keuangan HIMAKOM dan menyampaikannya secara terbuka.",
+    "desc": "Mencatat keuangan HIMAKOM dan Bentuk dan jadwal penyampaian laporan menunggu keputusan kabinet.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -139,7 +139,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "HIMAKOM Partnership",
-    "desc": "Membangun kerja sama dengan mitra yang mendukung program kerja HIMAKOM.",
+    "desc": "Membangun kerja sama dengan mitra untuk program kerja HIMAKOM. Mitra dan bentuk kerja sama belum diumumkan program kerja HIMAKOM.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -157,7 +157,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "Code Commerce",
-    "desc": "Mempromosikan dan mengembangkan usaha warga HIMAKOM melalui platform digital.",
+    "desc": "Mempromosikan dan mengembangkan usaha warga HIMAKOM Kanal promosinya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },

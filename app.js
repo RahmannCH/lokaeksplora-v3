@@ -346,7 +346,7 @@ function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Ilustrasi hero bukan dokumentasi kegiatan.</p><div class="actions">' +
+    'Rencana Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Ilustrasi hero bukan dokumentasi kegiatan.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
     link('program', 'Lihat direktori program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
@@ -488,7 +488,7 @@ function progResults() {
     a.length +
     ' dari ' +
     progs.length +
-    ' entri. Tanpa badge berarti belum dijadwalkan.</p>' +
+    ' entri. Entri tanpa label status berarti belum dijadwalkan.</p>' +
     (term||category||status||onlySaved ? btn('clear', 'Atur ulang', 'rotate-ccw', 'txt') : '') +
     '</div>' +
     (groups
@@ -547,7 +547,7 @@ function organisation() {
   return (
     title(
       'Kabinet 2027',
-      'Struktur Loka Eksplora',
+      'Rencana struktur Loka Eksplora',
       'Empat pengurus inti dan tujuh departemen. Wakil Ketua mengelola Internal Connections and Resource Control (ICRC), yaitu pemantauan koneksi dan kinerja pengurus, serta Kalender HIMAKOM. Nama dan foto pengurus belum ditampilkan.',
     ) +
     '<div class="stack">' +
@@ -669,7 +669,7 @@ function news() {
 }
 function help() {
   return (
-    title('Pertanyaan dan simulasi', 'Bantuan dan aspirasi') +
+    title('Pertanyaan dan simulasi', 'Bantuan dan simulasi aspirasi') +
     '<div class="split"><div>' +
     faq.map(([q, a]) => fold(q, esc(a))).join('') +
     '</div><aside class="card" aria-label="Simulasi aspirasi"><h2>Simulasi aspirasi</h2><p>Pratinjau. Formulir ini tidak mengirim data ke pengurus dan tidak menyimpan identitas. Gunakan data contoh.</p>' +
@@ -742,12 +742,12 @@ function draw() {
   } else if (!invalid && aliases[key] && !id) {
     page = aliases[key]
     sub = page
-    canonical = page
+    canonical = page==='kabar'&&['galeri','arsip','transparansi'].includes(key)?key:page
   } else {
     invalid = true
-    page = ['program', 'agenda', 'kabar'].includes(key) ? key : 'beranda'
+    page = plainPages.includes(key) ? (['galeri','arsip','transparansi'].includes(key)?'kabar':key) : key==='oprec'?'agenda':key==='aspirasi'?'bantuan':key==='proker-pmb'?'program':aliases[key]||'beranda'
     sub = page
-    canonical = page
+    canonical = page==='kabar'&&['galeri','arsip','transparansi'].includes(key)?key:page
   }
   if (location.hash !== '#' + canonical)
     history.replaceState(null, '', '#' + canonical)
@@ -766,7 +766,7 @@ function draw() {
         ? title(
             'Kalender 2027',
             'Agenda HIMAKOM',
-            '10 tanggal terjadwal (rencana) untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Semua waktu menggunakan WITA.',
+            '10 tanggal terjadwal (rencana) untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Tanggal mengikuti waktu Indonesia tengah. Jam kegiatan belum ditentukan.',
           ) +
           '<section id="schedule">' +
           agenda() +
@@ -1094,11 +1094,11 @@ document.addEventListener('click', async (e) => {
       dialog.close()
       break
     case 'prog':
-      window.__originHash=location.hash||'#beranda'; history.replaceState(null, '', '#program/' + n)
+      if(!/^#(program|agenda|kabar)\/\d+$/.test(location.hash))window.__originHash=location.hash||'#beranda'; history.pushState({modal:'program/'+n}, '', '#program/' + n)
       program(n)
       break
     case 'event':
-      window.__originHash=location.hash||'#beranda'; history.replaceState(null, '', '#agenda/' + n)
+      if(!/^#(program|agenda|kabar)\/\d+$/.test(location.hash))window.__originHash=location.hash||'#beranda'; history.pushState({modal:'agenda/'+n}, '', '#agenda/' + n)
       detail(n)
       break
     case 'allmonth':
@@ -1328,13 +1328,15 @@ document.addEventListener('keydown', (e) => {
   const next = document.querySelector('.calgrid .day[data-date="'+iso+'"]')
   if (next) { next.tabIndex=0; next.focus() }
 })
+let closingViaBack=false
 dialog.addEventListener('close', () => {
-  if (dialog.open) return
+  if (dialog.open || closingViaBack) return
   const match = location.hash.match(/^#(program|agenda|kabar)\/\d+$/)
-  if (match) history.replaceState(null, '', window.__originHash || '#' + match[1])
-  else if (['#oprec', '#aspirasi'].includes(location.hash)) history.replaceState(null, '', '#' + page)
+  if (match && history.state?.modal) { closingViaBack=true; history.back(); setTimeout(()=>closingViaBack=false,50) }
+  else if (match) { const o=window.__originHash||'#'+match[1]; history.replaceState(null,'',o); if(page!==o.slice(1)) draw() }
 })
 window.addEventListener('hashchange', draw)
+window.addEventListener('popstate', draw)
 window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled', scrollY > 8), {
   passive: true,
 })
