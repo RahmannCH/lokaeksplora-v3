@@ -310,7 +310,7 @@ export const programs=[
     "unit": "SOSMA",
     "field": "Pengabdian Masyarakat",
     "name": "Pijar HIMAKOM",
-    "desc": "Mencari desa untuk menerapkan teknologi informasi. Kegiatan dapat menginap beberapa hari bila memungkinkan, dan laporannya disusun sebagai satu rangkaian.",
+    "desc": "Rencana penerapan teknologi informasi di desa. Desa, durasi, dan bentuk kegiatannya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -337,7 +337,7 @@ export const programs=[
     "unit": "KOMINFO",
     "field": "Umum",
     "name": "Fun Post IG",
-    "desc": "Membuat unggahan hiburan di Instagram dengan materi dari setiap departemen.",
+    "desc": "Rencana unggahan hiburan di Instagram dengan materi dari setiap departemen. Akun resminya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -355,7 +355,7 @@ export const programs=[
     "unit": "KOMINFO",
     "field": "Umum",
     "name": "Feeds Activity Recap",
-    "desc": "Membuat laporan langsung, video rangkuman, dan rekap kegiatan di Instagram.",
+    "desc": "Rencana laporan langsung, video rangkuman, dan rekap kegiatan di Instagram. Akun resminya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -364,7 +364,7 @@ export const programs=[
     "unit": "KOMINFO",
     "field": "Umum",
     "name": "Tech Pedia",
-    "desc": "Membuat konten teknologi informasi di Instagram.",
+    "desc": "Rencana konten teknologi informasi di Instagram. Akun resminya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },

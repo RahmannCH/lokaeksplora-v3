@@ -27,7 +27,7 @@ export const departments=[
  {
   "key": "HARMONI",
   "name": "HARMONI",
-  "roles": "• Imagine Week of HIMAKOM\n  Rangkaian acara, rinciannya belum diumumkan\n\n• Rakat Keluarga HIMAKOM\n  Potong tumpeng"
+  "roles": "• Imagine Week of HIMAKOM\n  Rincian rangkaian acaranya belum ditentukan\n\n• Rakat Keluarga HIMAKOM\n  Potong tumpeng"
  },
  {
   "key": "PADI",

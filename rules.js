@@ -1,8 +1,8 @@
 export const months =
   'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' ')
 export const pad = (n) => String(n).padStart(2, '0')
-export const wita = (now = new Date()) =>
-  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Makassar' }).format(now)
+const witaFmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Makassar' })
+export const wita = (now = new Date()) => witaFmt.format(now)
 export const iso = (s) => {
   const [d, m, y] = s.split(' ')
   return y + '-' + pad(1 + months.indexOf(m)) + '-' + pad(d)
