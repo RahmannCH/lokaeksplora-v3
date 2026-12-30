@@ -62,7 +62,7 @@ const faq = [
   ],
   [
     'Bagaimana mencari kegiatan sesuai minat?',
-    'Buka Program dan cari kata seperti teknologi, lomba, tari, atau donasi. Gunakan filter departemen dan status jadwal untuk mempersempit hasil.',
+    'Buka Program dan cari kata seperti teknologi, lomba, atau tari. Gunakan filter departemen dan status jadwal untuk mempersempit hasil.',
   ],
   [
     'Apakah aspirasi saya sudah terkirim kalau saya mengisi formulir di situs ini?',
@@ -78,7 +78,7 @@ const faq = [
   ],
 ]
 const brand =
-  '<a class="brand" href="#beranda" aria-label="Loka Eksplora, HIMAKOM FMIPA ULM, pratinjau, ke beranda"><img src="assets/logo-96.svg" width="44" height="44" alt=""><span>Loka Eksplora<small>HIMAKOM FMIPA ULM · Pratinjau</small></span></a>'
+  '<a class="brand" href="#beranda" aria-label="Loka Eksplora, HIMAKOM FMIPA ULM, pratinjau, ke beranda"><img src="assets/logo-96.svg" width="44" height="44" alt=""><span>Loka Eksplora<small>HIMAKOM <span class="brand-fmipa">FMIPA ULM </span>· Pratinjau</small></span></a>'
 const navs = [
   ['beranda', 'Beranda'],
   ['agenda', 'Agenda'],
@@ -187,6 +187,7 @@ function mini() {
   const start = (new Date(Date.UTC(2027, calMonth - 1, 1)).getUTCDay() + 6) % 7,
     max = new Date(Date.UTC(2027, calMonth, 0)).getUTCDate()
   let days = '<span></span>'.repeat(start)
+  const focusDate = day && day.slice(0,7) === '2027-' + pad(calMonth) ? day : '2027-' + pad(calMonth) + '-01'
   for (let i = 1; i <= max; i++) {
     const date = '2027-' + pad(calMonth) + '-' + pad(i),
       hits = pub.filter((e) => e.start <= date && e.end >= date && certaintyMatch(e)),
@@ -201,7 +202,7 @@ function mini() {
           (hits.some((t) => t.end === date) ? 'finish ' : '')
         : '') +
       (date === day ? ' picked' : '') +
-      '" data-date="' + date + '" tabindex="' + (i===1||date===day?0:-1) + '" data-act="day:' +
+      '" data-date="' + date + '" tabindex="' + (date===focusDate?0:-1) + '" data-act="day:' +
       date +
       '" aria-pressed="' +
       (date === day) +
@@ -244,11 +245,11 @@ function mini() {
       .map((v) => '<span class="weekday">' + v + '</span>')
       .join('') +
     days +
-    '</div><div class="legend" aria-label="Keterangan warna tanggal">' +
+    '</div><div class="legend" role="group" aria-label="Keterangan warna tanggal">' +
     legend
       .map(
         ([tone, label]) =>
-          '<span><i class="dot tone-' + tone + '"></i>' + esc(label) + '</span>',
+          '<span><i class="dot tone-' + tone + '" aria-hidden="true"></i>' + esc(label) + '</span>',
       )
       .join('') +
     '</div></div>'
@@ -282,7 +283,7 @@ function datePanel() {
           '</small></span></li>',
       )
       .join('') +
-    '</ul><p class="small">Semua waktu Waktu Indonesia Tengah (WITA).</p>' +
+    '</ul>' +
     '</aside>'
   )
 }
@@ -299,14 +300,15 @@ function monthEvents() {
 function yearStrip() {
   const counts = months.map((m, i) => pub.filter(certaintyMatch).filter((e) => e.start.slice(5,7) === pad(i+1) || (e.start.slice(0,7) <= '2027-'+pad(i+1) && e.end.slice(0,7) >= '2027-'+pad(i+1))).length)
   const max = Math.max(1, ...counts)
-  return '<div class="yearstrip" role="group" aria-label="Filter bulan agenda 2027">' + months.map((m,i) =>
+  const icsEligible = pub.filter((e) => !e.option && e.status !== 'Ditunda' && e.end >= wita()).length
+  return '<p class="small strip-caption">Filter bulan, angka adalah entri agenda pada bulan itu.</p><div class="yearstrip" role="group" aria-label="Filter bulan agenda 2027">' + months.map((m,i) =>
     '<button type="button" class="monthcell' + (month===i+1?' active':'') + (counts[i]?' has':' zero') + '" data-act="stripmonth:' + (i+1) + '" aria-pressed="' + (month===i+1) + '" aria-label="' + m + ' 2027, ' + counts[i] + ' entri agenda"><span class="monthbar mh' + Math.round(6 + 26*counts[i]/max) + '"></span><b>' + m.slice(0,3) + '</b><small>' + counts[i] + '</small></button>').join('') + '</div>' +
-    '<div class="actions space">' + btn('icsall', 'Unduh berkas kalender rencana (.ics)', 'calendar-plus', 'btn alt') + '<span class="small">Opsi MUKER dan tanggal lewat tidak ikut.</span></div>'
+    '<div class="actions space">' + (icsEligible ? btn('icsall', 'Unduh berkas kalender rencana (.ics)', 'calendar-plus', 'btn alt') + '<span class="small">Opsi MUKER dan tanggal lewat tidak ikut.</span>' : '<button type="button" class="btn alt" disabled>Unduh berkas kalender rencana (.ics)</button><span class="small">Tidak ada tanggal terjadwal tersisa.</span>') + '</div>'
 }
 function statusBar() {
   const groups = [...new Set(progs.map((p) => progStatus(p)))].map((s) => [s, progs.filter((p) => progStatus(p) === s).length])
-  return '<div class="statusbar" role="group" aria-label="Filter status program">' + groups.map(([s,n]) =>
-    '<button type="button" class="statusseg fx' + n + (status===s?' active':'') + '" data-act="statusseg:' + esc(s) + '" aria-pressed="' + (status===s) + '" aria-label="Filter status ' + esc(s) + ', ' + n + ' program"><b>' + n + '</b><span>' + esc(s) + '</span></button>').join('') + '</div>'
+  return '<p class="small strip-caption">Filter status jadwal, angka adalah jumlah program dari ' + progs.length + '.</p><div class="statusbar" role="group" aria-label="Filter status program">' + groups.map(([s,n]) =>
+    '<button type="button" class="statusseg fx' + n + (status===s?' active':'') + '" data-act="statusseg:' + esc(s) + '" aria-pressed="' + (status===s) + '" aria-label="Filter status ' + esc(s) + ', ' + n + ' program"><b>' + n + '</b><span>' + esc(s) + '</span><small>' + Math.round(n/progs.length*100) + '%</small></button>').join('') + '</div>'
 }
 function agenda(home = false) {
   const arr = home ? upcoming(pub).filter((e,i,a)=>!e.option || a.findIndex(t=>t.option && t.pid===e.pid)===i).slice(0, 3) : monthEvents()
@@ -452,7 +454,7 @@ const wordMatch = (haystack, query) => {
   const abbrs = new Set(Object.values(monthAbbr))
   const stop = new Set(['dan', 'di', 'ke', 'dari', 'yang', 'untuk'])
   let tokens = normText(query).split(' ').filter(Boolean).flatMap((t) => t === 'proker' ? ['program'] : [t])
-  if (tokens.length > 1) tokens = tokens.filter((t) => !stop.has(t))
+  if (tokens.length > 1) { tokens = tokens.filter((t) => !stop.has(t)); if (!tokens.length) return false }
   else if (stop.has(tokens[0])) return false
   return tokens.every((token) => {
     if (monthAbbr[token]) return words.includes(token) || words.includes(monthAbbr[token])
@@ -480,6 +482,7 @@ const matches = (p, q) => {
       /penyewaan/i.test(p.name) ? 'sewa' : '',
       p.id === 3 ? 'sdm sumber daya manusia' : '',
       /esport/i.test(p.name+p.desc) ? 'e-sport esport' : '',
+      p.id === 48 ? 'lomba kompetisi' : '',
     ].join(' '),
     q,
   )
@@ -562,7 +565,7 @@ const leaders = [
   ],
   [
     'Bendahara Umum',
-    'Mengelola iuran dan pencatatan keuangan serta mendampingi bendahara kegiatan. Bentuk dan jadwal laporan menunggu keputusan kabinet.',
+    'Rencana pengelolaan iuran dan pencatatan keuangan serta pendampingan bendahara kegiatan. Mekanisme dan laporan menunggu keputusan kabinet.',
   ],
 ]
 function organisation() {
@@ -584,9 +587,9 @@ function organisation() {
           esc(n) +
           '</h3><p>' +
           esc(t) +
-          '</p><span class="small">Nama belum ditampilkan</span><br>' +
+          '</p><span class="bottom leader-bottom"><span class="small">Nama belum ditampilkan</span>' +
           btn('unitlink:' + (i ? n : 'Pengurus Inti'), i ? 'Lihat tanggung jawab' : 'Lihat program Pengurus Inti', 'list', 'txt') +
-          '</article>',
+          '</span></article>',
       )
       .join('') +
     '</div></section><section class="block"><h2>Tujuh departemen</h2><div class="grid deptgrid">' +
@@ -785,7 +788,7 @@ function draw() {
         ? title(
             'Pratinjau · Kalender 2027',
             'Agenda HIMAKOM',
-            '10 entri bertanggal terjadwal rencana untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Tanggal mengikuti waktu Indonesia tengah. Jam kegiatan belum ditentukan.',
+            pub.filter((e) => !e.option && e.status !== 'Ditunda').length + ' entri bertanggal terjadwal rencana untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah ' + pub.filter((e) => e.option && e.status !== 'Ditunda').length + ' opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Tanggal acuan Waktu Indonesia Tengah (WITA), jam kegiatan belum ditentukan.',
           ) +
           '<section id="schedule">' +
           agenda() +
@@ -832,7 +835,7 @@ function refreshCal() {
         ', ' + count + ' kegiatan'
     }
   }
-  if (key && key.match(/^(day|month):/))
+  if (key && key.match(/^(day|month|stripmonth):/))
     document.querySelector('[data-act="' + key + '"]')?.focus({ preventScroll: true })
 }
 function detail(id) {
@@ -865,7 +868,7 @@ function detail(id) {
       '</div>' +
       '<div class="actions">' +
       (!e.option && e.status !== 'Ditunda' && e.end >= wita()
-        ? btn('ics:' + id, 'Simpan kalender', 'calendar-plus')
+        ? btn('ics:' + id, 'Unduh kalender (.ics)', 'calendar-plus')
         : '') +
       btn('copy:agenda/' + id, 'Salin tautan', 'copy', 'btn alt') +
       '</div>' +
@@ -1134,6 +1137,7 @@ document.addEventListener('click', async (e) => {
     case 'statusseg':
       status = status === v ? '' : v
       draw()
+      document.querySelector('[data-act="statusseg:' + v + '"]')?.focus({ preventScroll: true })
       break
     case 'allmonth':
       month = 0
@@ -1151,6 +1155,7 @@ document.addEventListener('click', async (e) => {
       break
     case 'day':
       day = day === v ? '' : v
+      if (day) { month = +day.slice(5, 7); calMonth = month }
       homePicked = true
       refreshCal()
       break
@@ -1329,7 +1334,7 @@ document.addEventListener('change', (e) => {
   }
   if (['unit', 'status'].includes(t.id)) {
     if (t.id === 'unit') category = t.value
-    else status = t.value
+    else { status = t.value; document.querySelectorAll('.statusseg').forEach((b) => { const on = b.dataset.act === 'statusseg:' + status; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)) }) }
     $('#results').innerHTML = progResults()
   } else if (['bulan', 'certainty'].includes(t.id)) {
     if (t.id === 'bulan') { month = +t.value; if (month) calMonth = month; day = '' }

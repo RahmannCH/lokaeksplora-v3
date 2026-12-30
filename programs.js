@@ -4,7 +4,7 @@ export const programs=[
     "unit": "Pengurus Inti",
     "field": "Umum",
     "name": "OPREC Kabinet Loka Eksplora",
-    "desc": "Rekrutmen terbuka calon pengurus, wawancara, dan pengumuman hasil seleksi.",
+    "desc": "Rencana rekrutmen terbuka calon pengurus, wawancara, dan pengumuman hasil seleksi. Kanal resmi belum dibuka.",
     "status": "Terjadwal (rencana)",
     "when": "5 Jan – 5 Feb 2027"
   },
@@ -76,7 +76,7 @@ export const programs=[
     "unit": "Bendahara Umum",
     "field": "Umum",
     "name": "Iuran HIMAKOM",
-    "desc": "Mengelola iuran pengurus dan anggota HIMAKOM.",
+    "desc": "Rencana pengelolaan iuran pengurus dan anggota, mekanismenya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -94,7 +94,7 @@ export const programs=[
     "unit": "Bendahara Umum",
     "field": "Umum",
     "name": "Pengawasan Aliran Dana Program Kerja",
-    "desc": "Memegang dan mengawasi aliran dana pada program kerja.",
+    "desc": "Rencana pengawasan aliran dana program kerja, mekanismenya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -184,7 +184,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "Penyewaan Barang Inventaris",
-    "desc": "Mengelola penyewaan barang inventaris HIMAKOM.",
+    "desc": "Rencana penyewaan inventaris, tarif dan kanal belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -193,7 +193,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "Danusan",
-    "desc": "Berjualan pada acara atau program kerja untuk menambah dana usaha.",
+    "desc": "Rencana penjualan untuk dana usaha, bentuk dan jadwal belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },

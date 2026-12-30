@@ -58,8 +58,8 @@ export function conflicts(e, events) {
       const tags = []
       if (!e.routine && !o.routine)
         tags.push(e.option || o.option ? 'Tinjau alternatif' : 'Tanggal tumpang tindih, cek jam')
-      else if (Boolean(e.routine) !== Boolean(o.routine)) tags.push('Boleh bersamaan')
-      else tags.push('Rutin bersamaan, cek jam')
+      else if (Boolean(e.routine) !== Boolean(o.routine)) tags.push('Rutin sampingan, tetap cek jam')
+      else tags.push('Dua kegiatan rutin, cek jam')
       for (const [k, label] of [
         ['room', 'Tempat'],
         ['lead', 'Petugas'],

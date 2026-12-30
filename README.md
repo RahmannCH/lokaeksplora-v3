@@ -10,18 +10,18 @@ Pratinjau portal perencanaan Kabinet Himpunan Mahasiswa Ilmu Komputer (HIMAKOM),
 
 ## Visualisasi
 
-![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v25.png)
+![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v27.png)
 
 Beranda pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
 
-![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v25.png)
+![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v27.png)
 
 Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal. Ini bukti viewport emulasi, bukan perangkat HP nyata.
 
 ## Fitur
 
 1. **Beranda** judul satu warna, satu tombol kotak utama, agenda terdekat, panel cara membaca tanggal, dan contoh program dari tiga departemen. Kalender bulan hanya ada di halaman Agenda.
-2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 4 program (5 entri OPREC, 3 opsi untuk 1 MUKER, 1 Training Organization, 4 sesi LKMM Pra Dasar): 10 entri bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, strip tahun 12 bulan yang dapat diklik sebagai filter, kalender per bulan dengan dua warna status yang tampil saat ini (hijau terjadwal rencana, kuning tua opsi; belum ada kegiatan ditunda), tombol simpan semua tanggal terjadwal ke kalender, pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Bila nanti ada kegiatan berlabel Ditunda, ia tampil hanya pada filter Semua dan Ditunda, dan tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
+2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 4 program (5 entri OPREC, 3 opsi untuk 1 MUKER, 1 Training Organization, 4 sesi LKMM Pra Dasar): 10 entri bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, strip tahun 12 bulan yang dapat diklik sebagai filter, kalender per bulan dengan dua warna status yang tampil saat ini (hijau terjadwal rencana, kuning tua opsi; belum ada kegiatan ditunda), tombol unduh berkas kalender rencana (.ics), pemeriksaan bentrok tanggal di detail, dan unduh .ics hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Bila nanti ada kegiatan berlabel Ditunda, ia tampil hanya pada filter Semua dan Ditunda, dan tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
 3. **Program** direktori 49 program dan tanggung jawab sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat, sinonim proker dan e-sport dikenali), bar status tersegmentasi yang dapat diklik sebagai filter, filter unit dan status jadwal, detail, dan simpan program di browser ini. Label status tampil di daftar. Hasil saring dan pencarian tetap berkelompok per unit.
 4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola Internal Connections and Resource Control (ICRC), dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. HARMONI dan PADI berpenanda kepanjangan nama menunggu pengesahan. Nama pengurus serta visi dan misi belum ditampilkan.
 5. **Kabar, galeri, arsip, transparansi** saat ini tidak ditampilkan di navigasi utama. Rutenya tetap bisa dibuka sebagai pratinjau dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
@@ -32,8 +32,8 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 
 1. Buka demo, lihat agenda terdekat di beranda. Tanggal bertanda Opsi belum ditetapkan.
 2. Masuk Agenda, saring bulan dan kepastian tanggal, buka detail untuk tanggal, jam, lokasi, dan hasil pemeriksaan bentrok tanggal. Yang belum dikunci tampil Belum ditentukan.
-3. Simpan ke kalender hanya tersedia untuk tanggal terjadwal (rencana) yang belum lewat dan tidak ditunda. Tiga opsi MUKER adalah alternatif satu kegiatan, tunggu penetapan forum.
-4. Masuk Program, cari kata minat seperti lomba, tari, teknologi, atau donasi, atau saring per unit dan status jadwal.
+3. Unduh berkas kalender (.ics) hanya tersedia untuk tanggal terjadwal (rencana) yang belum lewat dan tidak ditunda. Tiga opsi MUKER adalah alternatif satu kegiatan, tunggu penetapan forum.
+4. Masuk Program, cari kata minat seperti lomba, tari, atau teknologi, atau saring per unit dan status jadwal.
 5. Masuk Organisasi untuk melihat tanggung jawab pengurus inti dan program tiap departemen.
 6. Formulir OPREC dan aspirasi hanya simulasi. Mengisinya tidak mendaftarkan dan tidak mengirim pesan ke pengurus.
 
@@ -69,7 +69,7 @@ Buka http://localhost:8080. Server HTTP diperlukan karena kode memakai modul ES,
 
 ## Memelihara data
 
-Data diubah dari spreadsheet sumbernya dulu, lalu disalin ke `programs.js`, `events.js`, atau `departments.js`. Sesudah mengubah data, periksa: judul, deskripsi, URL, dan gambar pratinjau tautan, screenshot visualisasi, tanggal sumber data dan tanggal periksa di FAQ dan footer, angka hero, direktori, dan agenda, status jadwal di bagian Data dan logic, dan daftar sederhana tanpa JavaScript di `index.html`. Jalankan `node scripts/check-data.mjs`. Jangan mengedit angka di README tanpa mengubah datanya, dan jangan mengubah data tanpa memperbarui README.
+Data diubah dari spreadsheet sumbernya dulu. Pengecualian tercatat v27: redaksi deskripsi finansial, transaksi, dan OPREC dilunakkan di situs menjadi bentuk rencana dan menunggu sinkron balik ke spreadsheet sumber, lalu disalin ke `programs.js`, `events.js`, atau `departments.js`. Sesudah mengubah data, periksa: judul, deskripsi, URL, dan gambar pratinjau tautan, screenshot visualisasi, tanggal sumber data dan tanggal periksa di FAQ dan footer, angka hero, direktori, dan agenda, status jadwal di bagian Data dan logic, dan daftar sederhana tanpa JavaScript di `index.html`. Jalankan `node scripts/check-data.mjs`. Jangan mengedit angka di README tanpa mengubah datanya, dan jangan mengubah data tanpa memperbarui README.
 
 ## Struktur
 
