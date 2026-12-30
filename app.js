@@ -69,7 +69,7 @@ const faq = [
   ],
   [
     'Di mana kontak dan alamat sekretariat?',
-    'Kontak resmi, media sosial, alamat sekretariat, dan jam layanan periode 2027 belum diumumkan. Situs ini tidak menampilkan kontak pribadi pengurus. Belum ada kepastian kanal dan waktu pengumuman kontak resmi.',
+    'Kontak resmi, media sosial, alamat sekretariat, dan jam layanan periode 2027 belum ditentukan. Situs ini tidak menampilkan kontak pribadi pengurus. Belum ada kepastian kanal dan waktu pengumuman kontak resmi.',
   ],
   [
     'Dari mana informasi di portal ini?',
@@ -449,7 +449,7 @@ const matches = (p, q) => {
   return wordMatch(
     [
       p.name,
-      'proker program kerja',
+      
       p.desc,
       p.field,
       p.unit,
@@ -514,9 +514,9 @@ function directory() {
     title(
       'Pratinjau · Direktori 2027',
       'Program kerja',
-      '49 program dan tanggung jawab, berkelompok per departemen dan pengurus inti. 44 belum dijadwalkan, artinya tanggalnya belum dikunci, bukan dibatalkan.',
+      '49 program dan tanggung jawab, berkelompok per departemen dan pengurus inti. 44 belum dijadwalkan, artinya tanggalnya belum dikunci, pelaksanaannya belum dipastikan.',
     ) +
-    '<h2 class="sr-only">Daftar program</h2><div class="filters agenda-filters"><div class="field grow"><span>Cari program</span>' +
+    '<h2 class="sr-only">Daftar program</h2><div class="filters program-filters"><div class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari, teknologi', 'Cari program') +
     '</div><label class="field"><span>Departemen dan pengurus inti</span><select id="unit">' +
     opt([['', 'Semua'], ...units.map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])], category) +

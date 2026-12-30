@@ -6,7 +6,7 @@ Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2
 
 **Demo pratinjau:** https://lokaeksplora-v3.vercel.app (versi Jono, pratinjau; snapshot ini belum tentu sama dengan deployment sampai diverifikasi sesudah push). Ini pratinjau perencanaan, belum situs resmi.
 
-> Status pratinjau, belum situs resmi dan diarahkan `noindex` melalui meta dan header. Konten 2027 adalah rencana: tanggal Opsi belum ditetapkan, nama dan foto pengurus belum ditampilkan, kontak resmi belum diumumkan. Formulir OPREC dan aspirasi adalah simulasi lokal yang tidak mengirim atau menyimpan data. Ilustrasi hero adalah ilustrasi, bukan dokumentasi kegiatan.
+> Status pratinjau, belum situs resmi dan diarahkan `noindex` melalui meta dan header. Konten 2027 adalah rencana: tanggal Opsi belum ditetapkan, nama dan foto pengurus belum ditampilkan, kontak resmi belum ditentukan. Formulir OPREC dan aspirasi adalah simulasi lokal yang tidak mengirim atau menyimpan data. Ilustrasi hero adalah ilustrasi, bukan dokumentasi kegiatan.
 
 ## Visualisasi
 
@@ -40,7 +40,7 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 ## Data dan logic
 
 - Sumber data: Kalender HIMAKOM 2027, Organigram, dan Pendataan Program Kerja 2027, tiga spreadsheet terpisah yang tidak digabung. Salinan di repo diperiksa 30 Desember 2026. Bila berbeda, dokumen yang disahkan forum yang berlaku.
-- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 terjadwal (rencana), 1 opsi tanggal MUKER, 1 direncanakan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, bukan dibatalkan. Istilah pertama di tiap halaman diberi kepanjangan atau glosa: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM).
+- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 terjadwal (rencana), 1 opsi tanggal MUKER, 1 direncanakan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, pelaksanaannya belum dipastikan. Istilah pertama di tiap halaman diberi kepanjangan atau glosa: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM).
 - `events.js` 13 agenda, tiap agenda terhubung ke program lewat `pid`. Agenda tersembunyi, batal, contoh, atau bertanggal tidak valid tidak dirender di antarmuka. Karena data klien tetap dapat dibaca, agenda internal tidak boleh dimasukkan ke `events.js`.
 - Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Kegiatan Ditunda dikecualikan dari pemeriksaan bentrok, agenda terdekat, dan berkas kalender, tetapi tetap tampil berlabel di daftar dan kalender semua filter kepastian. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal. Belum ada kegiatan ditunda saat ini.
 - Tautan dalam yang tidak valid membuka modal Tautan tidak tersedia dan alamat diarahkan ke halaman terdekat yang tersedia. Fokus keyboard kembali ke elemen pembuka sesudah dialog ditutup, dan Ctrl+K tidak mengganti dialog formulir yang sedang terbuka.

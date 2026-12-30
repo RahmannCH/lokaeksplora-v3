@@ -139,7 +139,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "HIMAKOM Partnership",
-    "desc": "Membangun kerja sama dengan mitra untuk program kerja HIMAKOM. Mitra dan bentuk kerja sama belum diumumkan.",
+    "desc": "Membangun kerja sama dengan mitra untuk program kerja HIMAKOM. Mitra dan bentuk kerja sama belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -391,7 +391,7 @@ export const programs=[
     "unit": "HARMONI",
     "field": "Umum",
     "name": "Imagine Week of HIMAKOM",
-    "desc": "Rangkaian acara Imagine Week of HIMAKOM. Rincian acaranya belum diumumkan.",
+    "desc": "Rangkaian acara Imagine Week of HIMAKOM. Rincian acaranya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -427,7 +427,7 @@ export const programs=[
     "unit": "PADI",
     "field": "Umum",
     "name": "Borneo Youth Tech Competition (BYTECOMP)",
-    "desc": "Mengadakan Borneo Youth Tech Competition (BYTECOMP). Kategori peserta dan jadwalnya belum diumumkan.",
+    "desc": "Mengadakan Borneo Youth Tech Competition (BYTECOMP). Kategori peserta dan jadwalnya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
