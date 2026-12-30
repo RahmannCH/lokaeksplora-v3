@@ -14,7 +14,7 @@ export const programs=[
     "field": "Umum",
     "name": "Musyawarah Kerja (MUKER)",
     "desc": "Musyawarah kerja pengurus baru. Tanggalnya masih berupa opsi dan belum ditetapkan.",
-    "status": "Opsi tanggal, belum pasti",
+    "status": "Opsi tanggal, belum ditetapkan",
     "when": "27–28 Feb/27–28 Mar/3–4 Apr 2027"
   },
   {

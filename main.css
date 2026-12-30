@@ -23,6 +23,9 @@
   --warm: #924616;
   --sand: #fff2e0;
   --nav: #05183c;
+  --event-scheduled: #11684f;
+  --event-option: #924616;
+  --event-postponed: #b42318;
   --w: 1190px;
   --head: 78px;
   color-scheme: light;
@@ -39,6 +42,9 @@
   --mint: #153b39;
   --warm: #ffca90;
   --sand: #482e20;
+  --event-scheduled: #8de5c1;
+  --event-option: #ffca90;
+  --event-postponed: #fda29b;
   color-scheme: dark;
 }
 * {
@@ -387,15 +393,14 @@ footer a:hover,
   background: #ffffff20;
   color: #fff;
 }
-.hero .alt {
-  background: rgba(3, 22, 60, 0.55);
+.hero .txt {
   color: #fff;
-  border-color: #ffffff8c;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.hero .alt:hover {
-  background: rgba(3, 22, 60, 0.78);
-  color: #fff;
-  border-color: #fff;
+.hero .txt:hover {
+  color: #dbeaff;
 }
 .navtools [data-act='menu'] {
   display: none;
@@ -449,9 +454,6 @@ footer a:hover,
   font-weight: 800;
   margin: 13px 0 19px;
   line-height: 1.12;
-}
-.hero h1 span {
-  color: #a5d0ff;
 }
 .hero .herostatus {
   margin-top: 14px;
@@ -1312,7 +1314,7 @@ body.menu {
     padding-inline: 13px;
     gap: 7px;
   }
-  .hero .alt svg,
+  .hero .txt svg,
   .event .badge {
     display: none;
   }
@@ -1359,9 +1361,6 @@ body.menu {
   }
   .sectiontop .txt {
     font-size: 0.85rem;
-  }
-  .hero .alt {
-    background: #03163c7a;
   }
 }
 @media (max-width: 370px) {
@@ -1654,3 +1653,53 @@ form[hidden] {
 
 .card:has(.cardlink:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:400px){.calendar{padding-inline:4px}}
+
+/* v8: tiga nada semantik agenda, panel tanggal, indeks program */
+.tone-scheduled { --event: var(--event-scheduled); }
+.tone-option { --event: var(--event-option); }
+.tone-postponed { --event: var(--event-postponed); }
+.badge.postponed { background: #fdecea; color: #8f1d12; }
+:root[data-mode='dark'] .badge.postponed { background: #4a1d16; color: #ffb4a2; }
+.dot.plain { background: transparent; border: 2px solid var(--muted); }
+.event .certainty { font-weight: 650; color: var(--ink); }
+.pending { font-size: 0.78rem; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 600; }
+.datepanel { align-self: start; }
+.datepanel h3 { margin-bottom: 14px; }
+.datepanel ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 14px; }
+.datepanel li { display: flex; gap: 11px; align-items: start; }
+.datepanel li .dot { margin-top: 7px; }
+.datepanel li b { display: block; font-size: 0.95rem; }
+.datepanel li small { display: block; margin-top: 2px; line-height: 1.45; }
+.datepanel .txt { margin-top: 10px; }
+.progindex { border-top: 1px solid var(--line); }
+.progrow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.progrow:hover { background: var(--soft); }
+.progno { font: 750 0.95rem/1.4 PJ, Arial, sans-serif; color: var(--muted); padding-top: 2px; }
+.progmain h4 { font-size: 1.05rem; margin: 0 0 4px; }
+.progmain p { font-size: 0.93rem; max-width: 72ch; }
+.progmeta { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; justify-content: flex-end; padding-top: 2px; }
+.progmeta small { color: var(--muted); }
+.progrow:has(.cardlink:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .progrow { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 14px 2px; }
+  .progmeta { grid-column: 2; justify-content: flex-start; }
+  .progmeta > svg { display: none; }
+  .datepanel { margin-top: 4px; }
+}
+@media (forced-colors: active) {
+  .progrow, .datepanel { border: 1px solid CanvasText; }
+  .dot.plain { border-color: CanvasText; }
+}
+@media (max-width: 580px) {
+  .hero .actions { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hero .btn { flex: none; }
+  .event .badge { display: none; }
+}

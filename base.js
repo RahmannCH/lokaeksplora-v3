@@ -62,7 +62,6 @@ export const empty = (t, p = '') =>
 export const note = (s) => '<div class="note">' + icon('info', 19) + '<span>' + s + '</span></div>'
 export const title = (k, t, d = '') =>
   '<div class="heading"><div class="eyebrow">' +
-  star +
   esc(k) +
   '</div><h1>' +
   esc(t) +
@@ -70,7 +69,20 @@ export const title = (k, t, d = '') =>
   (d ? '<p>' + esc(d) + '</p>' : '') +
   '</div>'
 export const dialog = $('dialog')
-let opener, clock
+let opener, openerKey, suppressRestore, clock
+const keyOf = (el) =>
+  el?.dataset?.act
+    ? '[data-act="' + el.dataset.act + '"]'
+    : el?.id
+      ? '#' + el.id
+      : el?.getAttribute?.('href')
+        ? 'a[href="' + el.getAttribute('href') + '"]'
+        : ''
+export function closeForNavigation() {
+  if (!dialog.open) return
+  suppressRestore = true
+  dialog.close()
+}
 export function toast(s) {
   const el = dialog.open ? $('#feedback') : $('#toast')
   el.textContent = s
@@ -78,7 +90,10 @@ export function toast(s) {
   clock = setTimeout(() => (el.textContent = ''), 3700)
 }
 export function modal(t, content) {
-  if (!dialog.open) opener = document.activeElement
+  if (!dialog.open) {
+    opener = document.activeElement
+    openerKey = keyOf(opener)
+  }
   dialog.innerHTML =
     '<div class="bar modalbar"><h2 id="modalTitle" tabindex="-1">' +
     esc(t) +
@@ -92,10 +107,17 @@ export function modal(t, content) {
   ;($('#dialog [autofocus]') || $('#modalTitle')).focus({ preventScroll: true })
 }
 dialog.addEventListener('close', () => {
-  if (!dialog.open) {
-    dialog.innerHTML = ''
-    if (opener?.isConnected) opener.focus({ preventScroll: true })
+  if (dialog.open) return
+  dialog.innerHTML = ''
+  if (suppressRestore) {
+    suppressRestore = false
+    return
   }
+  const target =
+    (opener?.isConnected && opener !== document.body ? opener : null) ||
+    (openerKey ? document.querySelector(openerKey) : null) ||
+    $('#main')
+  target?.focus?.({ preventScroll: true })
 })
 dialog.addEventListener('click', (e) => {
   if (e.target === dialog) {

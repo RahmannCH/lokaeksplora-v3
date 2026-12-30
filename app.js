@@ -10,6 +10,7 @@ import {
   line,
   modal,
   dialog,
+  closeForNavigation,
   toast,
   opt,
   download,
@@ -22,13 +23,23 @@ import { months, range, wita, phase, upcoming, pad, ics, conflicts, isPublic } f
 import { events } from './events.js'
 import { departments as deps } from './departments.js'
 import { programs as progs } from './programs.js'
-import { workspace, workAction, posts, workChange } from './work.js'
+import { workAction, posts, workChange } from './work.js'
 const icons = ['handshake', 'users', 'trophy', 'hand-heart', 'megaphone', 'party-popper', 'code-xml']
 const units = [...new Set(progs.map((p) => p.unit))]
 const pub = events.filter(isPublic)
 const deptName = (d) =>
   ['HARMONI', 'PADI'].includes(d.key) ? 'Kepanjangan nama menunggu pengesahan' : d.name
-const safeColor = (c) => (/^#[0-9a-f]{6}$/i.test(c || '') ? c : '#174fb9')
+const eventTone = (e) => (e.status === 'Ditunda' ? 'postponed' : e.option ? 'option' : 'scheduled')
+const certaintyLabel = (e) =>
+  e.status === 'Ditunda'
+    ? 'Ditunda'
+    : e.option
+      ? 'Opsi · Belum ditetapkan'
+      : 'Tanggal terjadwal (rencana)'
+const certaintyMatch = (e) =>
+  e.status === 'Ditunda' ||
+  filter === 'all' ||
+  (filter === 'pilihan' ? e.option : !e.option)
 const place = (e) =>
   e.room && !['belum ditentukan', 'belum dikonfirmasi'].includes(e.room.trim().toLowerCase())
     ? e.room
@@ -36,11 +47,11 @@ const place = (e) =>
 const faq = [
   [
     'Bagaimana cara bergabung dengan Loka Eksplora?',
-    'Rekrutmen direncanakan dua gelombang pada Januari 2027, dilanjutkan wawancara dan pengumuman hasil pada 5 Februari 2027. Kanal pendaftaran resminya belum dibuka di situs ini. Formulir yang ada saat ini hanya simulasi dan tidak mendaftarkan siapa pun.',
+    'OPREC (rekrutmen terbuka) direncanakan dua gelombang pada Januari 2027, dilanjutkan wawancara dan pengumuman hasil pada 5 Februari 2027. Kanal pendaftaran resminya belum dibuka di situs ini. Formulir yang ada saat ini hanya simulasi dan tidak mendaftarkan siapa pun.',
   ],
   [
-    'Apa arti tanggal pasti dan opsi?',
-    'Tanggal Pasti mengikuti kalender perencanaan. Tanggal Opsi adalah alternatif yang belum ditetapkan. Tiga tanggal Opsi MUKER adalah alternatif untuk satu kegiatan yang sama, bukan tiga kegiatan. Tunggu pengumuman resmi sebelum membuat komitmen.',
+    'Apa arti tanggal terjadwal (rencana), opsi, dan ditunda?',
+    'Tanggal terjadwal (rencana) mengikuti kalender perencanaan dan masih dapat berubah mengikuti keputusan forum. Tanggal opsi adalah alternatif yang belum ditetapkan. Tiga tanggal opsi Musyawarah Kerja (MUKER) adalah alternatif untuk satu kegiatan yang sama, bukan tiga kegiatan. Kegiatan berlabel Ditunda jangan dijadikan acuan tanggal. Tunggu pengumuman resmi sebelum membuat komitmen.',
   ],
   [
     'Bagaimana mencari kegiatan sesuai minat?',
@@ -52,7 +63,7 @@ const faq = [
   ],
   [
     'Di mana kontak dan alamat sekretariat?',
-    'Kontak resmi, media sosial, alamat sekretariat, dan jam layanan periode 2027 belum diumumkan. Situs ini tidak menampilkan kontak pribadi pengurus. Pengumuman kontak resmi akan dimuat di halaman ini dan kanal resmi HIMAKOM.',
+    'Kontak resmi, media sosial, alamat sekretariat, dan jam layanan periode 2027 belum diumumkan. Situs ini tidak menampilkan kontak pribadi pengurus. Belum ada kepastian kanal dan waktu pengumuman kontak resmi.',
   ],
   [
     'Dari mana informasi di portal ini?',
@@ -138,10 +149,10 @@ function closeMenu() {
 }
 const badge = (s, c = '') => '<span class="badge ' + esc(c) + '">' + esc(s) + '</span>'
 const eventRow = (e) =>
-  '<button class="event" data-act="event:' +
+  '<button class="event tone-' +
+  eventTone(e) +
+  '" data-act="event:' +
   esc(e.id) +
-  '" style="--event:' +
-  safeColor(e.color) +
   '"><span class="datebox"><strong>' +
   e.start.slice(-2) +
   '</strong><span>' +
@@ -151,12 +162,14 @@ const eventRow = (e) =>
   '</b><span class="meta"><span>' +
   icon('calendar-days', 16) +
   range(e) +
+  '</span><span class="certainty"><i class="dot" aria-hidden="true"></i>' +
+  esc(certaintyLabel(e)) +
   '</span><span>' +
   icon('map-pin', 16) +
   esc(place(e)) +
   '</span></span></span><span class="badge ' +
-  (e.option ? 'warm' : '') +
-  '"><i class="dot"></i>' +
+  (e.status === 'Ditunda' ? 'postponed' : e.option ? 'warm' : 'green') +
+  '">' +
   esc(phase(e)) +
   '</span>' +
   icon('chevron-right', 19) +
@@ -171,64 +184,53 @@ const eventList = (arr) =>
 function mini() {
   const start = (new Date(Date.UTC(2027, month - 1, 1)).getUTCDay() + 6) % 7,
     max = new Date(Date.UTC(2027, month, 0)).getUTCDate()
-  let days = '<span></span>'.repeat(start),
-    legend = new Map()
+  let days = '<span></span>'.repeat(start)
   for (let i = 1; i <= max; i++) {
     const date = '2027-' + pad(month) + '-' + pad(i),
-      hits = pub.filter(
-        (e) =>
-          e.start <= date &&
-          e.end >= date &&
-          (filter === 'all'
-            ? true
-            : filter === 'pilihan'
-              ? e.option && e.status !== 'Ditunda'
-              : filter === 'pasti'
-                ? !e.option && e.status !== 'Ditunda'
-                : true),
-      ),
+      hits = pub.filter((e) => e.start <= date && e.end >= date && certaintyMatch(e)),
       e = hits[0]
-    const style = e ? ' style="--event:' + safeColor(e.color) + '"' : ''
-    for (const hit of hits) {
-      const key = hit.pid === 23 ? 'lkmm' : hit.option ? 'opsi-muker' : 'ev' + hit.id
-      if (!legend.has(key))
-        legend.set(key, {
-          color: safeColor(hit.color),
-          label:
-            hit.pid === 23
-              ? 'LKMM Pra Dasar'
-              : hit.option
-                ? 'Opsi MUKER, belum ditetapkan'
-                : hit.name
-                    .replace('OPREC Gelombang', 'Gelombang')
-                    .replace('Wawancara OPREC', 'Wawancara'),
-        })
-    }
     days +=
       '<button type="button" class="day ' +
-      (e ? 'has ' + (e.start === date ? 'begin ' : '') + (e.end === date ? 'finish ' : '') : '') +
+      (e
+        ? 'has tone-' +
+          eventTone(e) +
+          ' ' +
+          (e.start === date ? 'begin ' : '') +
+          (e.end === date ? 'finish ' : '')
+        : '') +
       (date === day ? ' picked' : '') +
       '" data-act="day:' +
       date +
       '" aria-pressed="' +
       (date === day) +
       '" aria-label="' +
-      esc(i + ' ' + months[month - 1] + ' 2027 ' + hits.map((t) => t.name).join(', ')) +
-      '"' +
-      style +
-      '>' +
+      esc(
+        i +
+          ' ' +
+          months[month - 1] +
+          ' 2027' +
+          (hits.length
+            ? ': ' + hits.map((t) => t.name + ' (' + certaintyLabel(t) + ')').join(', ')
+            : ''),
+      ) +
+      '">' +
       i +
       (hits.length > 1
         ? '<span class="caldots" aria-hidden="true">' +
           hits
             .slice(0, 3)
-            .map((t) => '<i class="dot" style="--event:' + safeColor(t.color) + '"></i>')
+            .map((t) => '<i class="dot tone-' + eventTone(t) + '"></i>')
             .join('') +
           (hits.length > 3 ? '<small>+' + (hits.length - 3) + '</small>' : '') +
           '</span>'
         : '') +
       '</button>'
   }
+  const legend = [
+    ['scheduled', 'Tanggal terjadwal (rencana)'],
+    ['option', 'Opsi, belum ditetapkan'],
+    ['postponed', 'Ditunda'],
+  ]
   return (
     '<div class="calendar"><div class="bar"><h3>' +
     months[month - 1] +
@@ -240,42 +242,76 @@ function mini() {
       .map((v) => '<span class="weekday">' + v + '</span>')
       .join('') +
     days +
-    '</div><div class="legend">' +
-    ([...legend.values()]
+    '</div><div class="legend" aria-label="Keterangan warna tanggal">' +
+    legend
       .map(
-        (item) =>
-          '<span><i class="dot" style="--event:' + item.color + '"></i>' + esc(item.label) + '</span>',
+        ([tone, label]) =>
+          '<span><i class="dot tone-' + tone + '"></i>' + esc(label) + '</span>',
       )
-      .join('') || 'Tidak ada agenda pada pilihan filter ini.') +
+      .join('') +
     '</div></div>'
+  )
+}
+function datePanel() {
+  const rows = [
+    [
+      'scheduled',
+      'Tanggal terjadwal (rencana)',
+      'Tanggal pada kalender perencanaan 2027. Masih dapat berubah mengikuti keputusan forum.',
+    ],
+    [
+      'option',
+      'Opsi, belum ditetapkan',
+      'Tanggal alternatif. Tiga opsi Musyawarah Kerja (MUKER) adalah satu kegiatan, bukan tiga kegiatan.',
+    ],
+    [
+      'postponed',
+      'Ditunda',
+      'Kegiatan ditunda dan tetap tampil berlabel. Tanggalnya jangan dijadikan acuan.',
+    ],
+    [
+      '',
+      'Belum dijadwalkan',
+      'Program belum dikunci tanggalnya. Belum dijadwalkan bukan berarti dibatalkan.',
+    ],
+  ]
+  return (
+    '<aside class="card datepanel" aria-label="Cara membaca tanggal"><h3>Cara membaca tanggal</h3><ul>' +
+    rows
+      .map(
+        ([tone, label, desc]) =>
+          '<li>' +
+          (tone ? '<i class="dot tone-' + tone + '" aria-hidden="true"></i>' : '<i class="dot plain" aria-hidden="true"></i>') +
+          '<span><b>' +
+          esc(label) +
+          '</b><small>' +
+          esc(desc) +
+          '</small></span></li>',
+      )
+      .join('') +
+    '</ul><p class="small">Semua waktu WITA. Jam dan lokasi yang tertulis Belum ditentukan memang belum dikunci.</p>' +
+    link('agenda', 'Buka kalender agenda', 'calendar-days', 'txt') +
+    '</aside>'
   )
 }
 function monthEvents() {
   return pub.filter(
     (e) =>
-      (filter === 'all'
-        ? true
-        : filter === 'pilihan'
-          ? e.option && e.status !== 'Ditunda'
-          : filter === 'pasti'
-            ? !e.option && e.status !== 'Ditunda'
-            : true) &&
+      certaintyMatch(e) &&
       (!day
         ? e.start.slice(0, 7) <= '2027-' + pad(month) && e.end.slice(0, 7) >= '2027-' + pad(month)
         : e.start <= day && e.end >= day),
   ).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.id - b.id)
 }
 function agenda(home = false) {
-  const arr = home && !homePicked ? upcoming(pub).slice(0, 3) : monthEvents()
-  const label =
-    home && !homePicked
-      ? 'Agenda terdekat'
-      : day
-        ? Number(day.slice(8)) + ' ' + months[month - 1]
-        : months[month - 1] + ' 2027'
+  const arr = home ? upcoming(pub).slice(0, 3) : monthEvents()
+  const label = home
+    ? 'Agenda terdekat'
+    : day
+      ? Number(day.slice(8)) + ' ' + months[month - 1]
+      : months[month - 1] + ' 2027'
   return (
     '<div class="split"><div><div class="bar sectiontop"><h2>' +
-    star +
     label +
     '</h2>' +
     (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Semua bulan', 'list', 'txt')) +
@@ -290,38 +326,36 @@ function agenda(home = false) {
         opt(
           [
             ['all', 'Semua'],
-            ['pasti', 'Pasti'],
+            ['terjadwal', 'Terjadwal (rencana)'],
             ['pilihan', 'Opsi'],
           ],
           filter,
         ) +
-        '</select></label></div>'
+        '</select></label></div><p class="small">Kegiatan berlabel Ditunda tetap tampil pada semua pilihan kepastian tanggal.</p>'
       : '') +
-    (day || (homePicked && home)
-      ? btn('resetday', day ? 'Hapus filter tanggal' : 'Kembali ke agenda terdekat', 'x', 'txt')
-      : '') +
+    (!home && day ? btn('resetday', 'Hapus filter tanggal', 'x', 'txt') : '') +
     '<div aria-live="polite">' +
     eventList(arr) +
     '</div>' +
     (home
-      ? '<p class="mini space">Pratinjau kalender 2027 · Waktu Indonesia Tengah (WITA). Tanggal bertanda Opsi belum ditetapkan.</p>'
+      ? '<p class="mini space">Pratinjau kalender 2027 · Waktu Indonesia Tengah (WITA). Agenda terdekat tidak memuat kegiatan yang ditunda.</p>'
       : '<div class="space">' +
         note(
-          'Tanggal Pasti mengikuti kalender perencanaan, tanggal Opsi belum ditetapkan. Tiga opsi MUKER merujuk pada satu kegiatan. Kegiatan rutin sampingan dapat berjalan bersamaan dengan kegiatan utama, dua kegiatan utama tidak boleh bersamaan. Jam dan lokasi yang belum ditentukan belum ada tanggal pengumumannya.',
+          'Tanggal terjadwal (rencana) mengikuti kalender perencanaan dan masih dapat berubah. Tanggal opsi belum ditetapkan, dan tiga opsi Musyawarah Kerja (MUKER) merujuk pada satu kegiatan. Kegiatan berlabel Ditunda tetap tampil di semua filter kepastian, tetapi tidak masuk agenda terdekat dan tidak dapat disimpan ke kalender. Jam dan lokasi yang belum ditentukan belum ada tanggal pengumumannya.',
         ) +
         '</div>') +
-    '</div><aside class="sticky" aria-label="Kalender bulan">' +
-    mini() +
-    '</aside></div>'
+    '</div>' +
+    (home ? datePanel() : '<aside class="sticky" aria-label="Kalender bulan">' + mini() + '</aside>') +
+    '</div>'
   )
 }
 function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka <span>Eksplora</span></h1><p>Kalender kegiatan, 49 program kerja, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Status pratinjau. Tanggal opsi belum ditetapkan. Ilustrasi hero adalah ilustrasi identitas kabinet, bukan dokumentasi kegiatan. Pendaftaran OPREC dan aspirasi di situs ini masih simulasi dan tidak mengirim data.</p><div class="actions">' +
+    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program kerja, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Status pratinjau. Tanggal opsi belum ditetapkan. Ilustrasi hero adalah ilustrasi identitas kabinet, bukan dokumentasi kegiatan. Pendaftaran OPREC (rekrutmen terbuka) dan aspirasi di situs ini masih simulasi dan tidak mengirim data.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
-    link('program', 'Lihat 49 program', 'list', 'btn alt') +
+    link('program', 'Lihat 49 program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
     agenda(true) +
     '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Contoh dari direktori, urutannya bukan peringkat prioritas. Lihat semua 49 program di direktori.</p></div>' +
@@ -346,28 +380,48 @@ const statusClass = (status) =>
       : status === 'Berjalan sepanjang 2027'
         ? 'green'
         : ''
-function progCard(p, grouped = false) {
-  const tag = grouped ? 'h4' : 'h3'
+const isException = (p) => p.status !== 'Belum dijadwalkan'
+function progCard(p) {
   return (
-    '<article class="card">' +
-    (grouped
-      ? ''
-      : '<span class="eyeline row">' + icon(uIcon(p.unit), 21) + esc(p.unit) + '</span>') +
-    '<' +
-    tag +
-    '><button type="button" class="cardlink" data-act="prog:' +
+    '<article class="card"><span class="eyeline row">' +
+    icon(uIcon(p.unit), 21) +
+    esc(p.unit) +
+    (['HARMONI', 'PADI'].includes(p.unit)
+      ? '<span class="pending">Kepanjangan nama menunggu pengesahan</span>'
+      : '') +
+    '</span><h3><button type="button" class="cardlink" data-act="prog:' +
     esc(p.id) +
     '">' +
     esc(p.name) +
-    '</button></' +
-    tag +
-    '><p>' +
+    '</button></h3><p>' +
     esc(p.desc) +
     '</p><span class="bottom">' +
-    badge(p.status, statusClass(p.status)) +
+    (isException(p) ? badge(p.status, statusClass(p.status)) : '<span class="small">Belum dijadwalkan</span>') +
     (saved.includes(p.id)
       ? '<span class="small">' + icon('bookmark', 18) + ' Tersimpan</span>'
       : icon('chevron-right', 18)) +
+    '</span></article>'
+  )
+}
+function progRow(p) {
+  return (
+    '<article class="progrow"><span class="progno" aria-hidden="true">' +
+    String(p.id).padStart(2, '0') +
+    '</span><div class="progmain"><h4><button type="button" class="cardlink" data-act="prog:' +
+    esc(p.id) +
+    '">' +
+    esc(p.name) +
+    '</button></h4><p>' +
+    esc(p.desc) +
+    '</p></div><span class="progmeta">' +
+    (isException(p)
+      ? badge(p.status, statusClass(p.status)) +
+        (p.when && p.when !== '—' ? '<small>' + esc(p.when) + '</small>' : '')
+      : '') +
+    (saved.includes(p.id)
+      ? '<span class="small">' + icon('bookmark', 16) + ' Tersimpan</span>'
+      : '') +
+    icon('chevron-right', 18) +
     '</span></article>'
   )
 }
@@ -416,14 +470,16 @@ function progResults() {
     .filter(([, rows]) => rows.length)
   const unitLabel = (unit) => {
     const dept = deps.find((d) => d.key === unit)
-    return dept && !['HARMONI', 'PADI'].includes(dept.key) ? unit + ' · ' + dept.name : unit
+    if (['HARMONI', 'PADI'].includes(unit))
+      return unit + ' · Kepanjangan nama menunggu pengesahan'
+    return dept ? unit + ' · ' + dept.name : unit
   }
   return (
     '<div class="bar sectiontop"><p class="small">' +
     a.length +
     ' dari ' +
     progs.length +
-    ' entri</p>' +
+    ' entri. Tanpa badge berarti belum dijadwalkan.</p>' +
     btn('clear', 'Atur ulang', 'rotate-ccw', 'txt') +
     '</div>' +
     (groups
@@ -435,14 +491,12 @@ function progResults() {
           esc(unitLabel(unit)) +
           '</h3><span class="small">' +
           rows.length +
-          ' program</span></div><div class="grid">' +
-          rows.map((p) => progCard(p, true)).join('') +
+          ' program</span></div><div class="progindex">' +
+          rows.map(progRow).join('') +
           '</div></section>',
       )
       .join('') ||
-      '<div class="grid">' +
-        empty('Tidak ada program yang cocok', 'Gunakan kata lain atau atur ulang filter.') +
-        '</div>')
+      empty('Tidak ada program yang cocok', 'Gunakan kata lain atau atur ulang filter.'))
   )
 }
 function directory() {
@@ -450,7 +504,7 @@ function directory() {
     title(
       'Direktori 2027',
       'Program kerja',
-      '37 program departemen dan 12 program atau tanggung jawab pengurus inti, berkelompok per unit. Dari 49 program, 3 sudah terjadwal, 1 menunggu penetapan tanggal MUKER, 1 berjalan sepanjang 2027, dan 44 belum dijadwalkan. Belum dijadwalkan berarti tanggalnya belum dikunci, bukan dibatalkan.',
+      '37 program departemen dan 12 program atau tanggung jawab pengurus inti, berkelompok per unit. Dari 49 program, 3 sudah terjadwal, 1 menunggu penetapan tanggal Musyawarah Kerja (MUKER), 1 berjalan sepanjang 2027, dan 44 belum dijadwalkan. Belum dijadwalkan berarti tanggalnya belum dikunci, bukan dibatalkan.',
     ) +
     '<h2 class="sr-only">Daftar program</h2><div class="filters"><label class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari, teknologi') +
@@ -469,7 +523,7 @@ const leaders = [
   ['Ketua Umum', 'Memimpin kabinet serta mengoordinasikan pengurus inti dan departemen.'],
   [
     'Wakil Ketua',
-    'Mengelola ICRC untuk memantau koneksi dan kinerja pengurus, serta menyusun Kalender HIMAKOM.',
+    'Mengelola Internal Connections and Resource Control (ICRC) untuk memantau koneksi dan kinerja pengurus, serta menyusun Kalender HIMAKOM.',
   ],
   [
     'Sekretaris Umum',
@@ -485,14 +539,14 @@ function organisation() {
     title(
       'Kabinet 2027',
       'Struktur Loka Eksplora',
-      'Empat pengurus inti dan tujuh departemen. Wakil Ketua mengelola ICRC, yaitu pemantauan koneksi dan kinerja pengurus, serta Kalender HIMAKOM. Nama dan foto pengurus ditampilkan setelah persetujuan dan pelantikan.',
+      'Empat pengurus inti dan tujuh departemen. Wakil Ketua mengelola Internal Connections and Resource Control (ICRC), yaitu pemantauan koneksi dan kinerja pengurus, serta Kalender HIMAKOM. Nama dan foto pengurus belum ditampilkan.',
     ) +
     '<div class="stack">' +
     note(
-      'Visi, misi, dan arah gerak kabinet ditampilkan di sini setelah disahkan forum. Teks rancangan yang belum disahkan tidak ditampilkan sebagai arah resmi kabinet.',
+      'Visi, misi, dan arah gerak kabinet belum ditampilkan di sini. Teks rancangan yang belum disahkan tidak ditampilkan sebagai arah resmi kabinet.',
     ) +
     note(
-      'Istilah departemen mengikuti Organigram 2027. Kepanjangan nama HARMONI dan PADI ditampilkan setelah pengesahan.',
+      'Istilah departemen mengikuti Organigram 2027. HARMONI dan PADI: kepanjangan nama menunggu pengesahan.',
     ) +
     '</div><section class="block"><h2>Pengurus inti</h2><div class="orgchart">' +
     leaders
@@ -502,7 +556,7 @@ function organisation() {
           esc(n) +
           '</h3><p>' +
           esc(t) +
-          '</p><span class="small">Nama menunggu persetujuan</span><br>' +
+          '</p><span class="small">Nama belum ditampilkan</span><br>' +
           btn('unitlink:' + (i ? n : 'Pengurus Inti'), 'Lihat tanggung jawab', 'list', 'txt') +
           '</article>',
       )
@@ -573,7 +627,7 @@ function news() {
           .join('') ||
           empty(
             'Belum ada kabar yang disahkan',
-            'Kabar kegiatan diterbitkan setelah kegiatan berjalan dan laporannya ditinjau pengurus. Rencana kegiatan ada di halaman Agenda.',
+            'Belum ada kabar yang disahkan untuk halaman ini. Rencana kegiatan ada di halaman Agenda.',
           )) +
         '</div><div class="space">' +
         link('agenda', 'Lihat rencana kegiatan', 'calendar-days', 'btn alt') +
@@ -582,12 +636,12 @@ function news() {
         ? '<div class="grid galgrid"><article class="card"><img class="gal" src="assets/latar-640.svg" width="640" height="656" alt="Monogram L dengan bintang empat arah" loading="lazy" decoding="async"><h3><button type="button" class="cardlink" data-act="gallery:0">Identitas Loka Eksplora</button></h3><span class="small">Aset kabinet, bukan dokumentasi kegiatan · Dua versi logo</span></article>' +
           empty(
             'Dokumentasi kegiatan belum tersedia',
-            'Dokumentasi kegiatan 2027 belum tersedia karena kegiatannya belum berjalan. Foto diterbitkan dengan keterangan kegiatan, tanggal, dan izin tampil dari yang ada di foto.',
+            'Dokumentasi kegiatan 2027 belum tersedia di halaman ini. Yang tampil baru aset identitas kabinet.',
           ) +
           '</div>'
         : t === 'Transparansi'
           ? note(
-              'Laporan keuangan 2027 diterbitkan setelah diverifikasi Bendahara Umum dan disahkan sesuai mekanisme kabinet. Angka periode 2026 tidak menjadi saldo awal 2027 secara otomatis.',
+              'Laporan keuangan 2027 belum terbit di halaman ini. Angka periode 2026 tidak menjadi saldo awal 2027 secara otomatis.',
             )
           : '<div class="stack">' +
             note(
@@ -595,11 +649,11 @@ function news() {
             ) +
             fold(
               'Periode 2027',
-              'Loka Eksplora, pratinjau kepengurusan 2027. Dokumen arsip publik periode ini belum diterbitkan di halaman ini.',
+              'Loka Eksplora, pratinjau kepengurusan 2027. Dokumen arsip publik periode ini belum tersedia di halaman ini.',
             ) +
             fold(
               'Periode sebelumnya',
-              'Ringkasan referensi periode sebelumnya diterbitkan setelah selesai ditinjau. Dokumen lengkapnya tidak ditautkan di halaman publik ini.',
+              'Ringkasan referensi periode sebelumnya belum tersedia di halaman ini. Dokumen lengkapnya tidak ditautkan di halaman publik ini.',
             ) +
             '</div>')
   )
@@ -614,29 +668,88 @@ function help() {
     '</aside></div>'
   )
 }
+function invalidLink() {
+  modal(
+    'Tautan tidak tersedia',
+    '<div class="stack">' +
+      note(
+        'Tautan yang dibuka tidak tersedia atau sudah tidak berlaku. Alamat di bilah peramban sudah diarahkan ke halaman terdekat yang tersedia.',
+      ) +
+      '<div class="actions">' +
+      btn('close', 'Tutup') +
+      link('beranda', 'Ke beranda', 'house', 'btn alt') +
+      '</div></div>',
+  )
+}
 function draw() {
-  if (dialog.open) dialog.close()
+  closeForNavigation()
   closeMenu()
   const raw = location.hash.slice(1) || 'beranda'
-  let [key, id] = raw.split('/')
-  if (key === 'main') {
+  const parts = raw.split('/')
+  const key = parts[0]
+  const id = parts[1]
+  if (key === 'main' && parts.length === 1) {
     $('#main').focus()
     return
   }
-  if (key === 'beranda' && page !== 'beranda') {
-    homePicked = false
+  const numericId = /^\d+$/.test(id || '') ? Number(id) : NaN
+  const plainPages = ['beranda', 'agenda', 'program', 'organisasi', 'bantuan', 'kabar', 'galeri', 'arsip', 'transparansi']
+  let invalid = parts.length > 2
+  let canonical = key
+  let action = ''
+  if (!invalid && plainPages.includes(key) && !id) {
+    page = ['galeri', 'arsip', 'transparansi'].includes(key) ? 'kabar' : key
+    sub = key
+  } else if (!invalid && key === 'program' && progs.some((prog) => prog.id === numericId)) {
+    page = 'program'
+    sub = key
+    canonical = 'program/' + numericId
+    action = 'program'
+  } else if (!invalid && key === 'agenda' && pub.some((e) => e.id === numericId)) {
+    page = 'agenda'
+    sub = key
+    canonical = 'agenda/' + numericId
+    action = 'agenda'
+    month = +pub.find((e) => e.id === numericId).start.slice(5, 7)
+    day = ''
+    filter = 'all'
+  } else if (!invalid && key === 'kabar' && posts().some((r) => r.id === numericId)) {
+    page = 'kabar'
+    sub = key
+    canonical = 'kabar/' + numericId
+    action = 'kabar'
+  } else if (!invalid && key === 'oprec' && !id) {
+    page = 'agenda'
+    sub = 'agenda'
+    canonical = 'agenda'
+    action = 'oprec'
+  } else if (!invalid && key === 'aspirasi' && !id) {
+    page = 'bantuan'
+    sub = 'bantuan'
+    canonical = 'bantuan'
+    action = 'aspirasi'
+  } else if (!invalid && key === 'proker-pmb' && !id) {
+    page = 'program'
+    sub = 'program'
+    canonical = 'program/30'
+    action = 'program'
+  } else if (!invalid && aliases[key] && !id) {
+    page = aliases[key]
+    sub = page
+    canonical = page
+  } else {
+    invalid = true
+    page = ['program', 'agenda', 'kabar'].includes(key) ? key : 'beranda'
+    sub = page
+    canonical = page
+  }
+  if (location.hash !== '#' + canonical)
+    history.replaceState(null, '', '#' + canonical)
+  if (page === 'beranda') {
     day = ''
     filter = 'all'
     month = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
   }
-  if (key === 'agenda' && id && pub.find((e) => e.id === +id)) {
-    month = +pub.find((e) => e.id === +id).start.slice(5, 7)
-    day = ''
-    filter = 'all'
-  }
-  page = aliases[key] || key
-  sub = id || key
-  if (key === 'transparansi') page = 'kabar'
   document.body.classList.toggle('home', page === 'beranda')
   header()
   let content =
@@ -646,7 +759,7 @@ function draw() {
         ? title(
             'Kalender 2027',
             'Agenda HIMAKOM',
-            '10 jadwal bertanggal pasti dan 3 opsi MUKER dalam rencana kegiatan. Semua waktu menggunakan WITA.',
+            'OPREC (rekrutmen terbuka) dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar termasuk dalam 10 entri bertanggal terjadwal (rencana), ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Semua waktu menggunakan WITA.',
           ) +
           '<section id="schedule">' +
           agenda() +
@@ -657,39 +770,24 @@ function draw() {
             ? organisation()
             : page === 'kabar'
               ? news()
-              : page === 'bantuan'
-                ? help()
-                : page === 'pengurus'
-                  ? workspace(id)
-                  : title(
-                      'Loka Eksplora',
-                      'Halaman tidak tersedia',
-                      'Halaman ini tidak tersedia. Kembali ke beranda untuk melihat agenda dan program 2027.',
-                    ) + link('beranda', 'Ke beranda', 'house', 'btn')
+              : help()
   $('#main').innerHTML = page === 'beranda' ? content : '<div class="wrap section">' + content + '</div>'
   document.title =
     (page === 'beranda' ? 'Loka Eksplora 2027' : $('#main h1')?.textContent || 'Loka Eksplora') +
     ' | HIMAKOM FMIPA ULM'
   if ($('#find')) $('#find').value = term
-  if (key === 'aspirasi') simulate('aspirasi')
-  if (key === 'proker-pmb') program(30)
-  if (page === 'program' && progs.some((prog) => prog.id === +id)) program(+id)
-  if (page === 'agenda' && pub.some((e) => e.id === +id)) detail(+id)
-  if (key === 'oprec') simulate('oprec')
-  if (key === 'kabar' && id) {
-    const n = posts().findIndex((r) => r.id === Number(id))
-    if (n >= 0) article(n)
-    else
-      modal(
-        'Kabar tidak tersedia',
-        note('Kabar ini belum diterbitkan. Rencana kegiatan ada di halaman Agenda.'),
-      )
-  }
   const savedButton = $('[data-act=saved]')
   if (savedButton) savedButton.setAttribute('aria-pressed', String(onlySaved))
-  if (!dialog.open && !firstDraw) $('#main').focus({ preventScroll: true })
-  firstDraw = false
   window.scrollTo(0, 0)
+  if (invalid || action) $('#main').focus({ preventScroll: true })
+  if (invalid) invalidLink()
+  else if (action === 'program') program(key === 'proker-pmb' ? 30 : numericId)
+  else if (action === 'agenda') detail(numericId)
+  else if (action === 'kabar') article(posts().findIndex((r) => r.id === numericId))
+  else if (action === 'oprec') simulate('oprec')
+  else if (action === 'aspirasi') simulate('aspirasi')
+  else if (!firstDraw) $('#main').focus({ preventScroll: true })
+  firstDraw = false
 }
 function refreshCal() {
   let key = document.activeElement?.dataset.act
@@ -715,28 +813,23 @@ function detail(id) {
   modal(
     e.name,
     '<div class="stack"><div class="actions">' +
-      badge(
-        e.option ? 'Opsi · Belum ditetapkan' : 'Tanggal pasti',
-        e.option ? 'warm' : 'green',
-      ) +
-      badge(e.status, 'warm') +
+      badge(certaintyLabel(e), e.status === 'Ditunda' ? 'postponed' : e.option ? 'warm' : 'green') +
       '</div><p>' +
       esc(e.desc) +
       '</p><div>' +
       line('Tanggal', range(e)) +
       line('Jam (WITA)', '') +
       line('Lokasi', place(e)) +
-      line('Penanggung jawab', e.lead) +
-      line('Kategori', e.cat) +
-      line('Jenis', e.routine ? 'Rutin / Sampingan' : 'Utama') +
       '</div>' +
-      (e.option
-        ? note('Satu Musyawarah Kerja dengan tiga alternatif. Tanggal akhir menunggu keputusan forum.')
-        : '') +
+      (e.status === 'Ditunda'
+        ? note('Kegiatan ini ditunda. Tanggal di atas adalah tanggal rencana sebelumnya dan belum menjadi acuan baru.')
+        : e.option
+          ? note('Satu Musyawarah Kerja (MUKER) dengan tiga alternatif. Tanggal akhir menunggu keputusan forum.')
+          : '') +
       '<div><h3>Pemeriksaan bentrok tanggal</h3>' +
       (bentrok.length
         ? bentrok.map((c) => line(c.o.name, c.tags.join(' · '))).join('')
-        : '<p>Berdasarkan tanggal, tidak ada agenda publik lain yang tumpang tindih dengan kegiatan ini. Kegiatan rutin sampingan dapat berjalan bersamaan dengan kegiatan utama, dua kegiatan utama tidak boleh bersamaan. Jam belum ditentukan, jadi hasil ini perlu diperiksa lagi setelah jam diumumkan.</p>') +
+        : '<p>Berdasarkan tanggal, tidak ada agenda publik lain yang tumpang tindih dengan kegiatan ini. Jam belum ditentukan, jadi hasil ini perlu diperiksa lagi setelah jam diumumkan.</p>') +
       '</div>' +
       '<div class="actions">' +
       (!e.option && e.status !== 'Ditunda' && e.end >= wita()
@@ -746,7 +839,7 @@ function detail(id) {
       '</div>' +
       btn('prog:' + e.pid, 'Lihat rangkaian program', 'list', 'txt') +
       (e.pid === 1
-        ? '<p class="small">Pendaftaran resmi belum dibuka di situs ini. Tahap seleksi mengikuti jadwal di atas, kanal pendaftarannya belum ditentukan.</p>' +
+        ? '<p class="small">OPREC adalah rekrutmen terbuka. Pendaftaran resmi belum dibuka di situs ini dan kanal pendaftarannya belum ditentukan.</p>' +
           btn('try:oprec', 'Simulasi pendaftaran', 'clipboard-list', 'btn alt')
         : '') +
       '</div>',
@@ -760,11 +853,13 @@ function program(id) {
     p.name,
     '<div class="stack"><div class="actions">' +
       badge(p.unit) +
-      badge(p.status, statusClass(p.status)) +
+      (['HARMONI', 'PADI'].includes(p.unit)
+        ? '<span class="small">Kepanjangan nama menunggu pengesahan</span>'
+        : '') +
+      (isException(p) ? badge(p.status, statusClass(p.status)) : '') +
       '</div><p>' +
       esc(p.desc) +
       '</p>' +
-      (p.field && p.field !== 'Umum' ? line('Bidang', p.field) : '') +
       (es.length
         ? '<div><h3>Rangkaian kegiatan</h3>' + eventList(es) + '</div>'
         : line('Jadwal', p.when === '—' ? 'Belum dijadwalkan' : p.when)) +
@@ -791,7 +886,9 @@ function simulate(type) {
       esc(type) +
       '" novalidate autocomplete="off">' +
       note(
-        'Pratinjau. Formulir ini tidak mengirim data ke pengurus. Gunakan data contoh. Isian akan hilang saat dialog ditutup.',
+        op
+          ? 'Pratinjau OPREC (rekrutmen terbuka). Formulir ini tidak mengirim data ke pengurus. Gunakan data contoh. Isian akan hilang saat dialog ditutup.'
+          : 'Pratinjau. Formulir ini tidak mengirim data ke pengurus. Gunakan data contoh. Isian akan hilang saat dialog ditutup.',
       ) +
       '<p id="formError" class="formerror" role="alert" hidden></p>' +
       '<label>Nama samaran ' +
@@ -821,9 +918,9 @@ function lookup(s) {
     '</button>'
   if (!q) {
     $('#hits').innerHTML = [
-      ['prog:1', 'OPREC Kabinet Loka Eksplora', 'Jadwal dan simulasi'],
-      ['prog:2', 'Musyawarah Kerja', 'Tiga opsi tanggal'],
-      ['prog:23', 'LKMM Pra Dasar', 'Empat sesi'],
+      ['prog:1', 'OPREC Kabinet Loka Eksplora', 'Rekrutmen terbuka · Jadwal dan simulasi'],
+      ['prog:2', 'Musyawarah Kerja (MUKER)', 'Tiga opsi tanggal'],
+      ['prog:23', 'LKMM Pra Dasar', 'Latihan Kepemimpinan Manajemen Mahasiswa · Empat sesi'],
       ['try:aspirasi', 'Aspirasi', 'Simulasi'],
     ]
       .map(item)
@@ -841,9 +938,9 @@ function lookup(s) {
       'Agenda',
       pub
         .filter((e) =>
-          wordMatch([e.name, e.desc, e.unit, e.cat, range(e), e.option ? 'opsi' : 'pasti'].join(' '), q),
+          wordMatch([e.name, e.desc, e.unit, range(e), certaintyLabel(e)].join(' '), q),
         )
-        .map((e) => ['event:' + e.id, e.name, range(e) + (e.option ? ' · Opsi, belum ditetapkan' : '')]),
+        .map((e) => ['event:' + e.id, e.name, range(e) + ' · ' + certaintyLabel(e)]),
     ],
     [
       'Unit',
@@ -884,7 +981,7 @@ function article(n) {
     '<div class="inside">' +
       esc(p.desc) +
       '</div>' +
-      note('Kabar ini diterbitkan setelah ditinjau pengurus.') +
+      note('Kabar ini sudah ditinjau pengurus.') +
       '<div class="actions">' +
       (n ? btn('news:' + (n - 1), 'Sebelumnya', '', 'btn alt') : '') +
       (n + 1 < list.length ? btn('news:' + (n + 1), 'Berikutnya', '', 'btn alt') : '') +
@@ -933,7 +1030,7 @@ document.querySelector('.skip').addEventListener('click', (e) => {
   $('#main').scrollIntoView()
 })
 function go(hash) {
-  if (dialog.open) dialog.close()
+  closeForNavigation()
   if (location.hash === '#' + hash) draw()
   else location.hash = hash
 }
@@ -976,6 +1073,10 @@ document.addEventListener('click', async (e) => {
       break
     }
     case 'search':
+      if (dialog.open && dialog.querySelector('form')) {
+        toast('Formulir masih terbuka. Tutup formulir dulu untuk membuka pencarian.')
+        break
+      }
       modal('Cari di HIMAKOM', search('quick', 'Cari agenda, program, atau unit') + '<div id="hits"></div>')
       lookup('')
       $('#quick').focus()
@@ -990,7 +1091,7 @@ document.addEventListener('click', async (e) => {
       detail(n)
       break
     case 'allmonth':
-      modal('Agenda setahun', '<p>Rencana 2027 · WITA. Tanggal bertanda Opsi belum ditetapkan.</p>' + eventList(pub))
+      modal('Agenda setahun', '<p>Rencana 2027 · WITA. Tanggal terjadwal (rencana) masih dapat berubah, tanggal opsi belum ditetapkan, dan kegiatan ditunda tetap tampil berlabel.</p>' + eventList(pub))
       break
     case 'month':
       month = ((month - 1 + n + 12) % 12) + 1
@@ -1040,8 +1141,11 @@ document.addEventListener('click', async (e) => {
       modal(
         d.key + ' · ' + deptName(d),
         '<div class="stack">' +
-          line('Kepala departemen', '') +
-          line('Wakil / Sekretaris', '') +
+          (['HARMONI', 'PADI'].includes(d.key)
+            ? note(d.key + ': kepanjangan nama menunggu pengesahan.')
+            : d.key === 'PSDM'
+              ? note('LKMM adalah Latihan Kepemimpinan Manajemen Mahasiswa.')
+              : '') +
           fields
             .map(
               (field) =>
@@ -1181,6 +1285,14 @@ document.addEventListener('keydown', (e) => {
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
+    if (dialog.open && dialog.querySelector('form')) {
+      toast('Formulir masih terbuka. Tutup formulir dulu untuk membuka pencarian.')
+      return
+    }
+    if (dialog.open && $('#quick')) {
+      $('#quick').focus()
+      return
+    }
     $('[data-act=search]').click()
   }
 })

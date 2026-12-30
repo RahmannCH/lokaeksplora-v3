@@ -90,7 +90,7 @@ export function conflicts(e, events) {
 }
 export function ics(e) {
   if (!isPublic(e) || e.option || e.status === 'Ditunda' || e.end < wita())
-    throw Error('Jadwal belum pasti')
+    throw Error('Jadwal belum terjadwal')
   const clean = (s) =>
     s
       .replace(/\\/g, '\\\\')

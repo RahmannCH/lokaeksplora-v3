@@ -10,20 +10,20 @@ Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2
 
 ## Visualisasi
 
-![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v6.png)
+![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v8.png)
 
 Beranda pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
 
-![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v6.png)
+![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v8.png)
 
 Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal. Ini bukti viewport emulasi, bukan perangkat HP nyata.
 
 ## Fitur
 
-1. **Beranda** agenda terdekat termasuk tanggal Opsi yang berlabel belum ditetapkan, kalender bulan, dan contoh program dari tiga departemen.
-2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 11 rangkaian kegiatan: 10 bertanggal pasti dan 3 opsi untuk satu Musyawarah Kerja. Filter bulan dan kepastian tanggal, kalender per bulan, pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal pasti yang belum lewat.
-3. **Program** direktori 49 program kerja berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Hasil saring dan pencarian tetap berkelompok per unit.
-4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola ICRC, dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. Nama pengurus menyusul persetujuan dan pelantikan. Visi dan misi ditampilkan setelah disahkan forum.
+1. **Beranda** judul satu warna, satu tombol kotak utama, agenda terdekat, panel cara membaca tanggal, dan contoh program dari tiga departemen. Kalender bulan hanya ada di halaman Agenda.
+2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 11 rangkaian kegiatan: 10 bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, kalender per bulan dengan tiga nada semantik (hijau terjadwal, kuning tua opsi, merah bata ditunda), pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Kegiatan berlabel Ditunda tetap tampil di semua filter kepastian, tetapi tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
+3. **Program** direktori 49 program kerja sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Badge hanya tampil untuk status pengecualian; tanpa badge berarti belum dijadwalkan. Hasil saring dan pencarian tetap berkelompok per unit.
+4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola Internal Connections and Resource Control (ICRC), dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. HARMONI dan PADI berpenanda kepanjangan nama menunggu pengesahan. Nama pengurus serta visi dan misi belum ditampilkan.
 5. **Kabar, galeri, arsip, transparansi** belum ditampilkan di navigasi utama selama belum ada isi yang disahkan. Rutenya tetap bisa dibuka dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
 6. **Bantuan** pertanyaan umum soal OPREC, status tanggal, aspirasi, kontak, dan sumber data.
 7. **Simulasi OPREC dan aspirasi** latihan pengisian di browser. Tidak mengirim, tidak menyimpan, bukan bukti pendaftaran.
@@ -31,8 +31,8 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 ## Cara memakai
 
 1. Buka demo, lihat agenda terdekat di beranda. Tanggal bertanda Opsi belum ditetapkan.
-2. Masuk Agenda, saring bulan dan kepastian tanggal, buka detail untuk tanggal, jam, lokasi, penanggung jawab, dan hasil pemeriksaan bentrok tanggal. Yang belum dikunci tampil Belum ditentukan.
-3. Simpan ke kalender hanya tersedia untuk tanggal pasti yang belum lewat. Tiga opsi MUKER adalah alternatif satu kegiatan, tunggu penetapan forum.
+2. Masuk Agenda, saring bulan dan kepastian tanggal, buka detail untuk tanggal, jam, lokasi, dan hasil pemeriksaan bentrok tanggal. Yang belum dikunci tampil Belum ditentukan.
+3. Simpan ke kalender hanya tersedia untuk tanggal terjadwal (rencana) yang belum lewat dan tidak ditunda. Tiga opsi MUKER adalah alternatif satu kegiatan, tunggu penetapan forum.
 4. Masuk Program, cari kata minat seperti lomba, tari, teknologi, atau donasi, atau saring per unit dan status jadwal.
 5. Masuk Organisasi untuk melihat tanggung jawab pengurus inti dan program tiap departemen.
 6. Formulir OPREC dan aspirasi hanya simulasi. Mengisinya tidak mendaftarkan dan tidak mengirim pesan ke pengurus.
@@ -40,9 +40,10 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 ## Data dan logic
 
 - Sumber data: Kalender HIMAKOM 2027, Organigram, dan Pendataan Program Kerja 2027, tiga spreadsheet terpisah yang tidak digabung. Salinan di repo diperiksa 30 Desember 2026. Bila berbeda, dokumen yang disahkan forum yang berlaku.
-- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 sudah terjadwal, 1 opsi tanggal MUKER, 1 berjalan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, bukan dibatalkan.
+- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 sudah terjadwal, 1 opsi tanggal MUKER, 1 berjalan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, bukan dibatalkan. Istilah pertama di tiap halaman diberi kepanjangan atau glosa: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM).
 - `events.js` 13 agenda, tiap agenda terhubung ke program lewat `pid`. Agenda tersembunyi, batal, contoh, atau bertanggal tidak valid tidak ditampilkan di permukaan publik mana pun.
-- Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal.
+- Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Kegiatan Ditunda dikecualikan dari pemeriksaan bentrok, agenda terdekat, dan berkas kalender, tetapi tetap tampil berlabel di daftar dan kalender semua filter kepastian. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal.
+- Tautan dalam yang tidak valid membuka modal Tautan tidak tersedia dan alamat diarahkan ke halaman terdekat yang tersedia. Fokus keyboard kembali ke elemen pembuka sesudah dialog ditutup, dan Ctrl+K tidak mengganti dialog formulir yang sedang terbuka.
 - `departments.js` tujuh departemen dan bidangnya. Kepanjangan nama HARMONI dan PADI menunggu pengesahan, jadi di situs hanya singkatan HARMONI dan PADI yang tampil, dengan penanda kepanjangan nama menunggu pengesahan.
 - Pencarian memakai kata utuh, jadi mencari tari hanya menemukan program tari, bukan kata sekretariat atau inventaris. Singkatan yang belum disahkan tidak dipakai sebagai kata kunci tersembunyi.
 - Nama terkunci: Imagine Week of HIMAKOM dan HIMAKOM Tech Club.
@@ -50,7 +51,7 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 
 ## Referensi periode sebelumnya
 
-Referensi periode sebelumnya disiapkan dari LPJ MUMAKOM 2026 sepuluh unit. Dokumen LPJ lengkap adalah arsip internal, tidak ada di repo ini dan tidak ditautkan publik. Yang diterbitkan di situs hanya ringkasan yang sudah selesai ditinjau dan diputuskan kabinet.
+Referensi periode sebelumnya disiapkan dari LPJ MUMAKOM 2026 sepuluh unit. Dokumen LPJ lengkap adalah arsip internal, tidak ada di repo ini dan tidak ditautkan publik. Ringkasan untuk situs belum tersedia di halaman publik ini.
 
 ## Privasi
 
