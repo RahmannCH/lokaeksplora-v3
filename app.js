@@ -366,14 +366,23 @@ function home() {
 }
 const uIcon = (u) => icons[deps.findIndex((d) => d.key === u)] || 'users-round'
 const statusClass = (status) =>
-  status === 'Terjadwal (rencana)'
+  status === 'Terjadwal (rencana)' || status.startsWith('Berlangsung')
     ? 'green'
     : status.startsWith('Opsi')
       ? 'warm'
       : status === 'Direncanakan sepanjang 2027'
         ? 'green'
         : ''
-const isException = (p) => p.status !== 'Belum dijadwalkan'
+const progStatus = (p, day = wita()) => {
+  const ev = pub.filter((e) => e.pid === p.id)
+  if (!ev.length) return p.status === 'Direncanakan sepanjang 2027' && day > '2027-12-31' ? 'Periode 2027 lewat' : p.status
+  if (ev.every((e) => e.status === 'Ditunda')) return 'Ditunda'
+  const live = ev.filter((e) => e.status !== 'Ditunda')
+  if (live.every((e) => e.end < day)) return live.some((e) => e.option) && live.every((e) => e.option) ? 'Semua opsi tanggal lewat · Belum ditetapkan' : 'Tanggal rencana lewat · Belum ada konfirmasi pelaksanaan'
+  if (live.some((e) => e.start <= day && e.end >= day && !e.option)) return 'Berlangsung · Tanggal terjadwal (rencana)'
+  return p.status
+}
+const isException = (p) => progStatus(p) !== 'Belum dijadwalkan'
 function progCard(p) {
   return (
     '<article class="card"><span class="eyeline row">' +
@@ -389,7 +398,7 @@ function progCard(p) {
     '</button></h3><p>' +
     esc(p.desc) +
     '</p><span class="bottom">' +
-    (isException(p) ? badge(p.status, statusClass(p.status)) : '<span class="small">Belum dijadwalkan</span>') +
+    (isException(p) ? badge(progStatus(p), statusClass(progStatus(p))) : '<span class="small">Belum dijadwalkan</span>') +
     (saved.includes(p.id)
       ? '<span class="small">' + icon('bookmark', 18) + ' Tersimpan</span>'
       : icon('chevron-right', 18)) +
@@ -408,7 +417,7 @@ function progRow(p) {
     esc(p.desc) +
     '</p></div><span class="progmeta">' +
     (isException(p)
-      ? badge(p.status, statusClass(p.status)) +
+      ? badge(progStatus(p), statusClass(progStatus(p))) +
         (p.when && p.when !== '—' ? '<small>' + esc(p.when) + '</small>' : '')
       : '<span class="small">Belum dijadwalkan</span>') +
     (saved.includes(p.id)
@@ -427,10 +436,14 @@ const normText = (value) =>
 const wordMatch = (haystack, query) => {
   if (String(query ?? '').trim() && !normText(query)) return false
   const words = normText(haystack).split(' ').filter(Boolean)
-  const tokens = normText(query).split(' ').filter(Boolean).map(t=>{const m={januari:'jan',februari:'feb',maret:'mar',april:'apr',mei:'mei',juni:'jun',juli:'jul',agustus:'agu',september:'sep',oktober:'okt',november:'nov',desember:'des'};if(m[t])return m[t];const k=Object.keys(m).find(k=>t.length>=4&&k.startsWith(t));return k?m[k]:t})
-  return tokens.every((token) =>
-    words.some((word) => word === token || word.startsWith(token) && (token.length >= 4 || ['jan','feb','mar','apr','jun','jul','agu','sep','okt','nov','des'].includes(token))),
-  )
+  const monthAbbr = { januari: 'jan', februari: 'feb', maret: 'mar', april: 'apr', mei: 'mei', juni: 'jun', juli: 'jul', agustus: 'agu', september: 'sep', oktober: 'okt', november: 'nov', desember: 'des' }
+  const abbrs = new Set(Object.values(monthAbbr))
+  const tokens = normText(query).split(' ').filter(Boolean)
+  return tokens.every((token) => {
+    if (monthAbbr[token]) return words.includes(token) || words.includes(monthAbbr[token])
+    if (abbrs.has(token)) return words.includes(token)
+    return words.some((word) => word === token || (token.length >= 4 && word.startsWith(token)))
+  })
 }
 const matches = (p, q) => {
   const dept = deps.find((d) => d.key === p.unit)
@@ -440,7 +453,7 @@ const matches = (p, q) => {
       p.desc,
       p.field,
       p.unit,
-      p.status,
+      progStatus(p),
       p.when,
       dept && !['HARMONI', 'PADI'].includes(dept.key) ? dept.name : '',
       p.id === 1 ? 'pendaftaran' : '',
@@ -456,7 +469,7 @@ function progResults() {
     (p) =>
       matches(p, term) &&
       (!category || p.unit === category) &&
-      (!status || p.status === status) &&
+      (!status || progStatus(p) === status) &&
       (!onlySaved || saved.includes(p.id)),
   )
   const live = $('#live')
@@ -507,7 +520,7 @@ function directory() {
     '</div><label class="field"><span>Unit</span><select id="unit">' +
     opt([['', 'Semua unit'], ...units.map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])], category) +
     '</select></label><label class="field"><span>Status jadwal</span><select id="status">' +
-    opt([['', 'Semua status'], ...new Set(progs.map((p) => p.status))], status) +
+    opt([['', 'Semua status'], ...new Set(progs.map((p) => progStatus(p)))], status) +
     '</select></label>' +
     btn('saved', 'Tersimpan (' + saved.length + ')', 'bookmark', 'chip ' + (onlySaved ? 'active' : '')) +
     '</div><div id="results">' +
@@ -855,7 +868,7 @@ function program(id) {
       (['HARMONI', 'PADI'].includes(p.unit)
         ? '<span class="small">Kepanjangan nama menunggu pengesahan</span>'
         : '') +
-      (isException(p) ? badge(p.status, statusClass(p.status)) : '') +
+      (isException(p) ? badge(progStatus(p), statusClass(progStatus(p))) : '') +
       '</div><p>' +
       esc(p.desc) +
       '</p>' +
@@ -931,7 +944,7 @@ function lookup(s) {
       'Program',
       progs
         .filter((prog) => matches(prog, q))
-        .map((prog) => ['prog:' + prog.id, prog.name, prog.unit + ' · ' + prog.status]),
+        .map((prog) => ['prog:' + prog.id, prog.name, prog.unit + ' · ' + progStatus(prog)]),
     ],
     [
       'Agenda',
