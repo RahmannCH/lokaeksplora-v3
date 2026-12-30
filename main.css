@@ -1703,3 +1703,9 @@ form[hidden] {
   .hero .btn { flex: none; }
   .event .badge { display: none; }
 }
+
+.card h3,.cardlink{overflow-wrap:normal;word-break:normal;hyphens:none}
+
+.eyeline{flex-wrap:wrap}.unitlabel{white-space:nowrap;overflow-wrap:normal;word-break:normal}.eyeline .pending{text-transform:none;letter-spacing:0;font-weight:550;color:var(--muted)}
+body{overflow-wrap:break-word}.inside,.modal{overflow-wrap:anywhere}.eyeline .pending{flex:1 1 160px;min-width:0}.split{gap:clamp(28px,3.4vw,48px)}
+@media(max-width:340px){.calendar{padding-inline:10px}.calgrid{gap:2px 1px}}

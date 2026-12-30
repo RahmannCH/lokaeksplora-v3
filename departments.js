@@ -12,7 +12,7 @@ export const departments=[
  {
   "key": "ORSE",
   "name": "Olahraga dan Seni",
-  "roles": "Pekan Minat Bakat\n\nStaf Olahraga\n• Latrut Olahraga\n  Bulu tangkis, voli, tenis meja,\n  basket, futsal\n• Fun Run (lari sore) 1–2 kali seminggu\n\nStaf Kesenian\n• Latrut Tari dan Olahraga Elektronik\n• Info Konser dan Seni Budaya"
+  "roles": "Pekan Minat Bakat\n\nStaf Olahraga\n• Latrut Olahraga\n  Bulu tangkis, voli, tenis meja,\n  basket, futsal\n• Fun Run (lari sore), frekuensi belum ditetapkan\n\nStaf Kesenian\n• Latrut Tari dan Olahraga Elektronik\n• Info Konser dan Seni Budaya"
  },
  {
   "key": "SOSMA",

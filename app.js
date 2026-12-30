@@ -26,7 +26,7 @@ import { programs as progs } from './programs.js'
 import { workAction, posts, workChange } from './work.js'
 const icons = ['handshake', 'users', 'trophy', 'hand-heart', 'megaphone', 'party-popper', 'code-xml']
 const units = [...new Set(progs.map((p) => p.unit))]
-const pub = events.filter(isPublic)
+const pub = events.filter(isPublic).sort((a,b)=>a.start.localeCompare(b.start)||a.end.localeCompare(b.end)||a.id-b.id)
 const deptName = (d) =>
   ['HARMONI', 'PADI'].includes(d.key) ? 'Kepanjangan nama menunggu pengesahan' : d.name
 const eventTone = (e) => (e.status === 'Ditunda' ? 'postponed' : e.option ? 'option' : 'scheduled')
@@ -96,7 +96,8 @@ const aliases = {
 let orgfilter = ''
 let page = '',
   sub = '',
-  month = 1,
+  month = 0,
+  calMonth = 1,
   day = '',
   filter = 'all',
   saved = [],
@@ -182,11 +183,11 @@ const eventList = (arr) =>
         'Program yang belum dijadwalkan ada di halaman Program.',
       )
 function mini() {
-  const start = (new Date(Date.UTC(2027, month - 1, 1)).getUTCDay() + 6) % 7,
-    max = new Date(Date.UTC(2027, month, 0)).getUTCDate()
+  const start = (new Date(Date.UTC(2027, calMonth - 1, 1)).getUTCDay() + 6) % 7,
+    max = new Date(Date.UTC(2027, calMonth, 0)).getUTCDate()
   let days = '<span></span>'.repeat(start)
   for (let i = 1; i <= max; i++) {
-    const date = '2027-' + pad(month) + '-' + pad(i),
+    const date = '2027-' + pad(calMonth) + '-' + pad(i),
       hits = pub.filter((e) => e.start <= date && e.end >= date && certaintyMatch(e)),
       e = hits[0]
     days +=
@@ -207,7 +208,7 @@ function mini() {
       esc(
         i +
           ' ' +
-          months[month - 1] +
+          months[calMonth - 1] +
           ' 2027' +
           (hits.length
             ? ': ' + hits.map((t) => t.name + ' (' + certaintyLabel(t) + ')').join(', ')
@@ -233,7 +234,7 @@ function mini() {
   ]
   return (
     '<div class="calendar"><div class="bar"><h3>' +
-    months[month - 1] +
+    months[calMonth - 1] +
     ' 2027</h3><div class="row">' +
     ib('month:-1', 'Bulan sebelumnya', 'chevron-left') +
     ib('month:1', 'Bulan berikutnya', 'chevron-right') +
@@ -299,27 +300,27 @@ function monthEvents() {
     (e) =>
       certaintyMatch(e) &&
       (!day
-        ? e.start.slice(0, 7) <= '2027-' + pad(month) && e.end.slice(0, 7) >= '2027-' + pad(month)
+        ? !month || (e.start.slice(0, 7) <= '2027-' + pad(month) && e.end.slice(0, 7) >= '2027-' + pad(month))
         : e.start <= day && e.end >= day),
   ).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.id - b.id)
 }
 function agenda(home = false) {
-  const arr = home ? upcoming(pub).slice(0, 3) : monthEvents()
+  const arr = home ? upcoming(pub).filter((e,i,a)=>!e.option || a.findIndex(t=>t.option && t.pid===e.pid)===i).slice(0, 3) : monthEvents()
   const label = home
     ? 'Agenda terdekat'
     : day
-      ? Number(day.slice(8)) + ' ' + months[month - 1]
-      : months[month - 1] + ' 2027'
+      ? Number(day.slice(8)) + ' ' + months[+day.slice(5, 7) - 1]
+      : month ? months[month - 1] + ' 2027' : 'Semua agenda 2027'
   return (
     '<div class="split"><div><div class="bar sectiontop"><h2>' +
-    label +
+    label + (home ? '' : ' · ' + arr.length + ' dari ' + pub.length + ' entri') +
     '</h2>' +
     (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Semua bulan', 'list', 'txt')) +
     '</div>' +
     (!home
       ? '<div class="filters"><label class="field"><span>Bulan</span><select id="bulan">' +
         opt(
-          months.map((m, i) => [i + 1, m]),
+          [[0, 'Semua bulan'], ...months.map((m, i) => [i + 1, m])],
           month,
         ) +
         '</select></label><label class="field"><span>Kepastian tanggal</span><select id="certainty">' +
@@ -373,11 +374,11 @@ function home() {
 }
 const uIcon = (u) => icons[deps.findIndex((d) => d.key === u)] || 'users-round'
 const statusClass = (status) =>
-  status === 'Sudah terjadwal'
+  status === 'Terjadwal (rencana)'
     ? 'green'
     : status.startsWith('Opsi')
       ? 'warm'
-      : status === 'Berjalan sepanjang 2027'
+      : status === 'Direncanakan sepanjang 2027'
         ? 'green'
         : ''
 const isException = (p) => p.status !== 'Belum dijadwalkan'
@@ -385,7 +386,7 @@ function progCard(p) {
   return (
     '<article class="card"><span class="eyeline row">' +
     icon(uIcon(p.unit), 21) +
-    esc(p.unit) +
+    '<span class="unitlabel">' + esc(p.unit) + '</span>' +
     (['HARMONI', 'PADI'].includes(p.unit)
       ? '<span class="pending">Kepanjangan nama menunggu pengesahan</span>'
       : '') +
@@ -504,7 +505,7 @@ function directory() {
     title(
       'Direktori 2027',
       'Program kerja',
-      '37 program departemen dan 12 program atau tanggung jawab pengurus inti, berkelompok per unit. Dari 49 program, 3 sudah terjadwal, 1 menunggu penetapan tanggal Musyawarah Kerja (MUKER), 1 berjalan sepanjang 2027, dan 44 belum dijadwalkan. Belum dijadwalkan berarti tanggalnya belum dikunci, bukan dibatalkan.',
+      '37 program departemen dan 12 program atau tanggung jawab pengurus inti, berkelompok per unit. Dari 49 program, 3 terjadwal (rencana), 1 menunggu penetapan tanggal Musyawarah Kerja (MUKER), 1 direncanakan sepanjang 2027, dan 44 belum dijadwalkan. Belum dijadwalkan berarti tanggalnya belum dikunci, bukan dibatalkan.',
     ) +
     '<h2 class="sr-only">Daftar program</h2><div class="filters"><label class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari, teknologi') +
@@ -710,7 +711,7 @@ function draw() {
     sub = key
     canonical = 'agenda/' + numericId
     action = 'agenda'
-    month = +pub.find((e) => e.id === numericId).start.slice(5, 7)
+    month = calMonth = +pub.find((e) => e.id === numericId).start.slice(5, 7)
     day = ''
     filter = 'all'
   } else if (!invalid && key === 'kabar' && posts().some((r) => r.id === numericId)) {
@@ -748,7 +749,8 @@ function draw() {
   if (page === 'beranda') {
     day = ''
     filter = 'all'
-    month = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
+    month = 0
+    calMonth = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
   }
   document.body.classList.toggle('home', page === 'beranda')
   header()
@@ -773,7 +775,7 @@ function draw() {
               : help()
   $('#main').innerHTML = page === 'beranda' ? content : '<div class="wrap section">' + content + '</div>'
   document.title =
-    (page === 'beranda' ? 'Loka Eksplora 2027' : $('#main h1')?.textContent || 'Loka Eksplora') +
+    (page === 'beranda' ? 'Pratinjau Loka Eksplora 2027' : $('#main h1')?.textContent || 'Loka Eksplora') +
     ' | HIMAKOM FMIPA ULM'
   if ($('#find')) $('#find').value = term
   const savedButton = $('[data-act=saved]')
@@ -797,8 +799,8 @@ function refreshCal() {
     const count = monthEvents().length
     live.textContent =
       (day
-        ? 'Agenda ' + Number(day.slice(8)) + ' ' + months[month - 1] + ' 2027'
-        : 'Agenda ' + months[month - 1] + ' 2027') +
+        ? 'Agenda ' + Number(day.slice(8)) + ' ' + months[+day.slice(5, 7) - 1] + ' 2027'
+        : month ? 'Agenda ' + months[month - 1] + ' 2027' : 'Semua agenda 2027') +
       ', ' +
       count +
       ' kegiatan'
@@ -1091,10 +1093,13 @@ document.addEventListener('click', async (e) => {
       detail(n)
       break
     case 'allmonth':
-      modal('Agenda setahun', '<p>Rencana 2027 · WITA. Tanggal terjadwal (rencana) masih dapat berubah, tanggal opsi belum ditetapkan, dan kegiatan ditunda tetap tampil berlabel.</p>' + eventList(pub))
+      month = 0
+      day = ''
+      refreshCal()
       break
     case 'month':
-      month = ((month - 1 + n + 12) % 12) + 1
+      calMonth = ((calMonth - 1 + n + 12) % 12) + 1
+      month = calMonth
       day = ''
       homePicked = true
       refreshCal()
@@ -1107,7 +1112,7 @@ document.addEventListener('click', async (e) => {
     case 'resetday':
       day = ''
       homePicked = false
-      if (page === 'beranda') month = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
+      if (page === 'beranda') { month = 0; calMonth = +(upcoming(pub)[0]?.start.slice(5, 7) || 1) }
       refreshCal()
       document.querySelector('#schedule h2')?.setAttribute('tabindex', '-1')
       document.querySelector('#schedule h2')?.focus({ preventScroll: true })
@@ -1271,7 +1276,7 @@ document.addEventListener('change', (e) => {
     else status = t.value
     $('#results').innerHTML = progResults()
   } else if (['bulan', 'certainty'].includes(t.id)) {
-    if (t.id === 'bulan') month = +t.value
+    if (t.id === 'bulan') { month = +t.value; if (month) calMonth = month }
     else filter = t.value
     day = ''
     refreshCal()
@@ -1307,7 +1312,7 @@ window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled'
   passive: true,
 })
 matchMedia('(max-width:960px)').addEventListener('change', closeMenu)
-month = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
+calMonth = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
 let today = wita()
 setInterval(() => {
   if (today !== wita()) {

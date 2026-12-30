@@ -5,7 +5,7 @@ export const programs=[
     "field": "Umum",
     "name": "OPREC Kabinet Loka Eksplora",
     "desc": "Rekrutmen terbuka calon pengurus, wawancara, dan pengumuman hasil seleksi.",
-    "status": "Sudah terjadwal",
+    "status": "Terjadwal (rencana)",
     "when": "5 Jan – 5 Feb 2027"
   },
   {
@@ -32,7 +32,7 @@ export const programs=[
     "field": "Umum",
     "name": "Kalender HIMAKOM",
     "desc": "Mengatur, mengelola, dan merincikan jadwal HIMAKOM sepanjang 2027.",
-    "status": "Berjalan sepanjang 2027",
+    "status": "Direncanakan sepanjang 2027",
     "when": "Sepanjang 2027"
   },
   {
@@ -203,7 +203,7 @@ export const programs=[
     "field": "Pengembangan",
     "name": "LKMM Pra Dasar",
     "desc": "Latihan Kepemimpinan Manajemen Mahasiswa Pra Dasar dari program studi: audiensi, dua sesi dalam ruangan, dan satu sesi luar ruangan.",
-    "status": "Sudah terjadwal",
+    "status": "Terjadwal (rencana)",
     "when": "21, 28 Agu dan 11, 25–26 Sep 2027"
   },
   {
@@ -221,7 +221,7 @@ export const programs=[
     "field": "Pengembangan",
     "name": "Training Organization",
     "desc": "Pelatihan organisasi bagi pengurus HIMAKOM.",
-    "status": "Sudah terjadwal",
+    "status": "Terjadwal (rencana)",
     "when": "24–25 April 2027"
   },
   {

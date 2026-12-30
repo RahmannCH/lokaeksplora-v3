@@ -4,24 +4,24 @@
 
 Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program kerja, dan struktur organisasi.
 
-**Demo pratinjau:** deploy Vercel untuk repo ini (`lokaeksplora-v3`) masih menunggu verifikasi pemilik akun. Tautan demo versi lain tidak dicantumkan di sini agar tidak tertukar.
+**Demo pratinjau:** https://lokaeksplora-v3.vercel.app (versi Jono, diperiksa live 30 Desember 2026). Ini pratinjau perencanaan, belum situs resmi.
 
 > Status pratinjau, belum situs resmi dan belum terindeks mesin pencari (`noindex` di meta dan header). Konten 2027 adalah rencana: tanggal Opsi belum ditetapkan, nama dan foto pengurus belum ditampilkan, kontak resmi belum diumumkan. Formulir OPREC dan aspirasi adalah simulasi lokal yang tidak mengirim atau menyimpan data. Ilustrasi hero adalah ilustrasi, bukan dokumentasi kegiatan.
 
 ## Visualisasi
 
-![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v8.png)
+![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v9.png)
 
 Beranda pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
 
-![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v8.png)
+![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v9.png)
 
 Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal. Ini bukti viewport emulasi, bukan perangkat HP nyata.
 
 ## Fitur
 
 1. **Beranda** judul satu warna, satu tombol kotak utama, agenda terdekat, panel cara membaca tanggal, dan contoh program dari tiga departemen. Kalender bulan hanya ada di halaman Agenda.
-2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 11 rangkaian kegiatan: 10 bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, kalender per bulan dengan tiga nada semantik (hijau terjadwal, kuning tua opsi, merah bata ditunda), pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Kegiatan berlabel Ditunda tetap tampil di semua filter kepastian, tetapi tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
+2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 4 program (5 tahap OPREC, 3 opsi untuk 1 MUKER, 1 Training Organization, 4 sesi LKMM Pra Dasar): 10 bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, kalender per bulan dengan tiga nada semantik (hijau terjadwal, kuning tua opsi, merah bata ditunda), pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Kegiatan berlabel Ditunda tetap tampil di semua filter kepastian, tetapi tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
 3. **Program** direktori 49 program kerja sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Badge hanya tampil untuk status pengecualian; tanpa badge berarti belum dijadwalkan. Hasil saring dan pencarian tetap berkelompok per unit.
 4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola Internal Connections and Resource Control (ICRC), dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. HARMONI dan PADI berpenanda kepanjangan nama menunggu pengesahan. Nama pengurus serta visi dan misi belum ditampilkan.
 5. **Kabar, galeri, arsip, transparansi** belum ditampilkan di navigasi utama selama belum ada isi yang disahkan. Rutenya tetap bisa dibuka dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
@@ -40,12 +40,12 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 ## Data dan logic
 
 - Sumber data: Kalender HIMAKOM 2027, Organigram, dan Pendataan Program Kerja 2027, tiga spreadsheet terpisah yang tidak digabung. Salinan di repo diperiksa 30 Desember 2026. Bila berbeda, dokumen yang disahkan forum yang berlaku.
-- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 sudah terjadwal, 1 opsi tanggal MUKER, 1 berjalan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, bukan dibatalkan. Istilah pertama di tiap halaman diberi kepanjangan atau glosa: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM).
+- `programs.js` 49 program, id 1 sampai 49. Statusnya 3 terjadwal (rencana), 1 opsi tanggal MUKER, 1 direncanakan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, bukan dibatalkan. Istilah pertama di tiap halaman diberi kepanjangan atau glosa: OPREC (rekrutmen terbuka), Musyawarah Kerja (MUKER), Internal Connections and Resource Control (ICRC), dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM).
 - `events.js` 13 agenda, tiap agenda terhubung ke program lewat `pid`. Agenda tersembunyi, batal, contoh, atau bertanggal tidak valid tidak ditampilkan di permukaan publik mana pun.
 - Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Kegiatan Ditunda dikecualikan dari pemeriksaan bentrok, agenda terdekat, dan berkas kalender, tetapi tetap tampil berlabel di daftar dan kalender semua filter kepastian. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal.
 - Tautan dalam yang tidak valid membuka modal Tautan tidak tersedia dan alamat diarahkan ke halaman terdekat yang tersedia. Fokus keyboard kembali ke elemen pembuka sesudah dialog ditutup, dan Ctrl+K tidak mengganti dialog formulir yang sedang terbuka.
 - `departments.js` tujuh departemen dan bidangnya. Kepanjangan nama HARMONI dan PADI menunggu pengesahan, jadi di situs hanya singkatan HARMONI dan PADI yang tampil, dengan penanda kepanjangan nama menunggu pengesahan.
-- Pencarian memakai kata utuh, jadi mencari tari hanya menemukan program tari, bukan kata sekretariat atau inventaris. Singkatan yang belum disahkan tidak dipakai sebagai kata kunci tersembunyi.
+- Pencarian memakai kata utuh, jadi mencari tari hanya menemukan program tari, bukan kata sekretariat atau inventaris. Kepanjangan HARMONI dan PADI yang belum disahkan tidak dipakai sebagai kata kunci tersembunyi.
 - Nama terkunci: Imagine Week of HIMAKOM dan HIMAKOM Tech Club.
 - Jam, lokasi, dan penanggung jawab yang belum dikunci tampil Belum ditentukan, tidak dikarang.
 
@@ -55,7 +55,7 @@ Referensi periode sebelumnya disiapkan dari LPJ MUMAKOM 2026 sepuluh unit. Dokum
 
 ## Privasi
 
-Tidak ada backend dan tidak ada data yang dikirim ke server. Browser menyimpan dua hal secara lokal: pilihan tema dan daftar program yang disimpan pengguna. Isian formulir simulasi hilang saat dialog ditutup.
+Tidak ada backend aplikasi. Aplikasi tidak mengirim isian formulir atau data pengguna ke backend. Browser menyimpan dua hal secara lokal: pilihan tema dan daftar program yang disimpan pengguna. Isian formulir simulasi hilang saat dialog ditutup.
 
 ## Menjalankan lokal
 
@@ -85,7 +85,7 @@ Font Plus Jakarta Sans dan DM Sans tertanam sebagai data URI di `main.css`; lise
 
 ## Batasan
 
-Belum ada backend, login pengurus, sinkronisasi Drive, kabar terbit, dokumentasi galeri, laporan transparansi, kontak resmi, serta nama dan foto pengurus. Visi misi kabinet dan kepanjangan nama HARMONI dan PADI menunggu pengesahan. Situs tetap `noindex` sampai keputusan publik resmi dikunci. Header keamanan dan CSP baru terbukti sesudah deploy, bukan dari server lokal.
+Belum ada backend, login pengurus, sinkronisasi Drive, kabar terbit, dokumentasi galeri, laporan transparansi, kontak resmi, serta nama dan foto pengurus. Visi misi kabinet dan kepanjangan nama HARMONI dan PADI menunggu pengesahan. Situs tetap `noindex` sampai keputusan publik resmi dikunci. Header keamanan dan CSP diatur di vercel.json dan perlu diperiksa ulang pada deployment yang memuat versi ini.
 
 ## Lisensi
 
