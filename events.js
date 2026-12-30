@@ -70,7 +70,7 @@ export const events=[
  {
   "id": 5,
   "pid": 1,
-  "name": "Pengumuman Kelulusan OPREC",
+  "name": "Pengumuman Hasil Seleksi OPREC",
   "desc": "Pengumuman hasil seleksi pengurus Kabinet Loka Eksplora HIMAKOM FMIPA ULM untuk periode 2027.",
   "unit": "Pengurus Inti",
   "start": "2027-02-05",

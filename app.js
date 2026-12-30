@@ -71,7 +71,7 @@ const faq = [
   ],
 ]
 const brand =
-  '<a class="brand" href="#beranda"><img src="assets/logo-96.svg" width="44" height="44" alt=""><span>HIMAKOM<small>FMIPA ULM</small></span></a>'
+  '<a class="brand" href="#beranda"><img src="assets/logo-96.svg" width="44" height="44" alt=""><span>Loka Eksplora<small>HIMAKOM FMIPA ULM · Pratinjau</small></span></a>'
 const navs = [
   ['beranda', 'Beranda'],
   ['agenda', 'Agenda'],
@@ -165,14 +165,9 @@ const eventRow = (e) =>
   range(e) +
   '</span><span class="certainty"><i class="dot" aria-hidden="true"></i>' +
   esc(certaintyLabel(e)) +
-  '</span><span>' +
-  icon('map-pin', 16) +
-  esc(place(e)) +
-  '</span></span></span><span class="badge ' +
-  (e.status === 'Ditunda' ? 'postponed' : e.option ? 'warm' : 'green') +
-  '">' +
-  esc(phase(e)) +
   '</span>' +
+  (place(e) !== 'Belum ditentukan' ? '<span>' + icon('map-pin', 16) + esc(place(e)) + '</span>' : '') +
+  '</span></span>' +
   icon('chevron-right', 19) +
   '</button>'
 const eventList = (arr) =>
@@ -265,16 +260,6 @@ function datePanel() {
       'Opsi, belum ditetapkan',
       'Tanggal alternatif. Tiga opsi Musyawarah Kerja (MUKER) adalah satu kegiatan, bukan tiga kegiatan.',
     ],
-    [
-      'postponed',
-      'Ditunda',
-      'Kegiatan ditunda dan tetap tampil berlabel. Tanggalnya jangan dijadikan acuan.',
-    ],
-    [
-      '',
-      'Belum dijadwalkan',
-      'Program belum dikunci tanggalnya. Belum dijadwalkan bukan berarti dibatalkan.',
-    ],
   ]
   return (
     '<aside class="card datepanel" aria-label="Cara membaca tanggal"><h3>Cara membaca tanggal</h3><ul>' +
@@ -290,7 +275,7 @@ function datePanel() {
           '</small></span></li>',
       )
       .join('') +
-    '</ul><p class="small">Semua waktu WITA. Jam dan lokasi yang tertulis Belum ditentukan memang belum dikunci.</p>' +
+    '</ul><p class="small">Semua waktu WITA. Kegiatan Ditunda dan program belum dijadwalkan dijelaskan di halaman Agenda dan Bantuan.</p>' +
     link('agenda', 'Buka kalender agenda', 'calendar-days', 'txt') +
     '</aside>'
   )
@@ -313,7 +298,7 @@ function agenda(home = false) {
       : month ? months[month - 1] + ' 2027' : 'Semua agenda 2027'
   return (
     '<div class="split"><div><div class="bar sectiontop"><h2>' +
-    label + (home ? '' : ' · ' + arr.length + ' dari ' + pub.length + ' entri') +
+    label + (home ? '' : ' · ' + arr.length + ' dari ' + pub.length + ' tanggal') +
     '</h2>' +
     (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Semua bulan', 'list', 'txt')) +
     '</div>' +
@@ -354,9 +339,9 @@ function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program kerja, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Status pratinjau. Tanggal opsi belum ditetapkan. Ilustrasi hero adalah ilustrasi identitas kabinet, bukan dokumentasi kegiatan. Pendaftaran OPREC (rekrutmen terbuka) dan aspirasi di situs ini masih simulasi dan tidak mengirim data.</p><div class="actions">' +
+    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Ilustrasi hero bukan dokumentasi kegiatan.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
-    link('program', 'Lihat 49 program', 'chevron-right', 'txt') +
+    link('program', 'Lihat direktori program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
     agenda(true) +
     '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Contoh dari direktori, urutannya bukan peringkat prioritas. Lihat semua 49 program di direktori.</p></div>' +
@@ -435,7 +420,7 @@ const normText = (value) =>
 const wordMatch = (haystack, query) => {
   if (String(query ?? '').trim() && !normText(query)) return false
   const words = normText(haystack).split(' ').filter(Boolean)
-  const tokens = normText(query).split(' ').filter(Boolean)
+  const tokens = normText(query).split(' ').filter(Boolean).map(t=>({januari:'jan',februari:'feb',maret:'mar',april:'apr',juni:'jun',juli:'jul',agustus:'agu',september:'sep',oktober:'okt',november:'nov',desember:'des'}[t]||t))
   return tokens.every((token) =>
     words.some((word) => word === token || (token.length >= 4 && word.startsWith(token))),
   )
@@ -507,9 +492,9 @@ function directory() {
       'Program kerja',
       '37 program departemen dan 12 program atau tanggung jawab pengurus inti, berkelompok per unit. Dari 49 program, 3 terjadwal (rencana), 1 menunggu penetapan tanggal Musyawarah Kerja (MUKER), 1 direncanakan sepanjang 2027, dan 44 belum dijadwalkan. Belum dijadwalkan berarti tanggalnya belum dikunci, bukan dibatalkan.',
     ) +
-    '<h2 class="sr-only">Daftar program</h2><div class="filters"><label class="field grow"><span>Cari program</span>' +
+    '<h2 class="sr-only">Daftar program</h2><div class="filters"><div class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari, teknologi') +
-    '</label><label class="field"><span>Unit</span><select id="unit">' +
+    '</div><label class="field"><span>Unit</span><select id="unit">' +
     opt([['', 'Semua unit'], ...units], category) +
     '</select></label><label class="field"><span>Status jadwal</span><select id="status">' +
     opt([['', 'Semua status'], ...new Set(progs.map((p) => p.status))], status) +
@@ -761,7 +746,7 @@ function draw() {
         ? title(
             'Kalender 2027',
             'Agenda HIMAKOM',
-            'OPREC (rekrutmen terbuka) dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar termasuk dalam 10 entri bertanggal terjadwal (rencana), ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Semua waktu menggunakan WITA.',
+            '10 tanggal terjadwal (rencana) untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Semua waktu menggunakan WITA.',
           ) +
           '<section id="schedule">' +
           agenda() +
@@ -775,7 +760,7 @@ function draw() {
               : help()
   $('#main').innerHTML = page === 'beranda' ? content : '<div class="wrap section">' + content + '</div>'
   document.title =
-    (page === 'beranda' ? 'Pratinjau Loka Eksplora 2027' : $('#main h1')?.textContent || 'Loka Eksplora') +
+    'Pratinjau ' + (page === 'beranda' ? 'Loka Eksplora 2027' : $('#main h1')?.textContent || 'Loka Eksplora') +
     ' | HIMAKOM FMIPA ULM'
   if ($('#find')) $('#find').value = term
   const savedButton = $('[data-act=saved]')
@@ -831,7 +816,9 @@ function detail(id) {
       '<div><h3>Pemeriksaan bentrok tanggal</h3>' +
       (bentrok.length
         ? bentrok.map((c) => line(c.o.name, c.tags.join(' · '))).join('')
-        : '<p>Berdasarkan tanggal, tidak ada agenda publik lain yang tumpang tindih dengan kegiatan ini. Jam belum ditentukan, jadi hasil ini perlu diperiksa lagi setelah jam diumumkan.</p>') +
+        : e.status === 'Ditunda'
+          ? '<p>Pemeriksaan bentrok tidak berlaku selama kegiatan ditunda.</p>'
+          : '<p>Berdasarkan tanggal, tidak ada agenda publik lain yang tumpang tindih dengan kegiatan ini. Jam belum ditentukan, jadi hasil ini perlu diperiksa lagi setelah jam diumumkan.</p>') +
       '</div>' +
       '<div class="actions">' +
       (!e.option && e.status !== 'Ditunda' && e.end >= wita()
@@ -1237,7 +1224,7 @@ document.addEventListener('submit', (e) => {
   f.hidden = true
   f.insertAdjacentHTML(
     'afterend',
-    '<div id="review" class="stack"><h3>Tinjau sebelum menyelesaikan simulasi</h3>' +
+    '<div id="review" class="stack"><h3>Tinjau sebelum menyelesaikan simulasi</h3><p class="small">Simulasi pratinjau. Isian ini tidak dikirim, tidak disimpan, dan bukan pendaftaran atau aspirasi resmi.</p>' +
       line('Nama', d.nick || 'Anonim') +
       line('Unit', d.unit) +
       '<p>' +
@@ -1276,9 +1263,8 @@ document.addEventListener('change', (e) => {
     else status = t.value
     $('#results').innerHTML = progResults()
   } else if (['bulan', 'certainty'].includes(t.id)) {
-    if (t.id === 'bulan') { month = +t.value; if (month) calMonth = month }
+    if (t.id === 'bulan') { month = +t.value; if (month) calMonth = month; day = '' }
     else filter = t.value
-    day = ''
     refreshCal()
     $('#' + t.id).focus({ preventScroll: true })
   } else workChange(t)

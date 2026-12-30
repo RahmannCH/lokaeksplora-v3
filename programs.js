@@ -328,7 +328,7 @@ export const programs=[
     "unit": "SOSMA",
     "field": "Aksi Sosial",
     "name": "HIMAKOM Peduli",
-    "desc": "Mengadakan kegiatan berbagi, donasi terbuka, dan kepedulian sosial lainnya.",
+    "desc": "Merencanakan kegiatan berbagi dan kepedulian sosial. Kanal donasi belum dibuka dan belum ada tanggal pembukaan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },

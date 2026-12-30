@@ -2,7 +2,7 @@
 
 # Loka Eksplora
 
-Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program kerja, dan struktur organisasi.
+Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program dan tanggung jawab, dan struktur organisasi.
 
 **Demo pratinjau:** https://lokaeksplora-v3.vercel.app (versi Jono, diperiksa live 30 Desember 2026). Ini pratinjau perencanaan, belum situs resmi.
 
@@ -22,7 +22,7 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 
 1. **Beranda** judul satu warna, satu tombol kotak utama, agenda terdekat, panel cara membaca tanggal, dan contoh program dari tiga departemen. Kalender bulan hanya ada di halaman Agenda.
 2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 4 program (5 tahap OPREC, 3 opsi untuk 1 MUKER, 1 Training Organization, 4 sesi LKMM Pra Dasar): 10 bertanggal terjadwal (rencana) dan 3 opsi untuk satu Musyawarah Kerja (MUKER). Filter bulan dan kepastian tanggal, kalender per bulan dengan tiga nada semantik (hijau terjadwal, kuning tua opsi, merah bata ditunda), pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal terjadwal yang belum lewat dan tidak ditunda. Kegiatan berlabel Ditunda tetap tampil di semua filter kepastian, tetapi tidak masuk agenda terdekat, berkas kalender, dan pemeriksaan bentrok.
-3. **Program** direktori 49 program kerja sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Badge hanya tampil untuk status pengecualian; tanpa badge berarti belum dijadwalkan. Hasil saring dan pencarian tetap berkelompok per unit.
+3. **Program** direktori 49 program dan tanggung jawab sebagai indeks baris berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Badge hanya tampil untuk status pengecualian; tanpa badge berarti belum dijadwalkan. Hasil saring dan pencarian tetap berkelompok per unit.
 4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola Internal Connections and Resource Control (ICRC), dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. HARMONI dan PADI berpenanda kepanjangan nama menunggu pengesahan. Nama pengurus serta visi dan misi belum ditampilkan.
 5. **Kabar, galeri, arsip, transparansi** belum ditampilkan di navigasi utama selama belum ada isi yang disahkan. Rutenya tetap bisa dibuka dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
 6. **Bantuan** pertanyaan umum soal OPREC, status tanggal, aspirasi, kontak, dan sumber data.
