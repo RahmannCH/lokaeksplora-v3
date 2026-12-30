@@ -51,7 +51,7 @@ Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal
 
 ## Referensi periode sebelumnya
 
-Referensi periode sebelumnya disiapkan dari LPJ MUMAKOM 2026 sepuluh unit. Dokumen LPJ lengkap adalah arsip internal, tidak ada di repo ini dan tidak ditautkan publik. Ringkasan untuk situs belum tersedia di halaman publik ini.
+Ringkasan referensi periode sebelumnya belum tersedia di halaman publik ini.
 
 ## Privasi
 

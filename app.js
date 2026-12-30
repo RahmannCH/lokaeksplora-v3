@@ -34,7 +34,7 @@ const certaintyLabel = (e) => {
   const ph = phase(e)
   if (ph === 'Lewat') return 'Lewat · Tanggal terjadwal (rencana)'
   if (ph === 'Opsi lewat') return 'Opsi lewat · Belum ditetapkan'
-  if (ph === 'Berlangsung') return 'Berlangsung · Tanggal terjadwal (rencana)'
+  if (ph === 'Berlangsung') return 'Dalam rentang tanggal rencana · Belum ada konfirmasi pelaksanaan'
   if (ph === 'Mendatang') return 'Mendatang · Tanggal terjadwal (rencana)'
   return e.status === 'Ditunda'
     ? 'Ditunda'
@@ -305,9 +305,9 @@ function agenda(home = false) {
       : month ? months[month - 1] + ' 2027' : 'Semua agenda 2027'
   return (
     '<div class="split agenda-split">' + (home ? '' : '<aside class="sticky agenda-cal" aria-label="Kalender bulan">' + mini() + '</aside>') + '<div class="agenda-main"><div class="bar sectiontop"><h2>' +
-    label + (home ? '' : ' · ' + arr.length + ' dari ' + pub.length + ' tanggal') +
+    label + (home ? '' : ' <small class="small">' + arr.length + ' dari ' + pub.length + ' tanggal</small>') +
     '</h2>' +
-    (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Hapus filter bulan', 'list', 'txt')) +
+    (home ? link('agenda', 'Lihat semua', '', 'txt') : (month||day||filter!=='all' ? btn('allmonth', 'Hapus semua filter', 'list', 'txt') : '')) +
     '</div>' +
     (!home
       ? '<div class="filters"><label class="field"><span>Bulan</span><select id="bulan">' +
@@ -366,7 +366,7 @@ function home() {
 }
 const uIcon = (u) => icons[deps.findIndex((d) => d.key === u)] || 'users-round'
 const statusClass = (status) =>
-  status === 'Terjadwal (rencana)' || status.startsWith('Berlangsung')
+  status === 'Terjadwal (rencana)' || status.startsWith('Dalam rentang')
     ? 'green'
     : status.startsWith('Opsi')
       ? 'warm'
@@ -379,7 +379,7 @@ const progStatus = (p, day = wita()) => {
   if (ev.every((e) => e.status === 'Ditunda')) return 'Ditunda'
   const live = ev.filter((e) => e.status !== 'Ditunda')
   if (live.every((e) => e.end < day)) return live.some((e) => e.option) && live.every((e) => e.option) ? 'Semua opsi tanggal lewat · Belum ditetapkan' : 'Tanggal rencana lewat · Belum ada konfirmasi pelaksanaan'
-  if (live.some((e) => e.start <= day && e.end >= day && !e.option)) return 'Berlangsung · Tanggal terjadwal (rencana)'
+  if (live.some((e) => e.start <= day && e.end >= day && !e.option)) return 'Dalam rentang tanggal rencana · Belum ada konfirmasi pelaksanaan'
   return p.status
 }
 const isException = (p) => progStatus(p) !== 'Belum dijadwalkan'
@@ -441,7 +441,7 @@ const wordMatch = (haystack, query) => {
   const tokens = normText(query).split(' ').filter(Boolean)
   return tokens.every((token) => {
     if (monthAbbr[token]) return words.includes(token) || words.includes(monthAbbr[token])
-    if (abbrs.has(token)) return words.includes(token)
+    if (abbrs.has(token)) return words.includes(token) || words.includes(Object.keys(monthAbbr).find(k=>monthAbbr[k]===token))
     return words.some((word) => word === token || (token.length >= 4 && word.startsWith(token)))
   })
 }
@@ -489,7 +489,7 @@ function progResults() {
     ' dari ' +
     progs.length +
     ' entri. Tanpa badge berarti belum dijadwalkan.</p>' +
-    btn('clear', 'Atur ulang', 'rotate-ccw', 'txt') +
+    (term||category||status||onlySaved ? btn('clear', 'Atur ulang', 'rotate-ccw', 'txt') : '') +
     '</div>' +
     (groups
       .map(
@@ -697,10 +697,7 @@ function draw() {
   const parts = raw.split('/')
   const key = parts[0]
   const id = parts[1]
-  if (key === 'main' && parts.length === 1) {
-    $('#main').focus()
-    return
-  }
+  if (key === 'main' && parts.length === 1 && !$('#header').innerHTML) { location.hash='#beranda'; return }
   const numericId = /^\d+$/.test(id || '') ? Number(id) : NaN
   const plainPages = ['beranda', 'agenda', 'program', 'organisasi', 'bantuan', 'kabar', 'galeri', 'arsip', 'transparansi']
   let invalid = parts.length > 2
@@ -903,12 +900,12 @@ function simulate(type) {
           : 'Pratinjau. Formulir ini tidak mengirim data ke pengurus. Gunakan data contoh. Isian akan hilang saat dialog ditutup.',
       ) +
       '<p id="formError" class="formerror" role="alert" hidden></p>' +
-      '<label>Nama samaran ' +
+      '<p class="small">Format ini contoh latihan, bukan format resmi. Syarat, berkas, pilihan departemen, aturan nama, dan tindak lanjut belum ditetapkan.</p><label>Nama contoh ' +
       (op ? '(wajib)' : '(opsional)') +
       '<input name="nick" maxlength="40" ' +
       (op ? 'required aria-required="true"' : '') +
       ' autocomplete="off"></label><label>' +
-      (op ? 'Minat departemen (wajib)' : 'Tujuan (wajib)') +
+      (op ? 'Contoh minat departemen (wajib)' : 'Contoh tujuan (wajib)') +
       '<select name="unit" required aria-required="true">' +
       opt([['', 'Pilih tujuan'], ...(op ? deps.map((d) => d.key) : units).map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])]) +
       '</select></label><label>' +
@@ -1097,11 +1094,11 @@ document.addEventListener('click', async (e) => {
       dialog.close()
       break
     case 'prog':
-      history.replaceState(null, '', '#program/' + n)
+      window.__originHash=location.hash||'#beranda'; history.replaceState(null, '', '#program/' + n)
       program(n)
       break
     case 'event':
-      history.replaceState(null, '', '#agenda/' + n)
+      window.__originHash=location.hash||'#beranda'; history.replaceState(null, '', '#agenda/' + n)
       detail(n)
       break
     case 'allmonth':
@@ -1232,7 +1229,7 @@ document.addEventListener('submit', (e) => {
   const f = e.target,
     d = Object.fromEntries(new FormData(f))
   const invalid = []
-  if (f.dataset.type === 'oprec' && !d.nick.trim()) invalid.push(['nick', 'Nama samaran wajib diisi.'])
+  if (f.dataset.type === 'oprec' && !d.nick.trim()) invalid.push(['nick', 'Nama contoh wajib diisi.'])
   if (!d.unit) invalid.push(['unit', 'Tujuan wajib dipilih.'])
   if (d.msg.trim().length < 10) invalid.push(['msg', 'Pesan minimal 10 karakter.'])
   for (const field of f.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid')
@@ -1334,7 +1331,7 @@ document.addEventListener('keydown', (e) => {
 dialog.addEventListener('close', () => {
   if (dialog.open) return
   const match = location.hash.match(/^#(program|agenda|kabar)\/\d+$/)
-  if (match) history.replaceState(null, '', '#' + match[1])
+  if (match) history.replaceState(null, '', window.__originHash || '#' + match[1])
   else if (['#oprec', '#aspirasi'].includes(location.hash)) history.replaceState(null, '', '#' + page)
 })
 window.addEventListener('hashchange', draw)

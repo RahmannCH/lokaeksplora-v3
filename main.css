@@ -1721,3 +1721,11 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 .grid.deptgrid{grid-template-columns:repeat(4,1fr)}
 @media(max-width:980px){.grid.deptgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid.deptgrid{grid-template-columns:1fr}}
+
+/* v16 swarm */
+.brand{min-width:44px}
+.heading p{max-width:68ch}
+@media(max-width:400px){.calgrid,.mini .calgrid{padding-inline:2px}}
+.caldots small{font-size:.72rem}
+@media(forced-colors:active){.navtools .ib{border:1px solid ButtonText}.dot{border:1px solid CanvasText}}
+@media(max-width:480px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters>*{min-width:0}}
