@@ -30,12 +30,16 @@ const pub = events.filter(isPublic).sort((a,b)=>a.start.localeCompare(b.start)||
 const deptName = (d) =>
   ['HARMONI', 'PADI'].includes(d.key) ? 'Kepanjangan nama menunggu pengesahan' : d.name
 const eventTone = (e) => (e.status === 'Ditunda' ? 'postponed' : e.option ? 'option' : 'scheduled')
-const certaintyLabel = (e) =>
-  e.status === 'Ditunda'
+const certaintyLabel = (e) => {
+  const ph = phase(e)
+  if (ph === 'Lewat') return 'Lewat · Tanggal terjadwal (rencana)'
+  if (ph === 'Opsi lewat') return 'Opsi lewat · Belum ditetapkan'
+  return e.status === 'Ditunda'
     ? 'Ditunda'
     : e.option
       ? 'Opsi · Belum ditetapkan'
       : 'Tanggal terjadwal (rencana)'
+}
 const certaintyMatch = (e) =>
   e.status === 'Ditunda' ||
   filter === 'all' ||
@@ -228,9 +232,9 @@ function mini() {
     ['postponed', 'Ditunda'],
   ]
   return (
-    '<div class="calendar"><div class="bar"><h3>' +
+    '<div class="calendar"><div class="bar"><h2 class="calmonth">' +
     months[calMonth - 1] +
-    ' 2027</h3><div class="row">' +
+    ' 2027</h2><div class="row">' +
     ib('month:-1', 'Bulan sebelumnya', 'chevron-left') +
     ib('month:1', 'Bulan berikutnya', 'chevron-right') +
     '</div></div><div class="calgrid">' +
@@ -260,7 +264,7 @@ function datePanel() {
       'Opsi, belum ditetapkan',
       'Tanggal alternatif. Tiga opsi Musyawarah Kerja (MUKER) adalah satu kegiatan, bukan tiga kegiatan.',
     ],
-    ['postponed','Ditunda','Kegiatan ditunda tetap tampil berlabel, tetapi tidak masuk agenda terdekat.'],
+    ['postponed','Ditunda','Belum ada kegiatan ditunda saat ini. Bila ada, kegiatan itu tetap tampil berlabel dan tidak masuk agenda terdekat.'],
   ]
   return (
     '<aside class="card datepanel" aria-label="Cara membaca tanggal"><h3>Cara membaca tanggal</h3><ul>' +
@@ -301,7 +305,7 @@ function agenda(home = false) {
     '<div class="split agenda-split">' + (home ? '' : '<aside class="sticky agenda-cal" aria-label="Kalender bulan">' + mini() + '</aside>') + '<div class="agenda-main"><div class="bar sectiontop"><h2>' +
     label + (home ? '' : ' · ' + arr.length + ' dari ' + pub.length + ' tanggal') +
     '</h2>' +
-    (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Semua bulan', 'list', 'txt')) +
+    (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Hapus filter bulan', 'list', 'txt')) +
     '</div>' +
     (!home
       ? '<div class="filters"><label class="field"><span>Bulan</span><select id="bulan">' +
@@ -321,7 +325,7 @@ function agenda(home = false) {
         '</select></label></div><p class="small">Kegiatan berlabel Ditunda tetap tampil pada semua pilihan kepastian tanggal.</p>'
       : '') +
     (!home && day ? btn('resetday', 'Hapus filter tanggal', 'x', 'txt') : '') +
-    '<div aria-live="polite">' +
+    '<div>' +
     eventList(arr) +
     '</div>' +
     (home
@@ -421,7 +425,7 @@ const normText = (value) =>
 const wordMatch = (haystack, query) => {
   if (String(query ?? '').trim() && !normText(query)) return false
   const words = normText(haystack).split(' ').filter(Boolean)
-  const tokens = normText(query).split(' ').filter(Boolean).map(t=>({januari:'jan',februari:'feb',maret:'mar',april:'apr',juni:'jun',juli:'jul',agustus:'agu',september:'sep',oktober:'okt',november:'nov',desember:'des'}[t]||t))
+  const tokens = normText(query).split(' ').filter(Boolean).map(t=>{const m={januari:'jan',februari:'feb',maret:'mar',april:'apr',mei:'mei',juni:'jun',juli:'jul',agustus:'agu',september:'sep',oktober:'okt',november:'nov',desember:'des'};if(m[t])return m[t];const k=Object.keys(m).find(k=>t.length>=4&&k.startsWith(t));return k?m[k]:t})
   return tokens.every((token) =>
     words.some((word) => word === token || word.startsWith(token) && (token.length >= 4 || ['jan','feb','mar','apr','jun','jul','agu','sep','okt','nov','des'].includes(token))),
   )
@@ -438,6 +442,9 @@ const matches = (p, q) => {
       p.when,
       dept && !['HARMONI', 'PADI'].includes(dept.key) ? dept.name : '',
       p.id === 1 ? 'pendaftaran' : '',
+      /danusan/i.test(p.name) ? 'jualan' : '',
+      /penyewaan/i.test(p.name) ? 'sewa' : '',
+      p.id === 3 ? 'sdm sumber daya manusia' : '',
     ].join(' '),
     q,
   )
@@ -494,7 +501,7 @@ function directory() {
       '37 program departemen dan 12 program atau tanggung jawab pengurus inti, berkelompok per unit. Dari 49 program, 3 terjadwal (rencana), 1 menunggu penetapan tanggal Musyawarah Kerja (MUKER), 1 direncanakan sepanjang 2027, dan 44 belum dijadwalkan. Belum dijadwalkan berarti tanggalnya belum dikunci, bukan dibatalkan.',
     ) +
     '<h2 class="sr-only">Daftar program</h2><div class="filters"><div class="field grow"><span>Cari program</span>' +
-    search('find', 'Contoh: lomba, tari, teknologi') +
+    search('find', 'Contoh: lomba, tari, teknologi', 'Cari program') +
     '</div><label class="field"><span>Unit</span><select id="unit">' +
     opt([['', 'Semua unit'], ...units.map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])], category) +
     '</select></label><label class="field"><span>Status jadwal</span><select id="status">' +
@@ -548,7 +555,7 @@ function organisation() {
           '</article>',
       )
       .join('') +
-    '</div></section><section class="block"><h2>Tujuh departemen</h2><div class="grid">' +
+    '</div></section><section class="block"><h2>Tujuh departemen</h2><div class="grid deptgrid">' +
     deps
       .map(
         (d, i) =>
@@ -620,7 +627,7 @@ function news() {
         link('agenda', 'Lihat rencana kegiatan', 'calendar-days', 'btn alt') +
         '</div>'
       : t === 'Galeri'
-        ? '<div class="grid galgrid"><article class="card"><img class="gal" src="assets/latar-640.svg" width="640" height="656" alt="Monogram L dengan bintang empat arah" loading="lazy" decoding="async"><h3><button type="button" class="cardlink" data-act="gallery:0">Identitas Loka Eksplora</button></h3><span class="small">Aset kabinet, bukan dokumentasi kegiatan · Dua versi logo</span></article>' +
+        ? '<div class="grid galgrid"><article class="card"><img class="gal" src="assets/latar-640.svg" width="640" height="656" alt="Monogram L dengan bintang empat arah" loading="lazy" decoding="async"><h2 class="galh"><button type="button" class="cardlink" data-act="gallery:0">Identitas Loka Eksplora</button></h2><span class="small">Aset kabinet, bukan dokumentasi kegiatan · Dua versi logo</span></article>' +
           empty(
             'Dokumentasi kegiatan belum tersedia',
             'Dokumentasi kegiatan 2027 belum tersedia di halaman ini. Yang tampil baru aset identitas kabinet.',
@@ -928,7 +935,7 @@ function lookup(s) {
       'Agenda',
       pub
         .filter((e) =>
-          wordMatch([e.name, e.desc, e.unit, range(e), certaintyLabel(e)].join(' '), q),
+          wordMatch([e.name, e.desc, e.unit, e.cat || '', range(e), certaintyLabel(e)].join(' '), q),
         )
         .map((e) => ['event:' + e.id, e.name, range(e) + ' · ' + certaintyLabel(e)]),
     ],
@@ -1075,9 +1082,11 @@ document.addEventListener('click', async (e) => {
       dialog.close()
       break
     case 'prog':
+      history.replaceState(null, '', '#program/' + n)
       program(n)
       break
     case 'event':
+      history.replaceState(null, '', '#agenda/' + n)
       detail(n)
       break
     case 'allmonth':

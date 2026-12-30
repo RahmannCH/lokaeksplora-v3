@@ -147,13 +147,13 @@ export const line = (k, v) =>
   '</span><strong>' +
   esc(v || 'Belum ditentukan') +
   '</strong></div>'
-export const search = (id, hint) =>
+export const search = (id, hint, label) =>
   '<label class="search">' +
   icon('search') +
   '<input type="search" id="' +
   esc(id) +
   '" aria-label="' +
-  esc(hint) +
+  esc(label || hint) +
   '" placeholder="' +
   esc(hint) +
   '"></label>'

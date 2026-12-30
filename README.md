@@ -10,11 +10,11 @@ Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2
 
 ## Visualisasi
 
-![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v10.png)
+![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v12.png)
 
 Beranda pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
 
-![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v10.png)
+![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v12.png)
 
 Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal. Ini bukti viewport emulasi, bukan perangkat HP nyata.
 
