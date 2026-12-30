@@ -199,7 +199,7 @@ function mini() {
           (e.end === date ? 'finish ' : '')
         : '') +
       (date === day ? ' picked' : '') +
-      '" data-act="day:' +
+      '" data-date="' + date + '" tabindex="' + (i===1||date===day?0:-1) + '" data-act="day:' +
       date +
       '" aria-pressed="' +
       (date === day) +
@@ -408,7 +408,7 @@ function progRow(p) {
     (isException(p)
       ? badge(p.status, statusClass(p.status)) +
         (p.when && p.when !== '—' ? '<small>' + esc(p.when) + '</small>' : '')
-      : '') +
+      : '<span class="small">Belum dijadwalkan</span>') +
     (saved.includes(p.id)
       ? '<span class="small">' + icon('bookmark', 16) + ' Tersimpan</span>'
       : '') +
@@ -1296,6 +1296,24 @@ document.addEventListener('keydown', (e) => {
     }
     $('[data-act=search]').click()
   }
+})
+
+document.addEventListener('keydown', (e) => {
+  const btn = e.target.closest?.('.calgrid .day[data-date]')
+  if (!btn || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return
+  e.preventDefault()
+  const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]
+  const cur = new Date(btn.dataset.date + 'T00:00:00Z')
+  let target
+  if (e.key === 'Home') target = new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth(), 1))
+  else if (e.key === 'End') target = new Date(Date.UTC(cur.getUTCFullYear(), cur.getUTCMonth()+1, 0))
+  else { target = new Date(cur); target.setUTCDate(target.getUTCDate()+delta) }
+  if (target.getUTCFullYear() !== 2027) return
+  const iso = target.toISOString().slice(0,10)
+  if (target.getUTCMonth()+1 !== calMonth) { calMonth = target.getUTCMonth()+1; month = calMonth; refreshCal() }
+  document.querySelectorAll('.calgrid .day').forEach(b=>b.tabIndex=-1)
+  const next = document.querySelector('.calgrid .day[data-date="'+iso+'"]')
+  if (next) { next.tabIndex=0; next.focus() }
 })
 dialog.addEventListener('close', () => {
   if (dialog.open) return

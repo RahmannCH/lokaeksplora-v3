@@ -53,7 +53,7 @@ export const opt = (items, val) =>
     .join('')
 export const empty = (t, p = '') =>
   '<div class="empty">' +
-  icon('mail', 26) +
+  icon('info', 26) +
   '<strong>' +
   esc(t) +
   '</strong><span>' +
