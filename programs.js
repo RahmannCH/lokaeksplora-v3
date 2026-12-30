@@ -391,7 +391,7 @@ export const programs=[
     "unit": "HARMONI",
     "field": "Umum",
     "name": "Imagine Week of HIMAKOM",
-    "desc": "Rangkaian acara Imagine Week of HIMAKOM. Rincian acaranya belum ditentukan.",
+    "desc": "Rincian rangkaian acaranya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },

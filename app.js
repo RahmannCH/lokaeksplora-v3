@@ -43,9 +43,10 @@ const certaintyLabel = (e) => {
       : 'Tanggal terjadwal (rencana)'
 }
 const certaintyMatch = (e) =>
-  e.status === 'Ditunda' ||
   filter === 'all' ||
-  (filter === 'pilihan' ? e.option : !e.option)
+  (filter === 'ditunda'
+    ? e.status === 'Ditunda'
+    : e.status !== 'Ditunda' && (filter === 'pilihan' ? e.option : !e.option))
 const place = (e) =>
   e.room && !['belum ditentukan', 'belum dikonfirmasi'].includes(e.room.trim().toLowerCase())
     ? e.room
@@ -73,7 +74,7 @@ const faq = [
   ],
   [
     'Dari mana informasi di portal ini?',
-    'Informasi mengikuti Kalender HIMAKOM, Organigram, dan Pendataan Program Kerja 2027, diperiksa 30 Desember 2026. Jadwal dapat berubah mengikuti pengumuman resmi. Bila ada perbedaan, dokumen perencanaan yang disahkan forum yang berlaku, bukan halaman ini.',
+    'Informasi mengikuti Kalender HIMAKOM, Organigram, dan Pendataan Program Kerja 2027, diperiksa 30 Desember 2026. Jadwal dapat berubah mengikuti pengumuman resmi. Bila ada perbedaan, dokumen resmi yang ditetapkan forum yang berlaku, bukan halaman ini.',
   ],
 ]
 const brand =
@@ -122,18 +123,19 @@ function header() {
   $('#header').innerHTML =
     '<div class="wrap nav bar">' +
     brand +
+    '<div class="navtools">' +
+    ib('search', 'Pencarian', 'search') +
+    ib('theme', dark ? 'Tema terang' : 'Tema gelap', dark ? 'sun' : 'moon') +
+    ib('menu', 'Menu', 'menu') +
+    '</div>' +
     '<nav class="navlinks" id="nav" aria-label="Menu utama">' +
     navs
       .map(([k, n]) => '<a href="#' + k + '" ' + (page === k ? 'aria-current="page"' : '') + '>' + n + '</a>')
       .join('') +
-    '</nav><div class="navtools">' +
-    ib('search', 'Pencarian (Ctrl+K)', 'search') +
-    ib('theme', dark ? 'Tema terang' : 'Tema gelap', dark ? 'sun' : 'moon') +
-    ib('menu', 'Menu', 'menu') +
-    '</div></div>'
+    '</nav></div>'
   $('[data-act=menu]').setAttribute('aria-controls', 'nav')
   $('[data-act=menu]').setAttribute('aria-expanded', 'false')
-  $('[data-act=search]').setAttribute('aria-keyshortcuts', 'Control+K')
+  $('[data-act=search]').setAttribute('aria-keyshortcuts', 'Control+K Meta+K')
 }
 $('#footer').innerHTML =
   '<div class="wrap"><div class="bar">' +
@@ -150,8 +152,6 @@ function closeMenu() {
   if (b) {
     b.innerHTML = icon('menu')
     b.setAttribute('aria-expanded', 'false')
-    b.setAttribute('aria-label', 'Menu')
-    b.setAttribute('title', 'Menu')
   }
 }
 const badge = (s, c = '') => '<span class="badge ' + esc(c) + '">' + esc(s) + '</span>'
@@ -320,6 +320,7 @@ function agenda(home = false) {
             ['all', 'Semua'],
             ['terjadwal', 'Terjadwal (rencana)'],
             ['pilihan', 'Opsi'],
+            ['ditunda', 'Ditunda'],
           ],
           filter,
         ) +
@@ -345,12 +346,12 @@ function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Ilustrasi latar adalah ilustrasi identitas, bukan dokumentasi kegiatan.</p><div class="actions">' +
+    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen Himpunan Mahasiswa Ilmu Komputer (HIMAKOM), Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA), Universitas Lambung Mangkurat (ULM), periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Gambar latar adalah ilustrasi identitas, bukan dokumentasi kegiatan.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
     link('program', 'Lihat direktori program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
     agenda(true) +
-    '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Contoh dari direktori, urutannya bukan peringkat prioritas.</p></div>' +
+    '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Tiga program dari tiga departemen berbeda. Ketiganya belum dijadwalkan.</p></div>' +
     link('program', 'Semua program') +
     '</div><div class="grid">' +
     [46, 35, 30]
@@ -358,7 +359,7 @@ function home() {
       .filter(Boolean)
       .map(progCard)
       .join('') +
-    '</div></div></section><section class="wrap section bar homefoot"><div><h2>Kanal aspirasi belum dibuka</h2><p>Pengiriman aspirasi resmi belum dibuka dan belum ada tanggal pembukaan. Formulir di situs ini hanya simulasi pengisian dan tidak mengirim pesan ke pengurus.</p></div>' +
+    '</div></div></section><section class="wrap section bar homefoot"><div><h2>Kanal aspirasi belum dibuka</h2><p>Pengiriman aspirasi resmi belum dibuka. Tanggal pembukaannya belum diumumkan. Formulir di situs ini hanya simulasi pengisian dan tidak mengirim pesan ke pengurus.</p></div>' +
     link('bantuan', 'Baca penjelasan di Bantuan', 'messages-square', 'btn alt') +
     '</section>'
   )
@@ -437,7 +438,10 @@ const wordMatch = (haystack, query) => {
   const words = normText(haystack).split(' ').filter(Boolean)
   const monthAbbr = { januari: 'jan', februari: 'feb', maret: 'mar', april: 'apr', mei: 'mei', juni: 'jun', juli: 'jul', agustus: 'agu', september: 'sep', oktober: 'okt', november: 'nov', desember: 'des' }
   const abbrs = new Set(Object.values(monthAbbr))
-  const tokens = normText(query).split(' ').filter(Boolean)
+  const stop = new Set(['dan', 'di', 'ke', 'dari', 'yang', 'untuk'])
+  let tokens = normText(query).split(' ').filter(Boolean)
+  if (tokens.length > 1) tokens = tokens.filter((t) => !stop.has(t))
+  else if (stop.has(tokens[0])) return false
   return tokens.every((token) => {
     if (monthAbbr[token]) return words.includes(token) || words.includes(monthAbbr[token])
     if (abbrs.has(token)) return words.includes(token) || words.includes(Object.keys(monthAbbr).find(k=>monthAbbr[k]===token))
@@ -445,12 +449,16 @@ const wordMatch = (haystack, query) => {
   })
 }
 const matches = (p, q) => {
+  if (normText(q) === 'ketua umum') return p.unit === 'Pengurus Inti'
   const dept = deps.find((d) => d.key === p.unit)
   return wordMatch(
     [
       p.name,
-      
+      'himakom 2027',
       p.desc,
+      p.status,
+      pub.filter((e) => e.pid === p.id).map((e) => (e.cat || '') + ' ' + e.name).join(' '),
+      /visit/i.test(p.name) ? 'kunjungan' : '',
       p.field,
       p.unit,
       progStatus(p),
@@ -948,7 +956,7 @@ function lookup(s) {
       'Agenda',
       pub
         .filter((e) =>
-          wordMatch([e.name, e.desc, e.unit, e.cat || '', range(e), certaintyLabel(e)].join(' '), q),
+          wordMatch([e.name, e.desc, e.unit, e.cat || '', range(e), certaintyLabel(e), e.option ? 'opsi belum ditetapkan' : 'terjadwal rencana', progs.find((x) => x.id === e.pid)?.name || '', progs.find((x) => x.id === e.pid)?.desc || ''].join(' '), q),
         )
         .map((e) => ['event:' + e.id, e.name, range(e) + ' · ' + certaintyLabel(e)]),
     ],
@@ -1039,6 +1047,12 @@ function go(hash) {
   else location.hash = hash
 }
 document.addEventListener('click', async (e) => {
+  if (document.body.classList.contains('menu') && e.detail !== 0 && !e.target.closest('header')) {
+    closeMenu()
+    e.preventDefault()
+    e.stopPropagation()
+    return
+  }
   const a = e.target.closest('a[href^="#"]')
   if (a) {
     closeMenu()
@@ -1060,10 +1074,7 @@ document.addEventListener('click', async (e) => {
     case 'menu':
       if (document.body.classList.toggle('menu')) {
         b.setAttribute('aria-expanded', 'true')
-        b.setAttribute('aria-label', 'Tutup menu')
-        b.setAttribute('title', 'Tutup menu')
         b.innerHTML = icon('x')
-        $('#nav a').focus()
       } else closeMenu()
       break
     case 'theme': {
@@ -1334,12 +1345,19 @@ dialog.addEventListener('close', () => {
   if (match && history.state?.modal) { closingViaBack=true; history.back(); setTimeout(()=>closingViaBack=false,50) }
   else if (match) { const o=(history.state&&history.state.origin)||'#'+match[1]; history.replaceState(null,'',o); if(page!==o.slice(1)) draw() }
 })
+$('#header').addEventListener('focusout', (e) => {
+  if (document.body.classList.contains('menu') && !$('#header').contains(e.relatedTarget)) closeMenu()
+})
 window.addEventListener('hashchange', draw)
 window.addEventListener('popstate', draw)
 window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled', scrollY > 8), {
   passive: true,
 })
-matchMedia('(max-width:960px)').addEventListener('change', closeMenu)
+matchMedia('(max-width:960px)').addEventListener('change', (e) => {
+  const inNav = document.activeElement?.closest?.('#nav')
+  closeMenu()
+  if (e.matches && inNav) $('[data-act=menu]')?.focus()
+})
 calMonth = +(upcoming(pub)[0]?.start.slice(5, 7) || 1)
 let today = wita()
 setInterval(() => {

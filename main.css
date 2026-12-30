@@ -1022,8 +1022,7 @@ dialog::backdrop {
   background: #001439aa;
   backdrop-filter: blur(4px);
 }
-body:has(dialog[open]),
-body.menu {
+body:has(dialog[open]) {
   overflow: hidden;
 }
 .modalbar {
@@ -1754,3 +1753,19 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(max-width:1023px){.program-filters{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.program-filters{grid-template-columns:1fr}}
 .hero .btn{white-space:normal}
+
+/* v22 swarm: menu mobile disclosure, bukan hybrid modal */
+.nav .brand{order:1}.nav .navlinks{order:2}.nav .navtools{order:3;margin-left:auto}
+@media(max-width:960px){
+  body.menu .navlinks{padding:12px 16px 18px;border-top:1px solid #ffffff21;overscroll-behavior:contain}
+  .navlinks a{min-height:51px}
+  .navlinks a[aria-current]{background:#ffffff14;font-weight:750}
+  .navtools{gap:4px}
+  body.menu .navlinks a:active,.navtools .ib:active{background:#ffffff26}
+}
+@media(max-width:320px){.brand span{display:block}.brand small{display:none}}
+@media(forced-colors:active){
+  .brand img{background:#041539;forced-color-adjust:none}
+  .navlinks a[aria-current]:after{background:Highlight}
+  dialog{border:1px solid CanvasText}
+}

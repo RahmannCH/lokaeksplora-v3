@@ -114,7 +114,7 @@ dialog.addEventListener('close', () => {
     return
   }
   const target =
-    (opener?.isConnected && opener !== document.body ? opener : null) ||
+    (opener?.isConnected && opener !== document.body && opener.offsetParent !== null ? opener : null) ||
     (openerKey ? document.querySelector(openerKey) : null) ||
     $('#main')
   target?.focus?.({ preventScroll: true })
