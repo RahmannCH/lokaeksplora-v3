@@ -298,7 +298,7 @@ function monthEvents() {
 function agenda(home = false) {
   const arr = home ? upcoming(pub).filter((e,i,a)=>!e.option || a.findIndex(t=>t.option && t.pid===e.pid)===i).slice(0, 3) : monthEvents()
   const label = home
-    ? 'Agenda terdekat'
+    ? 'Agenda rencana terdekat'
     : day
       ? Number(day.slice(8)) + ' ' + months[+day.slice(5, 7) - 1]
       : month ? months[month - 1] + ' 2027' : 'Semua agenda 2027'
@@ -346,7 +346,7 @@ function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen Himpunan Mahasiswa Ilmu Komputer (HIMAKOM), Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA), Universitas Lambung Mangkurat (ULM), periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Gambar latar adalah ilustrasi identitas, bukan dokumentasi kegiatan.</p><div class="actions">' +
+    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen Himpunan Mahasiswa Ilmu Komputer (HIMAKOM), Fakultas Matematika dan Ilmu Pengetahuan Alam (FMIPA), Universitas Lambung Mangkurat (ULM), periode 2027.</p><p class="herostatus">Pratinjau perencanaan, belum situs atau pengumuman resmi. OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Gambar latar adalah ilustrasi identitas, bukan dokumentasi kegiatan.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
     link('program', 'Lihat direktori program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
@@ -445,11 +445,10 @@ const wordMatch = (haystack, query) => {
   return tokens.every((token) => {
     if (monthAbbr[token]) return words.includes(token) || words.includes(monthAbbr[token])
     if (abbrs.has(token)) return words.includes(token) || words.includes(Object.keys(monthAbbr).find(k=>monthAbbr[k]===token))
-    return words.some((word) => word === token || (token.length >= 4 && word.startsWith(token)))
+    return words.some((word) => word === token || (token.length >= 5 && word.startsWith(token)))
   })
 }
 const matches = (p, q) => {
-  if (normText(q) === 'ketua umum') return p.unit === 'Pengurus Inti'
   const dept = deps.find((d) => d.key === p.unit)
   return wordMatch(
     [
@@ -770,9 +769,9 @@ function draw() {
       ? home()
       : page === 'agenda'
         ? title(
-            'Kalender 2027',
+            'Pratinjau · Kalender 2027',
             'Agenda HIMAKOM',
-            '10 tanggal terjadwal (rencana) untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Tanggal mengikuti waktu Indonesia tengah. Jam kegiatan belum ditentukan.',
+            '10 entri bertanggal terjadwal rencana untuk OPREC (rekrutmen terbuka), Training Organization, dan Latihan Kepemimpinan Manajemen Mahasiswa (LKMM) Pra Dasar, ditambah 3 opsi tanggal Musyawarah Kerja (MUKER) untuk satu kegiatan. Tanggal mengikuti waktu Indonesia tengah. Jam kegiatan belum ditentukan.',
           ) +
           '<section id="schedule">' +
           agenda() +
@@ -1092,7 +1091,7 @@ document.addEventListener('click', async (e) => {
         toast('Formulir masih terbuka. Tutup formulir dulu untuk membuka pencarian.')
         break
       }
-      modal('Cari di HIMAKOM', search('quick', 'Cari agenda, program, atau unit') + '<div id="hits"></div>')
+      modal('Cari di pratinjau Loka Eksplora', search('quick', 'Cari agenda, program, atau unit') + '<div id="hits"></div>')
       lookup('')
       $('#quick').focus()
       break
@@ -1258,7 +1257,7 @@ document.addEventListener('submit', (e) => {
   f.insertAdjacentHTML(
     'afterend',
     '<div id="review" class="stack"><h3>Tinjau sebelum menyelesaikan simulasi</h3><p class="small">Simulasi pratinjau. Isian ini tidak dikirim, tidak disimpan, dan bukan pendaftaran atau aspirasi resmi.</p>' +
-      line('Nama', d.nick || 'Anonim') +
+      line('Nama', d.nick || 'Kosong pada simulasi') +
       line('Unit', d.unit) +
       '<p>' +
       esc(d.msg) +
@@ -1348,8 +1347,10 @@ dialog.addEventListener('close', () => {
 $('#header').addEventListener('focusout', (e) => {
   if (document.body.classList.contains('menu') && !$('#header').contains(e.relatedTarget)) closeMenu()
 })
-window.addEventListener('hashchange', draw)
-window.addEventListener('popstate', draw)
+let lastDrawHash='',lastDrawAt=0
+function drawOnce(){const h=location.hash,t=Date.now();if(h===lastDrawHash&&t-lastDrawAt<80)return;lastDrawHash=h;lastDrawAt=t;draw()}
+window.addEventListener('hashchange', drawOnce)
+window.addEventListener('popstate', drawOnce)
 window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled', scrollY > 8), {
   passive: true,
 })

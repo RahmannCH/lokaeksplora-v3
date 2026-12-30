@@ -1769,3 +1769,11 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
   .navlinks a[aria-current]:after{background:Highlight}
   dialog{border:1px solid CanvasText}
 }
+
+/* v23 */
+.cardlink{min-height:44px}
+.hero .wrap{min-height:420px}
+@media(max-width:760px){.hero .wrap{min-height:0;padding-bottom:32px}.program-filters{display:grid;grid-template-columns:1fr 1fr}.program-filters>*:first-child{grid-column:1/-1}}
+@media(max-width:340px){.agenda-cal{padding-inline:5px}.calgrid{padding-inline:0}}
+@media(forced-colors:active){.hero:before,.gal{background-image:none!important}}
+.btn:active,.cardlink:active{transform:translateY(1px)}
