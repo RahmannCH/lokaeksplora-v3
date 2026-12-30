@@ -170,7 +170,7 @@ const eventRow = (e) =>
   icon('calendar-days', 16) +
   range(e) +
   '</span><span class="certainty"><i class="dot" aria-hidden="true"></i>' +
-  esc(e.unit + (certaintyLabel(e).startsWith('Mendatang') ? '' : ' · ' + certaintyLabel(e))) +
+  esc(e.unit + ' · ' + certaintyLabel(e).replace('Mendatang · ','')) +
   '</span>' +
   (place(e) !== 'Belum ditentukan' ? '<span>' + icon('map-pin', 16) + esc(place(e)) + '</span>' : '') +
   '</span></span>' +
@@ -297,11 +297,11 @@ function monthEvents() {
 }
 
 function yearStrip() {
-  const counts = months.map((m, i) => pub.filter((e) => e.start.slice(5,7) === pad(i+1) || (e.start.slice(0,7) <= '2027-'+pad(i+1) && e.end.slice(0,7) >= '2027-'+pad(i+1))).length)
+  const counts = months.map((m, i) => pub.filter(certaintyMatch).filter((e) => e.start.slice(5,7) === pad(i+1) || (e.start.slice(0,7) <= '2027-'+pad(i+1) && e.end.slice(0,7) >= '2027-'+pad(i+1))).length)
   const max = Math.max(1, ...counts)
   return '<div class="yearstrip" role="group" aria-label="Filter bulan agenda 2027">' + months.map((m,i) =>
     '<button type="button" class="monthcell' + (month===i+1?' active':'') + (counts[i]?' has':' zero') + '" data-act="stripmonth:' + (i+1) + '" aria-pressed="' + (month===i+1) + '" aria-label="' + m + ' 2027, ' + counts[i] + ' entri agenda"><span class="monthbar mh' + Math.round(6 + 26*counts[i]/max) + '"></span><b>' + m.slice(0,3) + '</b><small>' + counts[i] + '</small></button>').join('') + '</div>' +
-    '<div class="actions space">' + btn('icsall', 'Simpan semua tanggal terjadwal ke kalender', 'calendar-plus', 'btn alt') + '<span class="small">Opsi MUKER dan tanggal lewat tidak ikut.</span></div>'
+    '<div class="actions space">' + btn('icsall', 'Unduh berkas kalender rencana (.ics)', 'calendar-plus', 'btn alt') + '<span class="small">Opsi MUKER dan tanggal lewat tidak ikut.</span></div>'
 }
 function statusBar() {
   const groups = [...new Set(progs.map((p) => progStatus(p)))].map((s) => [s, progs.filter((p) => progStatus(p) === s).length])
@@ -431,9 +431,9 @@ function progRow(p) {
     (isException(p)
       ? badge(progStatus(p), statusClass(progStatus(p))) +
         (p.when && p.when !== '—' ? '<small>' + esc(p.when) + '</small>' : '')
-      : '') +
+      : '<span class="small">Belum dijadwalkan</span>') +
     (saved.includes(p.id)
-      ? '<span class="small">' + icon('bookmark', 16) + ' Tersimpan</span>'
+      ? '<span class="small">' + icon('bookmark', 16) + ' Tersimpan di browser ini</span>'
       : '') +
     icon('chevron-right', 18) +
     '</span></article>'
@@ -544,7 +544,7 @@ function directory() {
     '</select></label><label class="field"><span>Status jadwal</span><select id="status">' +
     opt([['', 'Semua status'], ...new Set(progs.map((p) => progStatus(p)))], status) +
     '</select></label>' +
-    (saved.length || onlySaved ? btn('saved', 'Tersimpan (' + saved.length + ')', 'bookmark', 'chip ' + (onlySaved ? 'active' : '')) : '') +
+    btn('saved', 'Tersimpan di browser ini (' + saved.length + ')', 'bookmark', 'chip ' + (onlySaved ? 'active' : '')) +
     '</div><div id="results">' +
     progResults() +
     '</div>'
@@ -933,7 +933,7 @@ function simulate(type) {
       '<select name="unit" required aria-required="true">' +
       opt([['', 'Pilih tujuan'], ...(op ? deps.map((d) => d.key) : units).map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])]) +
       '</select></label><label>' +
-      (op ? 'Alasan bergabung (wajib)' : 'Pesan (wajib)') +
+      (op ? 'Contoh alasan bergabung (wajib)' : 'Contoh pesan (wajib)') +
       '<textarea name="msg" minlength="10" maxlength="500" required aria-required="true" autocomplete="off" aria-describedby="msgHint counter"></textarea><small id="msgHint">Minimal 10 karakter, maksimal 500.</small><small id="counter">0 / 500</small></label><button class="btn">Tinjau isian</button></form>',
   )
 }
@@ -1180,7 +1180,7 @@ document.addEventListener('click', async (e) => {
       program(n)
       if ($('#results')) {
         $('#results').innerHTML = progResults()
-        $('[data-act=saved]').lastChild.textContent = 'Tersimpan (' + saved.length + ')'
+        const sb=$('[data-act=saved]'); if(sb) sb.lastChild.textContent='Tersimpan di browser ini ('+saved.length+')'
       }
       break
     case 'dep': {
@@ -1224,14 +1224,14 @@ document.addEventListener('click', async (e) => {
       try {
         const list = pub.filter((e) => !e.option && e.status !== 'Ditunda' && e.end >= wita())
         download('HIMAKOM-2027-semua-tanggal-terjadwal.ics', ics(list), 'text/calendar')
-        toast(list.length + ' tanggal terjadwal disimpan ke kalender')
-      } catch { toast('Jadwal belum bisa disimpan ke kalender') }
+        toast(list.length + ' Berkas kalender rencana diunduh. Impor ke aplikasi kalender untuk menyimpannya')
+      } catch { toast('Berkas kalender rencana belum bisa diunduh') }
       break
     case 'ics':
       try {
         download('HIMAKOM-2027-' + n + '.ics', ics(pub.find((e) => e.id === n)), 'text/calendar')
       } catch {
-        toast('Jadwal belum bisa disimpan ke kalender')
+        toast('Berkas kalender rencana belum bisa diunduh')
       }
       break
     case 'copy': {
