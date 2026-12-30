@@ -16,5 +16,9 @@ for (const e of events) {
   else if (p.unit !== e.unit) fail.push('unit agenda beda program ' + e.id)
 }
 if (departments.length !== 7) fail.push('departemen bukan 7')
+const eids=new Set(events.map(e=>e.id)); if(eids.size!==events.length) fail.push('id agenda tidak unik')
+if(new Set(opsi.map(e=>e.pid)).size!==1) fail.push('opsi MUKER bukan satu pid')
+for(const e of events){ if(!/^2027-\d{2}-\d{2}$/.test(e.start)||!/^2027-\d{2}-\d{2}$/.test(e.end)||e.start>e.end) fail.push('tanggal agenda tidak valid '+e.id); if(e.show===false||e.status==='Batal') fail.push('agenda tersembunyi mengubah hitungan publik '+e.id) }
+for(const id of [46,35,30]){const p=programs.find(x=>x.id===id); if(!p||p.status!=='Belum dijadwalkan') fail.push('contoh beranda tidak valid '+id)}
 if (fail.length) { console.error(fail.join('\n')); process.exit(1) }
 console.log('check-data OK: 49 program, 13 agenda, 10 terjadwal, 3 opsi MUKER, 7 departemen')

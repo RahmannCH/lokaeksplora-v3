@@ -301,8 +301,8 @@ function yearStrip() {
   const counts = months.map((m, i) => pub.filter(certaintyMatch).filter((e) => e.start.slice(5,7) === pad(i+1) || (e.start.slice(0,7) <= '2027-'+pad(i+1) && e.end.slice(0,7) >= '2027-'+pad(i+1))).length)
   const max = Math.max(1, ...counts)
   const icsEligible = pub.filter((e) => !e.option && e.status !== 'Ditunda' && e.end >= wita()).length
-  return '<p class="small strip-caption">Filter bulan, angka adalah entri agenda pada bulan itu.</p><div class="yearstrip" role="group" aria-label="Filter bulan agenda 2027">' + months.map((m,i) =>
-    '<button type="button" class="monthcell' + (month===i+1?' active':'') + (counts[i]?' has':' zero') + '" data-act="stripmonth:' + (i+1) + '" aria-pressed="' + (month===i+1) + '" aria-label="' + m + ' 2027, ' + counts[i] + ' entri agenda"><span class="monthbar mh' + Math.round(6 + 26*counts[i]/max) + '"></span><b>' + m.slice(0,3) + '</b><small>' + counts[i] + '</small></button>').join('') + '</div>' +
+  return '<p class="small strip-caption">Filter bulan. Angka menunjukkan jumlah tanggal rencana pada bulan itu. Tiga opsi MUKER dihitung pada bulan opsinya masing-masing.</p><div class="yearstrip" role="group" aria-label="Filter bulan agenda 2027">' + months.map((m,i) =>
+    '<button type="button" class="monthcell' + (month===i+1?' active':'') + (counts[i]?' has':' zero') + '" data-act="stripmonth:' + (i+1) + '" aria-pressed="' + (month===i+1) + '" aria-label="' + m + ' 2027, ' + counts[i] + ' tanggal rencana"><span class="monthbar mh' + counts[i] ? Math.round(6 + 26*counts[i]/max) : 0 + '"></span><b>' + m.slice(0,3) + '</b><small>' + counts[i] + '</small></button>').join('') + '</div>' +
     '<div class="actions space">' + (icsEligible ? btn('icsall', 'Unduh berkas kalender rencana (.ics)', 'calendar-plus', 'btn alt') + '<span class="small">Opsi MUKER dan tanggal lewat tidak ikut.</span>' : '<button type="button" class="btn alt" disabled>Unduh berkas kalender rencana (.ics)</button><span class="small">Tidak ada tanggal terjadwal tersisa.</span>') + '</div>'
 }
 function statusBar() {
@@ -316,12 +316,12 @@ function agenda(home = false) {
     ? 'Agenda rencana terdekat'
     : day
       ? Number(day.slice(8)) + ' ' + months[+day.slice(5, 7) - 1]
-      : month ? months[month - 1] + ' 2027' : 'Semua agenda 2027'
+      : month ? months[month - 1] + ' 2027' : 'Agenda bertanggal 2027'
   return (
     '<div class="split agenda-split">' + (home ? '' : '<aside class="sticky agenda-cal" aria-label="Kalender bulan">' + mini() + '</aside>') + '<div class="agenda-main"><div class="bar sectiontop"><h2>' +
-    label + (home ? '' : ' <small class="small">' + arr.length + ' dari ' + pub.length + ' tanggal</small>') +
+    label + (home ? '' : ' <small class="small">' + arr.length + ' tanggal rencana</small>') +
     '</h2>' +
-    (home ? link('agenda', 'Lihat semua', '', 'txt') : (month||day||filter!=='all' ? btn('allmonth', 'Hapus semua filter', 'list', 'txt') : '')) +
+    (home ? link('agenda', 'Lihat agenda bertanggal', '', 'txt') : (month||day||filter!=='all' ? btn('allmonth', 'Hapus semua filter', 'list', 'txt') : '')) +
     '</div>' +
     (!home
       ? '<div class="filters agenda-filters"><label class="field"><span>Bulan</span><select id="bulan">' +
@@ -367,7 +367,7 @@ function home() {
     link('program', 'Lihat direktori program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
     agenda(true) +
-    '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Tiga program dari tiga departemen berbeda. Ketiganya belum dijadwalkan.</p></div>' +
+    '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Tiga contoh rencana program dari tiga departemen berbeda. Ketiganya belum dijadwalkan dan pelaksanaannya belum dipastikan.</p></div>' +
     link('program', 'Semua program') +
     '</div><div class="grid">' +
     [46, 35, 30]
@@ -537,8 +537,8 @@ function directory() {
   return (
     title(
       'Pratinjau · Direktori 2027',
-      'Program kerja',
-      progs.length + ' program dan tanggung jawab, berkelompok per departemen dan pengurus inti. ' + progs.filter((p) => progStatus(p) === 'Belum dijadwalkan').length + ' belum dijadwalkan, artinya tanggalnya belum dikunci, pelaksanaannya belum dipastikan.',
+      'Program dan tanggung jawab',
+      progs.length + ' program dan tanggung jawab, dikelompokkan menurut penanggung jawabnya. Sebanyak ' + progs.filter((p) => progStatus(p) === 'Belum dijadwalkan').length + ' belum dijadwalkan, artinya tanggalnya belum dikunci, pelaksanaannya belum dipastikan.',
     ) +
     statusBar() + '<h2 class="sr-only">Daftar program</h2><div class="filters program-filters"><div class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari', 'Cari program') +
@@ -831,7 +831,7 @@ function refreshCal() {
       live.textContent =
         (day
           ? 'Agenda ' + Number(day.slice(8)) + ' ' + months[+day.slice(5, 7) - 1] + ' 2027'
-          : month ? 'Agenda ' + months[month - 1] + ' 2027' : 'Semua agenda 2027') +
+          : month ? 'Agenda ' + months[month - 1] + ' 2027' : 'Agenda bertanggal 2027') +
         ', ' + count + ' kegiatan'
     }
   }
@@ -868,7 +868,7 @@ function detail(id) {
       '</div>' +
       '<div class="actions">' +
       (!e.option && e.status !== 'Ditunda' && e.end >= wita()
-        ? btn('ics:' + id, 'Unduh kalender (.ics)', 'calendar-plus')
+        ? btn('ics:' + id, 'Unduh kalender rencana (.ics)', 'calendar-plus')
         : '') +
       btn('copy:agenda/' + id, 'Salin tautan', 'copy', 'btn alt') +
       '</div>' +
@@ -1228,13 +1228,13 @@ document.addEventListener('click', async (e) => {
     case 'icsall':
       try {
         const list = pub.filter((e) => !e.option && e.status !== 'Ditunda' && e.end >= wita())
-        download('HIMAKOM-2027-semua-tanggal-terjadwal.ics', ics(list), 'text/calendar')
-        toast(list.length + ' Berkas kalender rencana diunduh. Impor ke aplikasi kalender untuk menyimpannya')
+        download('HIMAKOM-2027-rencana-tanggal-terjadwal.ics', ics(list), 'text/calendar')
+        toast('Satu berkas .ics berisi ' + list.length + ' tanggal rencana sudah diunduh. Tanggal masih dapat berubah.')
       } catch { toast('Berkas kalender rencana belum bisa diunduh') }
       break
     case 'ics':
       try {
-        download('HIMAKOM-2027-' + n + '.ics', ics(pub.find((e) => e.id === n)), 'text/calendar')
+        download('HIMAKOM-2027-rencana-agenda-' + n + '.ics', ics(pub.find((e) => e.id === n)), 'text/calendar')
       } catch {
         toast('Berkas kalender rencana belum bisa diunduh')
       }

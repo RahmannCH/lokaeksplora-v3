@@ -1900,3 +1900,9 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(max-width:480px){.brand .brand-fmipa{display:none}}
 @media(max-width:340px){.brand>span{white-space:nowrap}.brand small{white-space:nowrap}}
 @media(max-width:340px){.brand img{width:36px;height:36px}.brand{font-size:.9rem;gap:6px}.brand small{font-size:.58rem}}
+
+/* v28 cross-review fan-in */
+.monthbar.mh0{height:0!important;background:transparent}
+@media(max-width:340px){.agenda-cal .calendar{width:100vw;margin-inline:calc(50% - 50vw);padding-inline:0;border-inline:0;border-radius:0}.calgrid button.day{min-width:44px}.brand small{font-size:.68rem}}
+.calgrid button.day:focus-visible{outline-offset:-3px}
+@media(hover:none){.chip:hover,.btn:hover,.cardlink:hover{transform:none}}
