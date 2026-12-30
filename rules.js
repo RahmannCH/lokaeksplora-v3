@@ -41,7 +41,7 @@ export const phase = (e, d = wita()) =>
 export const upcoming = (events, day = wita()) =>
   events
     .filter((e) => isPublic(e) && e.status !== 'Ditunda' && e.end >= day)
-    .sort((a, b) => a.start.localeCompare(b.start))
+    .sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.id - b.id)
 export function conflicts(e, events) {
   return events
     .filter(
@@ -52,12 +52,12 @@ export function conflicts(e, events) {
         e.start <= o.end &&
         e.end >= o.start &&
         ![o, e].some((t) => ['Batal', 'Ditunda'].includes(t.status)) &&
-        !(e.pid && o.pid === e.pid),
+        !(e.option && o.option && e.pid && o.pid === e.pid),
     )
     .flatMap((o) => {
       const tags = []
       if (!e.routine && !o.routine)
-        tags.push(e.option || o.option ? 'Tinjau alternatif' : 'Tanggal sama, cek jam')
+        tags.push(e.option || o.option ? 'Tinjau alternatif' : 'Tanggal tumpang tindih, cek jam')
       else if (Boolean(e.routine) !== Boolean(o.routine)) tags.push('Boleh bersamaan')
       else tags.push('Rutin bersamaan, cek jam')
       for (const [k, label] of [
@@ -69,6 +69,7 @@ export function conflicts(e, events) {
           String(x || '')
             .trim()
             .toLowerCase()
+            .replace(/\s+/g, ' ')
         if (
           norm(e[k]) &&
           ![

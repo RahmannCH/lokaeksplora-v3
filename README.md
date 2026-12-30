@@ -2,34 +2,27 @@
 
 # Loka Eksplora
 
-Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program kerja, dan struktur organisasi dalam satu tempat.
+Portal perencanaan Kabinet HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027. Kalender kegiatan, direktori 49 program kerja, dan struktur organisasi.
 
-**Demo pratinjau:** https://lokaeksplora.vercel.app
+**Demo pratinjau:** deploy Vercel untuk repo ini (`lokaeksplora-v3`) masih menunggu verifikasi pemilik akun. Tautan demo versi lain tidak dicantumkan di sini agar tidak tertukar.
 
 > Status pratinjau, belum situs resmi dan belum terindeks mesin pencari (`noindex` di meta dan header). Konten 2027 adalah rencana: tanggal Opsi belum ditetapkan, nama dan foto pengurus belum ditampilkan, kontak resmi belum diumumkan. Formulir OPREC dan aspirasi adalah simulasi lokal yang tidak mengirim atau menyimpan data. Ilustrasi hero adalah ilustrasi, bukan dokumentasi kegiatan.
 
 ## Visualisasi
 
-![Beranda desktop](docs/readme/desktop-v4.png)
+![Beranda Loka Eksplora pada viewport desktop](docs/readme/desktop-v6.png)
+
 Beranda pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
 
-![Beranda mobile](docs/readme/mobile-v4.png)
-Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal.
+![Beranda Loka Eksplora pada viewport mobile](docs/readme/mobile-v6.png)
 
-![Beranda mode gelap](docs/readme/dark-v4.png)
-Beranda mode gelap pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal dengan preferensi warna gelap.
-
-![Beranda viewport 980](docs/readme/viewport-980-v4.png)
-Beranda pada viewport sentuh 980x700, diambil 30 Desember 2026 dari server lokal. Tata letak desktop tetap terbaca tanpa gulir mendatar.
-
-![Program berkelompok per unit](docs/readme/program-v4.png)
-Direktori program berkelompok per unit pada viewport desktop 1440x1000, diambil 30 Desember 2026 dari server lokal.
+Beranda pada viewport mobile 390x844, diambil 30 Desember 2026 dari server lokal. Ini bukti viewport emulasi, bukan perangkat HP nyata.
 
 ## Fitur
 
 1. **Beranda** agenda terdekat termasuk tanggal Opsi yang berlabel belum ditetapkan, kalender bulan, dan contoh program dari tiga departemen.
-2. **Agenda** 13 kegiatan Kalender HIMAKOM 2027: 10 bertanggal pasti dan 3 opsi untuk satu Musyawarah Kerja. Filter bulan dan kepastian tanggal, kalender per bulan, pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal pasti yang belum lewat.
-3. **Program** direktori 49 program kerja berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh, filter unit dan status jadwal, detail, dan simpan program di browser. Hasil saring dan pencarian tetap berkelompok per unit.
+2. **Agenda** 13 entri agenda Kalender HIMAKOM 2027 untuk 11 rangkaian kegiatan: 10 bertanggal pasti dan 3 opsi untuk satu Musyawarah Kerja. Filter bulan dan kepastian tanggal, kalender per bulan, pemeriksaan bentrok tanggal di detail, dan simpan ke kalender hanya untuk tanggal pasti yang belum lewat.
+3. **Program** direktori 49 program kerja berkelompok per unit, 37 program departemen dan 12 program atau tanggung jawab pengurus inti, dengan pencarian kata utuh dan awalan kata minimal empat huruf (mencari tari tidak menemukan sekretariat), filter unit dan status jadwal, detail, dan simpan program di browser. Hasil saring dan pencarian tetap berkelompok per unit.
 4. **Organisasi** empat pengurus inti termasuk Wakil Ketua pengelola ICRC, dan tujuh departemen HR, PSDM, ORSE, SOSMA, KOMINFO, HARMONI, PADI. Nama pengurus menyusul persetujuan dan pelantikan. Visi dan misi ditampilkan setelah disahkan forum.
 5. **Kabar, galeri, arsip, transparansi** belum ditampilkan di navigasi utama selama belum ada isi yang disahkan. Rutenya tetap bisa dibuka dan isinya dinyatakan apa adanya: belum ada kabar yang disahkan, dokumentasi kegiatan belum tersedia, laporan keuangan belum terbit. Galeri hanya memuat aset identitas kabinet.
 6. **Bantuan** pertanyaan umum soal OPREC, status tanggal, aspirasi, kontak, dan sumber data.
@@ -50,14 +43,14 @@ Direktori program berkelompok per unit pada viewport desktop 1440x1000, diambil 
 - `programs.js` 49 program, id 1 sampai 49. Statusnya 3 sudah terjadwal, 1 opsi tanggal MUKER, 1 berjalan sepanjang 2027, 44 belum dijadwalkan. Belum dijadwalkan berarti tanggal belum dikunci, bukan dibatalkan.
 - `events.js` 13 agenda, tiap agenda terhubung ke program lewat `pid`. Agenda tersembunyi, batal, contoh, atau bertanggal tidak valid tidak ditampilkan di permukaan publik mana pun.
 - Logic bentrok dipakai di detail agenda: kegiatan rutin sampingan boleh bersamaan dengan kegiatan utama, dua kegiatan utama pada tanggal yang sama ditandai perlu cek jam. Tiga opsi MUKER adalah satu kegiatan, jadi tidak saling ditandai bentrok. Jam belum ditentukan, jadi pemeriksaan saat ini berdasarkan tanggal.
-- `departments.js` tujuh departemen dan bidangnya. Kepanjangan nama HARMONI dan PADI menunggu pengesahan, jadi di situs hanya singkatannya yang ditampilkan sebagai nama resmi.
+- `departments.js` tujuh departemen dan bidangnya. Kepanjangan nama HARMONI dan PADI menunggu pengesahan, jadi di situs hanya singkatan HARMONI dan PADI yang tampil, dengan penanda kepanjangan nama menunggu pengesahan.
 - Pencarian memakai kata utuh, jadi mencari tari hanya menemukan program tari, bukan kata sekretariat atau inventaris. Singkatan yang belum disahkan tidak dipakai sebagai kata kunci tersembunyi.
 - Nama terkunci: Imagine Week of HIMAKOM dan HIMAKOM Tech Club.
 - Jam, lokasi, dan penanggung jawab yang belum dikunci tampil Belum ditentukan, tidak dikarang.
 
 ## Referensi periode sebelumnya
 
-Perencanaan 2027 membaca LPJ MUMAKOM 2026 dari sepuluh unit sebagai referensi. Dokumen LPJ lengkap adalah arsip internal, tidak ada di repo ini dan tidak ditautkan publik. Yang diterbitkan di situs hanya ringkasan yang sudah selesai ditinjau dan diputuskan kabinet.
+Referensi periode sebelumnya disiapkan dari LPJ MUMAKOM 2026 sepuluh unit. Dokumen LPJ lengkap adalah arsip internal, tidak ada di repo ini dan tidak ditautkan publik. Yang diterbitkan di situs hanya ringkasan yang sudah selesai ditinjau dan diputuskan kabinet.
 
 ## Privasi
 
@@ -83,11 +76,11 @@ Data diubah dari spreadsheet sumbernya dulu, lalu disalin ke `programs.js`, `eve
 index.html 404.html main.css vercel.json
 app.js base.js icons.js rules.js work.js
 programs.js events.js departments.js
-assets/ logo dan ilustrasi WebP, gambar Open Graph, favicon, font woff2 dan lisensinya
+assets/ logo dan ilustrasi SVG berisi gambar WebP, serta lisensi font dan ikon
 docs/readme/ banner dan screenshot README
 ```
 
-Font Plus Jakarta Sans dan DM Sans adalah berkas woff2 lokal di `assets/`, lisensinya di berkas yang sama.
+Font Plus Jakarta Sans dan DM Sans tertanam sebagai data URI di `main.css`; lisensinya di `assets/`.
 
 ## Batasan
 

@@ -48,7 +48,7 @@ const faq = [
   ],
   [
     'Apakah aspirasi saya sudah terkirim kalau saya mengisi formulir di situs ini?',
-    'Belum. Formulir aspirasi saat ini simulasi, pesannya tidak dikirim dan tidak disimpan. Kanal aspirasi resmi, termasuk aturan nama dan tindak lanjutnya, masih menunggu keputusan kabinet dan akan diumumkan di halaman ini.',
+    'Belum. Formulir aspirasi saat ini simulasi, pesannya tidak dikirim dan tidak disimpan. Kanal aspirasi resmi, termasuk aturan nama dan tindak lanjutnya, masih menunggu keputusan kabinet. Belum ada tanggal pengumuman.',
   ],
   [
     'Di mana kontak dan alamat sekretariat?',
@@ -175,7 +175,18 @@ function mini() {
     legend = new Map()
   for (let i = 1; i <= max; i++) {
     const date = '2027-' + pad(month) + '-' + pad(i),
-      hits = pub.filter((e) => e.start <= date && e.end >= date),
+      hits = pub.filter(
+        (e) =>
+          e.start <= date &&
+          e.end >= date &&
+          (filter === 'all'
+            ? true
+            : filter === 'pilihan'
+              ? e.option && e.status !== 'Ditunda'
+              : filter === 'pasti'
+                ? !e.option && e.status !== 'Ditunda'
+                : true),
+      ),
       e = hits[0]
     const style = e ? ' style="--event:' + safeColor(e.color) + '"' : ''
     for (const hit of hits) {
@@ -235,7 +246,7 @@ function mini() {
         (item) =>
           '<span><i class="dot" style="--event:' + item.color + '"></i>' + esc(item.label) + '</span>',
       )
-      .join('') || 'Belum ada agenda pada bulan ini.') +
+      .join('') || 'Tidak ada agenda pada pilihan filter ini.') +
     '</div></div>'
   )
 }
@@ -252,7 +263,7 @@ function monthEvents() {
       (!day
         ? e.start.slice(0, 7) <= '2027-' + pad(month) && e.end.slice(0, 7) >= '2027-' + pad(month)
         : e.start <= day && e.end >= day),
-  )
+  ).sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.id - b.id)
 }
 function agenda(home = false) {
   const arr = home && !homePicked ? upcoming(pub).slice(0, 3) : monthEvents()
@@ -296,7 +307,7 @@ function agenda(home = false) {
       ? '<p class="mini space">Pratinjau kalender 2027 · Waktu Indonesia Tengah (WITA). Tanggal bertanda Opsi belum ditetapkan.</p>'
       : '<div class="space">' +
         note(
-          'Tanggal Pasti mengikuti kalender perencanaan, tanggal Opsi belum ditetapkan. Tiga opsi MUKER merujuk pada satu kegiatan. Kegiatan rutin sampingan dapat berjalan bersamaan dengan kegiatan utama, dua kegiatan utama tidak boleh bersamaan. Jam dan lokasi yang belum ditentukan akan diumumkan menyusul.',
+          'Tanggal Pasti mengikuti kalender perencanaan, tanggal Opsi belum ditetapkan. Tiga opsi MUKER merujuk pada satu kegiatan. Kegiatan rutin sampingan dapat berjalan bersamaan dengan kegiatan utama, dua kegiatan utama tidak boleh bersamaan. Jam dan lokasi yang belum ditentukan belum ada tanggal pengumumannya.',
         ) +
         '</div>') +
     '</div><aside class="sticky" aria-label="Kalender bulan">' +
@@ -308,12 +319,12 @@ function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka <span>Eksplora</span></h1><p>Kalender kegiatan, 49 program kerja, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat dalam satu tempat.</p><p class="herostatus">Status pratinjau. Tanggal Opsi belum ditetapkan. Pendaftaran OPREC dan aspirasi di situs ini masih simulasi dan tidak mengirim data.</p><div class="actions">' +
+    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka <span>Eksplora</span></h1><p>Kalender kegiatan, 49 program kerja, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Status pratinjau. Tanggal opsi belum ditetapkan. Ilustrasi hero adalah ilustrasi identitas kabinet, bukan dokumentasi kegiatan. Pendaftaran OPREC dan aspirasi di situs ini masih simulasi dan tidak mengirim data.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
     link('program', 'Lihat 49 program', 'list', 'btn alt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
     agenda(true) +
-    '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Contoh program</h2><p class="small">Satu contoh dari PADI, SOSMA, dan ORSE. Lihat semua 49 program di direktori.</p></div>' +
+    '</section><section class="sub"><div class="wrap section"><div class="bar sectiontop"><div><h2>Tiga contoh program</h2><p class="small">Contoh dari direktori, urutannya bukan peringkat prioritas. Lihat semua 49 program di direktori.</p></div>' +
     link('program', 'Semua program') +
     '</div><div class="grid">' +
     [46, 35, 30]
@@ -321,7 +332,7 @@ function home() {
       .filter(Boolean)
       .map(progCard)
       .join('') +
-    '</div></div></section><section class="wrap section bar homefoot"><div><h2>Kanal aspirasi belum dibuka</h2><p>Pengiriman aspirasi resmi masih disiapkan. Formulir di situs ini hanya simulasi pengisian dan tidak mengirim pesan ke pengurus.</p></div>' +
+    '</div></div></section><section class="wrap section bar homefoot"><div><h2>Kanal aspirasi belum dibuka</h2><p>Pengiriman aspirasi resmi belum dibuka dan belum ada tanggal pembukaan. Formulir di situs ini hanya simulasi pengisian dan tidak mengirim pesan ke pengurus.</p></div>' +
     link('bantuan', 'Baca penjelasan di Bantuan', 'messages-square', 'btn alt') +
     '</section>'
   )
@@ -367,6 +378,7 @@ const normText = (value) =>
     .replace(/\s+/g, ' ')
     .trim()
 const wordMatch = (haystack, query) => {
+  if (String(query ?? '').trim() && !normText(query)) return false
   const words = normText(haystack).split(' ').filter(Boolean)
   const tokens = normText(query).split(' ').filter(Boolean)
   return tokens.every((token) =>
@@ -594,7 +606,7 @@ function news() {
 }
 function help() {
   return (
-    title('Layanan mahasiswa', 'Bantuan dan aspirasi') +
+    title('Pertanyaan dan simulasi', 'Bantuan dan aspirasi') +
     '<div class="split"><div>' +
     faq.map(([q, a]) => fold(q, esc(a))).join('') +
     '</div><aside class="card" aria-label="Simulasi aspirasi"><h2>Simulasi aspirasi</h2><p>Pratinjau. Formulir ini tidak mengirim data ke pengurus dan tidak menyimpan identitas. Gunakan data contoh.</p>' +
@@ -716,7 +728,7 @@ function detail(id) {
       line('Lokasi', place(e)) +
       line('Penanggung jawab', e.lead) +
       line('Kategori', e.cat) +
-      line('Jenis', e.routine ? 'Rutin / Sampingan' : '') +
+      line('Jenis', e.routine ? 'Rutin / Sampingan' : 'Utama') +
       '</div>' +
       (e.option
         ? note('Satu Musyawarah Kerja dengan tiga alternatif. Tanggal akhir menunggu keputusan forum.')
@@ -734,7 +746,7 @@ function detail(id) {
       '</div>' +
       btn('prog:' + e.pid, 'Lihat rangkaian program', 'list', 'txt') +
       (e.pid === 1
-        ? '<p class="small">Pendaftaran resmi belum dibuka di situs ini. Tahap seleksi mengikuti jadwal di atas, kanal pendaftarannya diumumkan menyusul.</p>' +
+        ? '<p class="small">Pendaftaran resmi belum dibuka di situs ini. Tahap seleksi mengikuti jadwal di atas, kanal pendaftarannya belum ditentukan.</p>' +
           btn('try:oprec', 'Simulasi pendaftaran', 'clipboard-list', 'btn alt')
         : '') +
       '</div>',
@@ -757,7 +769,7 @@ function program(id) {
         ? '<div><h3>Rangkaian kegiatan</h3>' + eventList(es) + '</div>'
         : line('Jadwal', p.when === '—' ? 'Belum dijadwalkan' : p.when)) +
       (id === 1
-        ? '<p class="small">Pendaftaran resmi belum dibuka di situs ini. Kanal pendaftarannya diumumkan menyusul.</p>' +
+        ? '<p class="small">Pendaftaran resmi belum dibuka di situs ini. Kanal pendaftarannya belum ditentukan.</p>' +
           btn('try:oprec', 'Simulasi pendaftaran', 'clipboard-list')
         : '') +
       '<div class="actions">' +
@@ -818,12 +830,11 @@ function lookup(s) {
       .join('')
     return
   }
-  const groups = [
+  const allGroups = [
     [
       'Program',
       progs
         .filter((prog) => matches(prog, q))
-        .slice(0, 8)
         .map((prog) => ['prog:' + prog.id, prog.name, prog.unit + ' · ' + prog.status]),
     ],
     [
@@ -832,7 +843,6 @@ function lookup(s) {
         .filter((e) =>
           wordMatch([e.name, e.desc, e.unit, e.cat, range(e), e.option ? 'opsi' : 'pasti'].join(' '), q),
         )
-        .slice(0, 8)
         .map((e) => ['event:' + e.id, e.name, range(e) + (e.option ? ' · Opsi, belum ditetapkan' : '')]),
     ],
     [
@@ -845,13 +855,25 @@ function lookup(s) {
             q,
           ),
         )
-        .slice(0, 8)
         .map(([d, i]) => ['dep:' + i, d.key, deptName(d)]),
     ],
   ].filter(([, rows]) => rows.length)
   $('#hits').innerHTML =
-    groups
-      .map(([label, rows]) => '<h3 class="hitgroup">' + esc(label) + '</h3>' + rows.map(item).join(''))
+    allGroups
+      .map(
+        ([label, rows]) =>
+          '<h3 class="hitgroup">' +
+          esc(label) +
+          ' · ' +
+          rows.length +
+          ' hasil</h3>' +
+          rows.slice(0, 8).map(item).join('') +
+          (rows.length > 8
+            ? '<p class="mini space">Menampilkan 8 dari ' +
+              rows.length +
+              ' hasil. Persempit kata kunci untuk melihat sisanya.</p>'
+            : ''),
+      )
       .join('') || empty('Tidak ada hasil', 'Coba kata kunci lain.')
 }
 function article(n) {

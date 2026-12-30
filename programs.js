@@ -13,7 +13,7 @@ export const programs=[
     "unit": "Pengurus Inti",
     "field": "Umum",
     "name": "Musyawarah Kerja (MUKER)",
-    "desc": "Musyawarah kerja sekaligus peresmian atau pelantikan pengurus baru. Tanggalnya masih berupa opsi.",
+    "desc": "Musyawarah kerja pengurus baru. Tanggalnya masih berupa opsi dan belum ditetapkan.",
     "status": "Opsi tanggal, belum pasti",
     "when": "27–28 Feb/27–28 Mar/3–4 Apr 2027"
   },
@@ -166,7 +166,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "Merchandise HIMAKOM",
-    "desc": "Menyiapkan cenderamata HIMAKOM, misalnya gantungan kunci, stiker, kipas, kantong kecil, PDH, dan KTA.",
+    "desc": "Menyiapkan cenderamata HIMAKOM, misalnya gantungan kunci, stiker, kipas, kantong kecil.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -174,7 +174,7 @@ export const programs=[
     "id": 20,
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
-    "name": "Pendataan Bisnis Mahasiswa Ilkom",
+    "name": "Pendataan Bisnis Mahasiswa Ilmu Komputer",
     "desc": "Mendata usaha mahasiswa Ilmu Komputer sebagai bagian dari HIMAKOM Business.",
     "status": "Belum dijadwalkan",
     "when": "—"
@@ -283,7 +283,7 @@ export const programs=[
     "unit": "ORSE",
     "field": "Olahraga",
     "name": "Fun Run",
-    "desc": "Lari sore rutin satu sampai dua kali seminggu.",
+    "desc": "Lari sore rutin. Frekuensi dan jadwalnya belum ditetapkan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -391,7 +391,7 @@ export const programs=[
     "unit": "HARMONI",
     "field": "Umum",
     "name": "Imagine Week of HIMAKOM",
-    "desc": "Rangkaian acara Cosmyc dan Mirai dalam Imagine Week of HIMAKOM.",
+    "desc": "Rangkaian acara Imagine Week of HIMAKOM. Rincian acaranya belum diumumkan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -427,7 +427,7 @@ export const programs=[
     "unit": "PADI",
     "field": "Umum",
     "name": "Borneo Youth Tech Competition (BYTECOMP)",
-    "desc": "Mengadakan kompetisi teknologi bagi pemuda Borneo.",
+    "desc": "Mengadakan Borneo Youth Tech Competition (BYTECOMP). Kategori peserta dan jadwalnya belum diumumkan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },

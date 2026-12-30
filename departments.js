@@ -2,7 +2,7 @@ export const departments=[
  {
   "key": "HR",
   "name": "Hubungan dan Relasi",
-  "roles": "Staf Relasi Eksternal\n• HIMAKOM Visit (kunjungan silaturahmi)\n• ORMAWA Visit (kunjungan organisasi mahasiswa)\n• Company Visit (kunjungan perusahaan)\n\nStaf Bisnis dan Kerja Sama\n• HIMAKOM Partnership (kemitraan)\n• HIMAKOM Business (usaha mahasiswa)\n• Code Commerce (promosi usaha digital)\n• Merchandise (cenderamata)\n• Pendataan Bisnis Mahasiswa Ilkom\n• Penyewaan Inventaris\n• Danusan (jualan dana usaha)"
+  "roles": "Staf Relasi Eksternal\n• HIMAKOM Visit (kunjungan silaturahmi)\n• ORMAWA Visit (kunjungan organisasi mahasiswa)\n• Company Visit (kunjungan perusahaan)\n\nStaf Bisnis dan Kerja Sama\n• HIMAKOM Partnership (kemitraan)\n• HIMAKOM Business (usaha mahasiswa)\n• Code Commerce (promosi usaha digital)\n• Merchandise (cenderamata)\n• Pendataan Bisnis Mahasiswa Ilmu Komputer\n• Penyewaan Inventaris\n• Danusan (jualan dana usaha)"
  },
  {
   "key": "PSDM",
@@ -26,12 +26,12 @@ export const departments=[
  },
  {
   "key": "HARMONI",
-  "name": "Harmoni Keluarga",
-  "roles": "• Imagine Week of HIMAKOM\n  Rangkaian acara Cosmyc dan Mirai\n\n• Rakat Keluarga HIMAKOM\n  Potong tumpeng"
+  "name": "HARMONI",
+  "roles": "• Imagine Week of HIMAKOM\n  Rangkaian acara, rinciannya belum diumumkan\n\n• Rakat Keluarga HIMAKOM\n  Potong tumpeng"
  },
  {
   "key": "PADI",
-  "name": "Pengembangan Akademik dan Inovasi",
+  "name": "PADI",
   "roles": "• HIMAKOM Tech Club (kelompok minat teknologi)\n  Web, IoT, keamanan siber, laboratorium\n• HIMAKOM Cendekia\n  Info lomba dan beasiswa,\n  responsi, pendampingan\n  PKM, P2MW, Satria Data\n• Borneo Youth Tech\n  Competition (BYTECOMP)\n• Kalender Akademik"
  }
 ]
