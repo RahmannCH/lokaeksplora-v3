@@ -460,6 +460,8 @@ const matches = (p, q) => {
       /danusan/i.test(p.name) ? 'jualan' : '',
       /penyewaan/i.test(p.name) ? 'sewa' : '',
       p.id === 3 ? 'sdm sumber daya manusia' : '',
+      'proker program kerja',
+      /esport/i.test(p.name+p.desc) ? 'e-sport esport' : '',
     ].join(' '),
     q,
   )
@@ -488,7 +490,7 @@ function progResults() {
     a.length +
     ' dari ' +
     progs.length +
-    ' entri. Entri tanpa label status berarti belum dijadwalkan.</p>' +
+    ' entri. Label status tampil apa adanya, termasuk Belum dijadwalkan.</p>' +
     (term||category||status||onlySaved ? btn('clear', 'Atur ulang', 'rotate-ccw', 'txt') : '') +
     '</div>' +
     (groups
@@ -746,7 +748,7 @@ function draw() {
   } else {
     invalid = true
     page = plainPages.includes(key) ? (['galeri','arsip','transparansi'].includes(key)?'kabar':key) : key==='oprec'?'agenda':key==='aspirasi'?'bantuan':key==='proker-pmb'?'program':aliases[key]||'beranda'
-    sub = page
+    sub = ['galeri','arsip','transparansi'].includes(key)?key:page
     canonical = page==='kabar'&&['galeri','arsip','transparansi'].includes(key)?key:page
   }
   if (location.hash !== '#' + canonical)
@@ -1018,12 +1020,6 @@ document.addEventListener('keydown', (e) => {
   if (dialog.open && $('dialog [data-act^="gallery:"]') && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
     e.preventDefault()
     $('dialog [data-act^="gallery:"]').click()
-  }
-  if (e.key === 'Tab' && document.body.classList.contains('menu')) {
-    const items = [...document.querySelectorAll('#nav a'), $('[data-act=menu]')]
-    const i = items.indexOf(document.activeElement)
-    e.preventDefault()
-    items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus()
   }
 })
 document.addEventListener(
@@ -1323,7 +1319,7 @@ document.addEventListener('keydown', (e) => {
   else { target = new Date(cur); target.setUTCDate(target.getUTCDate()+delta) }
   if (target.getUTCFullYear() !== 2027) return
   const iso = target.toISOString().slice(0,10)
-  if (target.getUTCMonth()+1 !== calMonth) { calMonth = target.getUTCMonth()+1; month = calMonth; refreshCal() }
+  if (target.getUTCMonth()+1 !== calMonth) { calMonth = target.getUTCMonth()+1; month = calMonth; day = ''; refreshCal() }
   document.querySelectorAll('.calgrid .day').forEach(b=>b.tabIndex=-1)
   const next = document.querySelector('.calgrid .day[data-date="'+iso+'"]')
   if (next) { next.tabIndex=0; next.focus() }
