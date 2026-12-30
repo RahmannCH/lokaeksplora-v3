@@ -1746,3 +1746,6 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(min-width:761px) and (max-width:1100px){.agenda-cal{min-width:356px}}
 @media(forced-colors:active){.chip.active,.day.picked{outline:3px solid Highlight;background:Highlight;color:HighlightText}.dot.tone-scheduled{border:2px solid CanvasText}.dot.tone-option{border:2px dashed CanvasText}.dot.tone-postponed{border:3px double CanvasText}}
 .heading h1{font-size:clamp(1.9rem,3vw,2.6rem)}
+
+@media(min-width:761px){.agenda-filters{grid-template-columns:1fr 1fr!important}}
+@media(max-width:340px){.calendar{width:auto!important;padding-inline:8px!important}}

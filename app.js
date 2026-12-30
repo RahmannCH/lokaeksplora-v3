@@ -309,7 +309,7 @@ function agenda(home = false) {
     (home ? link('agenda', 'Lihat semua', '', 'txt') : (month||day||filter!=='all' ? btn('allmonth', 'Hapus semua filter', 'list', 'txt') : '')) +
     '</div>' +
     (!home
-      ? '<div class="filters"><label class="field"><span>Bulan</span><select id="bulan">' +
+      ? '<div class="filters agenda-filters"><label class="field"><span>Bulan</span><select id="bulan">' +
         opt(
           [[0, 'Semua bulan'], ...months.map((m, i) => [i + 1, m])],
           month,
@@ -345,7 +345,7 @@ function home() {
   return (
     '<section class="hero"><div class="wrap"><div><div class="eyebrow">' +
     star +
-    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data.</p><div class="actions">' +
+    'Kabinet HIMAKOM 2027 · Pratinjau</div><h1>Loka Eksplora</h1><p>Kalender kegiatan, 49 program dan tanggung jawab, dan tujuh departemen HIMAKOM FMIPA Universitas Lambung Mangkurat periode 2027.</p><p class="herostatus">Pratinjau 2027 · OPREC (rekrutmen terbuka) dan aspirasi masih simulasi, tidak mengirim data. Ilustrasi latar adalah ilustrasi identitas, bukan dokumentasi kegiatan.</p><div class="actions">' +
     link('agenda', 'Lihat agenda 2027', 'calendar-days', 'btn primary') +
     link('program', 'Lihat direktori program', 'chevron-right', 'txt') +
     '</div></div></div></section><section class="wrap section" id="schedule">' +
@@ -449,6 +449,7 @@ const matches = (p, q) => {
   return wordMatch(
     [
       p.name,
+      'proker program kerja',
       p.desc,
       p.field,
       p.unit,
@@ -515,7 +516,7 @@ function directory() {
       'Program kerja',
       '49 program dan tanggung jawab, berkelompok per departemen dan pengurus inti. 44 belum dijadwalkan, artinya tanggalnya belum dikunci, bukan dibatalkan.',
     ) +
-    '<h2 class="sr-only">Daftar program</h2><div class="filters"><div class="field grow"><span>Cari program</span>' +
+    '<h2 class="sr-only">Daftar program</h2><div class="filters agenda-filters"><div class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari, teknologi', 'Cari program') +
     '</div><label class="field"><span>Departemen dan pengurus inti</span><select id="unit">' +
     opt([['', 'Semua'], ...units.map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])], category) +
@@ -838,7 +839,7 @@ function detail(id) {
         ? bentrok.map((c) => line(c.o.name, c.tags.join(' · '))).join('')
         : e.status === 'Ditunda'
           ? '<p>Pemeriksaan bentrok tidak berlaku selama kegiatan ditunda.</p>'
-          : '<p>Berdasarkan tanggal, tidak ada agenda publik lain yang tumpang tindih dengan kegiatan ini. Jam belum ditentukan, jadi hasil ini perlu diperiksa lagi setelah jam diumumkan.</p>') +
+          : '<p>Berdasarkan tanggal, tidak ada agenda lain di halaman ini yang tumpang tindih dengan kegiatan ini. Jam belum ditentukan, jadi hasil ini perlu diperiksa lagi setelah jam diumumkan.</p>') +
       '</div>' +
       '<div class="actions">' +
       (!e.option && e.status !== 'Ditunda' && e.end >= wita()
@@ -990,7 +991,7 @@ function article(n) {
     '<div class="inside">' +
       esc(p.desc) +
       '</div>' +
-      note('Kabar ini sudah ditinjau pengurus.') +
+      note('Kabar pratinjau, status peninjauan belum dinyatakan.') +
       '<div class="actions">' +
       (n ? btn('news:' + (n - 1), 'Sebelumnya', '', 'btn alt') : '') +
       (n + 1 < list.length ? btn('news:' + (n + 1), 'Berikutnya', '', 'btn alt') : '') +
