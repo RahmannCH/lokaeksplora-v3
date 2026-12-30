@@ -34,6 +34,8 @@ const certaintyLabel = (e) => {
   const ph = phase(e)
   if (ph === 'Lewat') return 'Lewat · Tanggal terjadwal (rencana)'
   if (ph === 'Opsi lewat') return 'Opsi lewat · Belum ditetapkan'
+  if (ph === 'Berlangsung') return 'Berlangsung · Tanggal terjadwal (rencana)'
+  if (ph === 'Mendatang') return 'Mendatang · Tanggal terjadwal (rencana)'
   return e.status === 'Ditunda'
     ? 'Ditunda'
     : e.option
@@ -75,7 +77,7 @@ const faq = [
   ],
 ]
 const brand =
-  '<a class="brand" href="#beranda"><img src="assets/logo-96.svg" width="44" height="44" alt=""><span>Loka Eksplora<small>HIMAKOM FMIPA ULM · Pratinjau</small></span></a>'
+  '<a class="brand" href="#beranda" aria-label="Loka Eksplora, HIMAKOM FMIPA ULM, pratinjau, ke beranda"><img src="assets/logo-96.svg" width="44" height="44" alt=""><span>Loka Eksplora<small>HIMAKOM FMIPA ULM · Pratinjau</small></span></a>'
 const navs = [
   ['beranda', 'Beranda'],
   ['agenda', 'Agenda'],
@@ -322,7 +324,7 @@ function agenda(home = false) {
           ],
           filter,
         ) +
-        '</select></label></div><p class="small">Kegiatan berlabel Ditunda tetap tampil pada semua pilihan kepastian tanggal.</p>'
+        '</select></label></div>'
       : '') +
     (!home && day ? btn('resetday', 'Hapus filter tanggal', 'x', 'txt') : '') +
     '<div>' +
@@ -332,7 +334,7 @@ function agenda(home = false) {
       ? '<p class="mini space">Pratinjau kalender 2027 · Waktu Indonesia Tengah (WITA). Agenda terdekat tidak memuat kegiatan yang ditunda.</p>'
       : '<div class="space">' +
         note(
-          'Tanggal terjadwal (rencana) mengikuti kalender perencanaan dan masih dapat berubah. Tanggal opsi belum ditetapkan, dan tiga opsi Musyawarah Kerja (MUKER) merujuk pada satu kegiatan. Kegiatan berlabel Ditunda tetap tampil di semua filter kepastian, tetapi tidak masuk agenda terdekat dan tidak dapat disimpan ke kalender. Jam dan lokasi yang belum ditentukan belum ada tanggal pengumumannya.',
+          'Tanggal terjadwal (rencana) mengikuti kalender perencanaan dan masih dapat berubah. Tanggal opsi belum ditetapkan, dan tiga opsi Musyawarah Kerja (MUKER) merujuk pada satu kegiatan. Kegiatan Ditunda tidak masuk agenda terdekat dan tidak dapat disimpan ke kalender. Jam dan lokasi yang belum ditentukan belum ada tanggal pengumumannya.',
         ) +
         '</div>') +
     '</div>' +
@@ -1092,7 +1094,9 @@ document.addEventListener('click', async (e) => {
     case 'allmonth':
       month = 0
       day = ''
+      filter = 'all'
       refreshCal()
+      $('#bulan')?.focus({ preventScroll: true })
       break
     case 'month':
       calMonth = ((calMonth - 1 + n + 12) % 12) + 1
@@ -1111,8 +1115,7 @@ document.addEventListener('click', async (e) => {
       homePicked = false
       if (page === 'beranda') { month = 0; calMonth = +(upcoming(pub)[0]?.start.slice(5, 7) || 1) }
       refreshCal()
-      document.querySelector('#schedule h2')?.setAttribute('tabindex', '-1')
-      document.querySelector('#schedule h2')?.focus({ preventScroll: true })
+      const h=document.querySelector('#schedule h2, .agenda-main h2'); h?.setAttribute('tabindex','-1'); h?.focus({preventScroll:true})
       break
     case 'clear':
       term = category = status = ''
