@@ -1500,15 +1500,6 @@ form textarea {
 .orgchart article:last-child:before {
   width: 0;
 }
-.orgchart article:nth-child(2) {
-  order: 3;
-}
-.orgchart article:nth-child(3) {
-  order: 2;
-}
-.orgchart article:nth-child(4) {
-  order: 4;
-}
 button[hidden],
 form[hidden] {
   display: none !important;
@@ -1707,3 +1698,13 @@ form[hidden] {
 .eyeline{flex-wrap:wrap}.unitlabel{white-space:nowrap;overflow-wrap:normal;word-break:normal}.eyeline .pending{text-transform:none;letter-spacing:0;font-weight:550;color:var(--muted)}
 body{overflow-wrap:break-word}.inside,.modal{overflow-wrap:anywhere}.eyeline .pending{flex:1 1 160px;min-width:0}.split{gap:clamp(28px,3.4vw,48px)}
 @media(max-width:340px){.calendar{padding-inline:10px}.calgrid{gap:2px 1px}}
+
+/* v11: urutan DOM kalender sebelum daftar, target 44px di 320px */
+.agenda-split .agenda-main{grid-column:1;grid-row:1}
+.agenda-split .agenda-cal{grid-column:2;grid-row:1}
+@media(max-width:760px){.agenda-split .agenda-main,.agenda-split .agenda-cal{grid-column:1;grid-row:auto}}
+@media(max-width:400px){.agenda-cal .calendar{width:calc(100% + 24px);margin-inline:-12px;padding-inline:6px;border-radius:0}.calgrid{gap:0}.calgrid>*{min-height:44px}}
+@media(max-width:340px){.agenda-cal .calendar{padding-inline:6px}.calgrid{gap:0}}
+@media(max-width:480px){.brand small{display:none}.brand{font-size:1rem;gap:8px;min-width:0}.brand span{white-space:nowrap}.nav{gap:8px}.navtools{gap:0;margin-left:auto}.wrap.nav{width:calc(100% - 16px)}}
+.calgrid button.day:focus-visible{z-index:2;position:relative}
+@media(max-width:480px){.filters .field{flex:1 1 100%}.calendar .bar .row{gap:8px}}

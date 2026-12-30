@@ -17,7 +17,7 @@ export const departments=[
  {
   "key": "SOSMA",
   "name": "Sosial Masyarakat",
-  "roles": "Staf Pengabdian Masyarakat\n• Pijar HIMAKOM\n  Penerapan teknologi informasi untuk desa\n\nStaf Aksi Sosial\n• Rohani\n  Hari besar, ayat mingguan/\n  bulanan, kunjungan tempat ibadah\n• HIMAKOM Peduli\n  Berbagi dan donasi terbuka"
+  "roles": "Staf Pengabdian Masyarakat\n• Pijar HIMAKOM\n  Penerapan teknologi informasi untuk desa\n\nStaf Aksi Sosial\n• Rohani\n  Hari besar, ayat mingguan/\n  bulanan, kunjungan tempat ibadah\n• HIMAKOM Peduli\n  Berbagi; kanal donasi belum dibuka"
  },
  {
   "key": "KOMINFO",

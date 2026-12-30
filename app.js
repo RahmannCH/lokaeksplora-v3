@@ -260,6 +260,7 @@ function datePanel() {
       'Opsi, belum ditetapkan',
       'Tanggal alternatif. Tiga opsi Musyawarah Kerja (MUKER) adalah satu kegiatan, bukan tiga kegiatan.',
     ],
+    ['postponed','Ditunda','Kegiatan ditunda tetap tampil berlabel, tetapi tidak masuk agenda terdekat.'],
   ]
   return (
     '<aside class="card datepanel" aria-label="Cara membaca tanggal"><h3>Cara membaca tanggal</h3><ul>' +
@@ -297,7 +298,7 @@ function agenda(home = false) {
       ? Number(day.slice(8)) + ' ' + months[+day.slice(5, 7) - 1]
       : month ? months[month - 1] + ' 2027' : 'Semua agenda 2027'
   return (
-    '<div class="split"><div><div class="bar sectiontop"><h2>' +
+    '<div class="split agenda-split">' + (home ? '' : '<aside class="sticky agenda-cal" aria-label="Kalender bulan">' + mini() + '</aside>') + '<div class="agenda-main"><div class="bar sectiontop"><h2>' +
     label + (home ? '' : ' · ' + arr.length + ' dari ' + pub.length + ' tanggal') +
     '</h2>' +
     (home ? link('agenda', 'Lihat semua', '', 'txt') : btn('allmonth', 'Semua bulan', 'list', 'txt')) +
@@ -331,7 +332,7 @@ function agenda(home = false) {
         ) +
         '</div>') +
     '</div>' +
-    (home ? datePanel() : '<aside class="sticky" aria-label="Kalender bulan">' + mini() + '</aside>') +
+    (home ? datePanel() : '') +
     '</div>'
   )
 }
@@ -422,7 +423,7 @@ const wordMatch = (haystack, query) => {
   const words = normText(haystack).split(' ').filter(Boolean)
   const tokens = normText(query).split(' ').filter(Boolean).map(t=>({januari:'jan',februari:'feb',maret:'mar',april:'apr',juni:'jun',juli:'jul',agustus:'agu',september:'sep',oktober:'okt',november:'nov',desember:'des'}[t]||t))
   return tokens.every((token) =>
-    words.some((word) => word === token || (token.length >= 4 && word.startsWith(token))),
+    words.some((word) => word === token || word.startsWith(token) && (token.length >= 4 || ['jan','feb','mar','apr','jun','jul','agu','sep','okt','nov','des'].includes(token))),
   )
 }
 const matches = (p, q) => {
@@ -495,7 +496,7 @@ function directory() {
     '<h2 class="sr-only">Daftar program</h2><div class="filters"><div class="field grow"><span>Cari program</span>' +
     search('find', 'Contoh: lomba, tari, teknologi') +
     '</div><label class="field"><span>Unit</span><select id="unit">' +
-    opt([['', 'Semua unit'], ...units], category) +
+    opt([['', 'Semua unit'], ...units.map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])], category) +
     '</select></label><label class="field"><span>Status jadwal</span><select id="status">' +
     opt([['', 'Semua status'], ...new Set(progs.map((p) => p.status))], status) +
     '</select></label>' +
@@ -806,7 +807,7 @@ function detail(id) {
       '</p><div>' +
       line('Tanggal', range(e)) +
       line('Jam (WITA)', '') +
-      line('Lokasi', place(e)) +
+      line('Lokasi', place(e)) + line('Penanggung jawab', e.lead || '') +
       '</div>' +
       (e.status === 'Ditunda'
         ? note('Kegiatan ini ditunda. Tanggal di atas adalah tanggal rencana sebelumnya dan belum menjadi acuan baru.')
@@ -887,7 +888,7 @@ function simulate(type) {
       ' autocomplete="off"></label><label>' +
       (op ? 'Minat departemen (wajib)' : 'Tujuan (wajib)') +
       '<select name="unit" required aria-required="true">' +
-      opt([['', 'Pilih tujuan'], ...(op ? deps.map((d) => d.key) : units)]) +
+      opt([['', 'Pilih tujuan'], ...(op ? deps.map((d) => d.key) : units).map(u=>[u, ['HARMONI','PADI'].includes(u)?u+' (kepanjangan menunggu pengesahan)':u])]) +
       '</select></label><label>' +
       (op ? 'Alasan bergabung (wajib)' : 'Pesan (wajib)') +
       '<textarea name="msg" minlength="10" maxlength="500" required aria-required="true" autocomplete="off" aria-describedby="msgHint counter"></textarea><small id="msgHint">Minimal 10 karakter, maksimal 500.</small><small id="counter">0 / 500</small></label><button class="btn">Tinjau isian</button></form>',
