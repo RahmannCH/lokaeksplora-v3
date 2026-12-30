@@ -1733,5 +1733,16 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 /* v17 swarm */
 @media(max-width:480px){.filters{grid-template-columns:1fr 1fr}.filters .field.grow{grid-column:1/-1;min-width:0}.filters .field{min-width:0}}
 #modalTitle:focus-visible{outline:3px solid var(--star,#f2b705);outline-offset:3px}
-.hero h1{font-size:clamp(2.6rem,7vw,4.5rem)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem)}
 @media(max-width:400px){.calgrid{padding-inline:2px}}
+
+/* v19 swarm */
+.notfound{padding-top:4rem;display:grid;gap:1rem;justify-items:start}
+.event .certainty{display:inline-flex;align-items:flex-start;gap:6px;font-weight:550}
+.event .certainty .dot{flex:none;margin-top:7px}
+@media(max-width:580px){.event .meta{flex-direction:column;align-items:flex-start;gap:3px}}
+@media(min-width:761px){.filters{display:grid;grid-template-columns:minmax(280px,1.6fr) 1fr 1fr auto;align-items:end}}
+@media(max-width:340px){.agenda-cal .calendar{width:100vw;margin-inline:calc(50% - 50vw);padding-inline:0}.calgrid{gap:0}.calgrid button.day{min-width:44px;min-height:44px}}
+@media(min-width:761px) and (max-width:1100px){.agenda-cal{min-width:356px}}
+@media(forced-colors:active){.chip.active,.day.picked{outline:3px solid Highlight;background:Highlight;color:HighlightText}.dot.tone-scheduled{border:2px solid CanvasText}.dot.tone-option{border:2px dashed CanvasText}.dot.tone-postponed{border:3px double CanvasText}}
+.heading h1{font-size:clamp(1.9rem,3vw,2.6rem)}

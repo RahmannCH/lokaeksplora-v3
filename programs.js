@@ -346,7 +346,7 @@ export const programs=[
     "unit": "KOMINFO",
     "field": "Umum",
     "name": "Post Info Lomba dan Beasiswa",
-    "desc": "Mempublikasikan informasi lomba dan beasiswa bersama PADI.",
+    "desc": "Mempublikasikan informasi lomba dan beasiswa bersama PADI (kepanjangan nama menunggu pengesahan).",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
