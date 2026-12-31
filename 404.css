@@ -1,0 +1,29 @@
+/* v54: stylesheet kecil khusus 404, token sama dengan main.css, font sistem */
+:root{--bg:#fff;--ink:#0a2148;--muted:#54657d;--line:#dce3ed;--soft:#f4f7fc;--accent:#174fb9;color-scheme:light}
+:root[data-mode='dark']{--bg:#09172b;--ink:#f4f7fd;--muted:#afc2de;--line:#2b405d;--soft:#1a2f52;--accent:#90bcff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Arial,sans-serif;overflow-wrap:break-word}
+.wrap{width:min(1190px,88%);margin-inline:auto;padding-inline:max(env(safe-area-inset-left,0px),0px) max(env(safe-area-inset-right,0px),0px)}
+.section{padding-block:48px 66px}
+.notfound{padding-top:4rem;display:grid;gap:1rem;justify-items:start}
+.notfound p{margin:0;color:var(--muted)}
+.notfound h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.12}
+.btn{max-width:100%;text-align:center;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 19px;border:1px solid transparent;border-radius:9px;background:#174db2;color:#fff;font-weight:650;text-decoration:none}
+.btn:hover{background:#103b91;color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 5px #f2b705}
+@media(forced-colors:active){.btn{border:1px solid ButtonText}:focus-visible{outline-color:Highlight;box-shadow:none}}
+
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.01em;text-transform:none;font-size:.9rem}
+:root[data-mode='dark'] .btn{border-color:#7aa7f0}
+@media print{:root,:root[data-mode='dark']{--bg:#fff;--ink:#14213d;--muted:#52637c;--accent:#174fb9;color-scheme:light}body{background:#fff}.btn{background:#fff;color:#14213d;border:1px solid #14213d}}
+
+.notfound img{object-fit:contain;background:#05183c;border-radius:10px;padding:4px}
+@media(forced-colors:active){.notfound img{border:1px solid CanvasText;forced-color-adjust:none}}
+@media print{.wrap{width:100%}.section,.notfound{padding-block:0}}
+
+@media print{.btn{display:none}}
+
+@media print{.notfound img{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.printnote{display:none}
+@media print{.printnote{display:block;color:#52637c}}

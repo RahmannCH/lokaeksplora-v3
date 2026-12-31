@@ -59,7 +59,7 @@ export const empty = (t, p = '') =>
   '</strong><span>' +
   esc(p) +
   '</span></div>'
-export const note = (s) => '<div class="note">' + icon('info', 19) + '<span>' + s + '</span></div>'
+export const note = (s) => '<div class="note">' + icon('info', 19) + '<span>' + esc(s) + '</span></div>'
 export const title = (k, t, d = '') =>
   '<div class="heading"><div class="eyebrow">' +
   esc(k) +
@@ -69,15 +69,24 @@ export const title = (k, t, d = '') =>
   (d ? '<p>' + esc(d) + '</p>' : '') +
   '</div>'
 export const dialog = $('dialog')
-let opener, openerKey, suppressRestore, clock
+let opener, openerKey, openerHash, suppressRestore, pendingOpener, pendingOpenerKey, pendingOpenerHash, pendingOpenerAt, openerScroll
+export const noteClickOpener = (el) => { pendingOpener = el; queueMicrotask(() => { if (pendingOpener === el) pendingOpener = null }) }
+export const noteLinkOpener = (key, hash) => { pendingOpenerKey = key; pendingOpenerHash = hash; pendingOpenerAt = Date.now() }
+export const clearLinkOpener = () => { pendingOpenerKey = ''; pendingOpenerHash = ''; pendingOpenerAt = 0 }
+export const setModalOpenerKey = (key) => { openerKey = key }
+const toastClocks = new WeakMap()
+const toastSeq = new WeakMap()
 const keyOf = (el) =>
-  el?.dataset?.act
+  el?.tagName === 'SUMMARY' && el?.dataset?.sumidx !== undefined
+    ? '#main summary[data-sumidx="' + el.dataset.sumidx + '"]'
+    : el?.dataset?.act
     ? '[data-act="' + el.dataset.act + '"]'
     : el?.id
       ? '#' + el.id
       : el?.getAttribute?.('href')
         ? 'a[href="' + el.getAttribute('href') + '"]'
         : ''
+export const modalOpenerKey = () => openerKey
 export function closeForNavigation() {
   if (!dialog.open) return
   suppressRestore = true
@@ -85,15 +94,32 @@ export function closeForNavigation() {
 }
 export function toast(s) {
   const el = dialog.open ? $('#feedback') : $('#toast')
-  el.textContent = s
-  clearTimeout(clock)
-  clock = setTimeout(() => (el.textContent = ''), 3700)
+  if (!el) return
+  const seq = (toastSeq.get(el) || 0) + 1
+  toastSeq.set(el, seq)
+  clearTimeout(toastClocks.get(el))
+  el.textContent = ''
+  el.dataset.pendingToast = s
+  requestAnimationFrame(() => {
+    if (toastSeq.get(el) !== seq || !el.isConnected) return
+    delete el.dataset.pendingToast
+    el.textContent = s
+    toastClocks.set(el, setTimeout(() => { if (toastSeq.get(el) === seq) el.textContent = '' }, Math.max(3700, Math.min(12000, s.length * 45))))
+  })
 }
 export function modal(t, content) {
   if (!dialog.open) {
-    opener = document.activeElement
-    openerKey = keyOf(opener)
+    const ae = document.activeElement
+    const keepOld = !pendingOpener && !pendingOpenerKey && (openerHash === location.hash || (/^#(program|agenda|kabar)\/\d+$/.test(openerHash) && /^#(program|agenda|kabar)\/\d+$/.test(location.hash))) && openerKey && (!ae || ae === document.body || ae.id === 'main')
+    const linkOpener111 = pendingOpenerKey && pendingOpenerHash === location.hash && Date.now() - (pendingOpenerAt || 0) < 5000 ? document.querySelector(pendingOpenerKey) : null
+    opener = keepOld ? opener : (linkOpener111 || (pendingOpener?.isConnected ? pendingOpener : (ae && ae !== document.body && ae.isConnected ? ae : ae)))
+    openerKey = keepOld ? openerKey : ((linkOpener111 ? pendingOpenerKey : '') || keyOf(opener))
+    openerScroll = !keepOld && !!linkOpener111
+    openerHash = location.hash
+    pendingOpener = null; pendingOpenerKey = ''; pendingOpenerHash = ''; pendingOpenerAt = 0
   }
+  else if (openerKey && /^#(program|agenda|kabar)\/\d+$/.test(location.hash)) openerHash = location.hash
+  const keepToast = (() => { const nodes = [...document.querySelectorAll('#feedback, #toast')]; const keep = nodes.find((n) => n.textContent || n.dataset.pendingToast) || nodes[0] || null; nodes.forEach((n) => { if (n !== keep) n.remove() }); return keep })()
   dialog.innerHTML =
     '<div class="bar modalbar"><h2 id="modalTitle" tabindex="-1">' +
     esc(t) +
@@ -102,25 +128,34 @@ export function modal(t, content) {
     '</div><div class="modalbody">' +
     content +
     '</div><div id="feedback" role="status"></div>'
+  if (keepToast) { keepToast.id = 'feedback'; dialog.querySelector('#feedback').replaceWith(keepToast) }
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
   ;($('#dialog [autofocus]') || $('#modalTitle')).focus({ preventScroll: true })
 }
 dialog.addEventListener('close', () => {
-  if (dialog.open) return
+  if (dialog.open) { suppressRestore = false; return }
+  const fb = dialog.querySelector('#feedback')
+  if (fb) { document.querySelectorAll('#toast').forEach((n) => { if (n !== fb) n.remove() }); fb.id = 'toast'; document.body.append(fb) }
   dialog.innerHTML = ''
   if (suppressRestore) {
     suppressRestore = false
     return
   }
+  const remap111 = (()=>{const m=/^#(program|agenda)\/(\d+)$/.exec(openerHash||''); if(!m)return null; const c=document.querySelector('[data-act="'+(m[1]==='program'?'prog':'event')+':'+m[2]+'"]'); return c&&c.offsetParent!==null?c:null})()
   const target =
     (opener?.isConnected && opener !== document.body && opener.offsetParent !== null ? opener : null) ||
-    (openerKey ? document.querySelector(openerKey) : null) ||
+    (()=>{const c=openerKey?document.querySelector(openerKey):null;return c&&c.offsetParent!==null?c:null})() ||
+    remap111 ||
     $('#main')
-  target?.focus?.({ preventScroll: true })
+  target?.focus?.(openerScroll && target !== $('#main') ? {} : { preventScroll: true })
+  openerScroll = false
 })
+let downOutside=false
+dialog.addEventListener('pointerdown',(e)=>{const b=dialog.getBoundingClientRect();downOutside=e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)})
+dialog.addEventListener('pointercancel',()=>{downOutside=false})
 dialog.addEventListener('click', (e) => {
-  if (e.target === dialog) {
+  if (e.target === dialog && downOutside) {
     let b = dialog.getBoundingClientRect()
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close()
   }
@@ -129,14 +164,17 @@ export function download(name, content, type = 'text/plain') {
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([content], { type }))
   a.download = name
+  document.body.append(a)
   a.click()
+  a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 3000)
 }
 export const fold = (heading, body, open = false) =>
   '<details ' +
   (open ? 'open' : '') +
-  '><summary>' +
+  '><summary><h2>' +
   esc(heading) +
+  '</h2>' +
   icon('chevron-down', 18) +
   '</summary><div class="inside">' +
   body +
@@ -148,12 +186,12 @@ export const line = (k, v) =>
   esc(v || 'Belum ditentukan') +
   '</strong></div>'
 export const search = (id, hint, label) =>
-  '<label class="search">' +
+  '<span class="search-wrap"><label class="search">' +
   icon('search') +
-  '<input type="search" id="' +
+  '<input type="search" maxlength="160" enterkeyhint="search" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" id="' +
   esc(id) +
   '" aria-label="' +
   esc(label || hint) +
   '" placeholder="' +
   esc(hint) +
-  '"></label>'
+  '" aria-describedby="' + esc(id) + '-hint ' + esc(id) + '-cap"><span class="sr-only" id="' + esc(id) + '-hint">Maksimal 160 karakter</span></label><span class="search-cap" id="' + esc(id) + '-cap" role="status" aria-live="polite" hidden></span></span>'

@@ -2,7 +2,7 @@ export const departments=[
  {
   "key": "HR",
   "name": "Hubungan dan Relasi",
-  "roles": "Staf Relasi Eksternal\n• HIMAKOM Visit (kunjungan silaturahmi)\n• ORMAWA Visit (kunjungan organisasi mahasiswa)\n• Company Visit (kunjungan perusahaan)\n\nStaf Bisnis dan Kerja Sama\n• HIMAKOM Partnership (kemitraan)\n• HIMAKOM Business (usaha mahasiswa)\n• Code Commerce (promosi usaha digital)\n• Merchandise (cenderamata)\n• Pendataan Bisnis Mahasiswa Ilmu Komputer\n• Penyewaan Inventaris\n• Danusan (jualan dana usaha)"
+  "roles": "Staf Relasi Eksternal\n• HIMAKOM Visit (kunjungan silaturahmi)\n• ORMAWA Visit (kunjungan organisasi mahasiswa)\n• Company Visit (kunjungan perusahaan)\n\nStaf Bisnis dan Kerja Sama\n• HIMAKOM Partnership (kemitraan)\n• HIMAKOM Business (usaha mahasiswa)\n• Code Commerce (promosi usaha digital)\n• Merchandise HIMAKOM (cenderamata)\n• Pendataan Bisnis Mahasiswa Ilmu Komputer\n• Penyewaan Barang Inventaris\n• Danusan (jualan dana usaha)"
  },
  {
   "key": "PSDM",
@@ -17,17 +17,17 @@ export const departments=[
  {
   "key": "SOSMA",
   "name": "Sosial Masyarakat",
-  "roles": "Staf Pengabdian Masyarakat\n• Pijar HIMAKOM\n  Penerapan teknologi informasi untuk desa\n\nStaf Aksi Sosial\n• Rohani\n  Hari besar, ayat mingguan/\n  bulanan, kunjungan tempat ibadah\n• HIMAKOM Peduli\n  Berbagi; kanal donasi belum dibuka"
+  "roles": "Staf Pengabdian Masyarakat\n• Pijar HIMAKOM\n  Penerapan teknologi informasi untuk desa\n\nStaf Aksi Sosial\n• Rohani\n  Hari besar, ayat mingguan/\n  bulanan, kunjungan tempat ibadah bila memungkinkan\n• HIMAKOM Peduli\n  Berbagi; kanal donasi tidak diumumkan di pratinjau ini"
  },
  {
   "key": "KOMINFO",
   "name": "Komunikasi dan Informasi",
-  "roles": "• Fun Post IG (unggahan hiburan Instagram)\n• Info Lomba dan Beasiswa\n  (bersama PADI)\n• Feeds Activity Recap\n  Laporan langsung dan video rangkuman\n• Tech Pedia (konten teknologi)\n• Struktural Kabinet\n  Logo setiap departemen\n• Appreciation Hima Prestasi\n  dan Organisasi (bersama PSDM)"
+  "roles": "• Fun Post IG (unggahan hiburan Instagram)\n• Post Info Lomba dan Beasiswa\n  (bersama PADI, kepanjangan nama menunggu pengesahan)\n• Feeds Activity Recap\n  Laporan langsung dan video rangkuman di Instagram; akun resminya belum ditentukan\n• Tech Pedia (konten teknologi)\n• Struktural Kabinet\n  Logo setiap departemen\n• Appreciation Hima Prestasi\n  dan Organisasi (bersama PSDM)"
  },
  {
   "key": "HARMONI",
   "name": "HARMONI",
-  "roles": "• Imagine Week of HIMAKOM\n  Rincian rangkaian acaranya belum ditentukan\n\n• Rakat Keluarga HIMAKOM\n  Potong tumpeng"
+  "roles": "• Imagine Week of HIMAKOM\n  Rincian rangkaian acaranya belum ditentukan\n\n• Rakat Keluarga HIMAKOM\n  Antara lain potong tumpeng"
  },
  {
   "key": "PADI",

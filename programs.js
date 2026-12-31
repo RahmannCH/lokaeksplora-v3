@@ -4,7 +4,7 @@ export const programs=[
     "unit": "Pengurus Inti",
     "field": "Umum",
     "name": "OPREC Kabinet Loka Eksplora",
-    "desc": "Rencana rekrutmen terbuka calon pengurus, wawancara, dan pengumuman hasil seleksi. Kanal resmi belum dibuka.",
+    "desc": "Rencana rekrutmen terbuka calon pengurus, wawancara, dan pengumuman hasil seleksi. Kanal resmi tidak diumumkan di pratinjau ini.",
     "status": "Terjadwal (rencana)",
     "when": "5 Jan – 5 Feb 2027"
   },
@@ -13,7 +13,7 @@ export const programs=[
     "unit": "Pengurus Inti",
     "field": "Umum",
     "name": "Musyawarah Kerja (MUKER)",
-    "desc": "Musyawarah kerja pengurus baru. Tanggalnya masih berupa opsi dan belum ditetapkan.",
+    "desc": "Satu Musyawarah Kerja pengurus baru dengan tiga alternatif tanggal. Ketiga opsi adalah untuk satu kegiatan yang sama, bukan tiga kegiatan, dan tanggal akhirnya belum ditetapkan.",
     "status": "Opsi tanggal, belum ditetapkan",
     "when": "27–28 Feb/27–28 Mar/3–4 Apr 2027"
   },
@@ -85,7 +85,7 @@ export const programs=[
     "unit": "Bendahara Umum",
     "field": "Umum",
     "name": "Pencatatan dan Transparansi Keuangan",
-    "desc": "Mencatat keuangan HIMAKOM. Bentuk dan jadwal penyampaian laporan menunggu keputusan kabinet.",
+    "desc": "Mencatat keuangan HIMAKOM. Bentuk dan jadwal penyampaian laporan belum ditetapkan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -166,7 +166,7 @@ export const programs=[
     "unit": "HR",
     "field": "Bisnis dan Kerja Sama",
     "name": "Merchandise HIMAKOM",
-    "desc": "Menyiapkan cenderamata HIMAKOM, misalnya gantungan kunci, stiker, kipas, kantong kecil.",
+    "desc": "Menyiapkan cenderamata HIMAKOM, misalnya gantungan kunci, stiker, kipas, kantong kecil. Harga dan kanal pemesanan belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -328,7 +328,7 @@ export const programs=[
     "unit": "SOSMA",
     "field": "Aksi Sosial",
     "name": "HIMAKOM Peduli",
-    "desc": "Merencanakan kegiatan berbagi dan kepedulian sosial. Kanal donasi belum dibuka dan belum ada tanggal pembukaan.",
+    "desc": "Merencanakan kegiatan berbagi dan kepedulian sosial. Kanal donasi tidak diumumkan di pratinjau ini.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -346,7 +346,7 @@ export const programs=[
     "unit": "KOMINFO",
     "field": "Umum",
     "name": "Post Info Lomba dan Beasiswa",
-    "desc": "Mempublikasikan informasi lomba dan beasiswa bersama PADI (kepanjangan nama menunggu pengesahan).",
+    "desc": "Mempublikasikan informasi lomba dan beasiswa bersama PADI (kepanjangan nama menunggu pengesahan). Kanal publikasinya belum ditentukan.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -373,7 +373,7 @@ export const programs=[
     "unit": "KOMINFO",
     "field": "Umum",
     "name": "Struktural Kabinet",
-    "desc": "Mempublikasikan struktur kabinet dan logo setiap departemen.",
+    "desc": "Mempublikasikan struktur kabinet dan logo setiap departemen. Nama, foto, dan logo departemen belum ditampilkan di pratinjau ini.",
     "status": "Belum dijadwalkan",
     "when": "—"
   },
@@ -436,7 +436,7 @@ export const programs=[
     "unit": "PADI",
     "field": "Umum",
     "name": "Kalender Akademik",
-    "desc": "Menyusun kalender akademik untuk warga HIMAKOM.",
+    "desc": "Menyusun kalender akademik untuk warga HIMAKOM. Bukan kalender akademik resmi ULM; tanggal akademik resmi mengikuti pengumuman ULM.",
     "status": "Belum dijadwalkan",
     "when": "—"
   }

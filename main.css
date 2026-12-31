@@ -24,11 +24,12 @@
   --warm: #924616;
   --sand: #fff2e0;
   --nav: #05183c;
+  --star: #f2b705;
   --event-scheduled: #11684f;
   --event-option: #924616;
   --event-postponed: #b42318;
   --w: 1190px;
-  --head: 78px;
+  --head: 4.875rem;
   color-scheme: light;
 }
 :root[data-mode='dark'] {
@@ -142,7 +143,7 @@ main:focus,
   top: 6px;
 }
 .wrap {
-  width: min(var(--w), 88%);
+  width: min(var(--w), max(88%, min(1012px, calc(100% - 88px))));
   margin-inline: auto;
 }
 .section {
@@ -508,7 +509,7 @@ footer a:hover,
   gap: 12px;
 }
 .sectiontop h2 svg {
-  color: #346ce0;
+  color: var(--accent);
 }
 .card,
 .calendar {
@@ -559,20 +560,18 @@ footer a:hover,
   color: var(--muted);
   font-weight: 450;
 }
-.has {
+.calgrid .day.has {
   background: color-mix(in srgb, var(--event) 16%, var(--bg));
   color: var(--ink);
 }
-.has.begin,
-.has:nth-child(7n + 1) {
+.calgrid .day.has.begin {
   border-radius: 8px 0 0 8px;
 }
-.has.finish,
-.has:nth-child(7n) {
+.calgrid .day.has.finish {
   border-top-right-radius: 8px;
   border-bottom-right-radius: 8px;
 }
-.has.begin:after {
+.calgrid .day.has.begin:after {
   position: absolute;
   bottom: 3px;
   left: calc(50% - 2.5px);
@@ -1014,6 +1013,7 @@ dialog {
   background: var(--bg);
   color: var(--ink);
   width: min(620px, 94vw);
+  max-height: 90vh;
   max-height: 90dvh;
   overscroll-behavior: contain;
   box-shadow: 0 18px 70px #00133644;
@@ -1105,9 +1105,9 @@ body:has(dialog[open]) {
     font-size: clamp(3.8rem, 7.4vw, 5.2rem);
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 60rem) {
   :root {
-    --head: 70px;
+    --head: 4.375rem;
   }
   .navlinks {
     display: none;
@@ -1125,6 +1125,7 @@ body:has(dialog[open]) {
     right: 0;
     display: block;
     background: #041539;
+    max-height: calc(100vh - var(--head));
     max-height: calc(100dvh - var(--head));
     height: auto;
     overflow-y: auto;
@@ -1189,7 +1190,7 @@ body:has(dialog[open]) {
     display: flex;
   }
   .wrap {
-    width: 90%;
+    width: max(90%, min(556px, calc(100% - 24px)));
   }
   .hero .wrap {
     min-height: 430px;
@@ -1259,7 +1260,7 @@ body:has(dialog[open]) {
 }
 @media (max-width: 580px) {
   :root {
-    --head: 64px;
+    --head: 4rem;
   }
   .brand img {
     width: 35px;
@@ -1363,9 +1364,6 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 370px) {
-  .wrap {
-    width: calc(100% - 32px);
-  }
   .hero .wrap {
     padding-top: calc(var(--head) + 20px);
     min-height: 392px;
@@ -1425,8 +1423,11 @@ body:has(dialog[open]) {
   display: none !important;
 }
 .gal {
-  width: 100%;
-  height: clamp(185px, 35vw, 310px);
+  width: min(100%, 340px);
+  aspect-ratio: 640 / 656;
+  height: auto;
+  margin-inline: auto;
+  display: block;
   object-fit: contain;
   background: #061740;
   border-radius: 11px;
@@ -1486,7 +1487,7 @@ form textarea {
   top: 100%;
   height: 13px;
   left: 50%;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--line-control);
 }
 .orgchart article:not(:first-child):before {
   content: '';
@@ -1494,9 +1495,9 @@ form textarea {
   height: 12px;
   bottom: 100%;
   left: 50%;
-  width: calc(100% + 18px);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  width: calc(100% + 16px);
+  border-top: 1px solid var(--line-control);
+  border-left: 1px solid var(--line-control);
 }
 .orgchart article:last-child:before {
   width: 0;
@@ -1561,8 +1562,8 @@ form[hidden] {
     outline: 3px solid Highlight;
     box-shadow: none;
   }
-  .has { border: 1px solid CanvasText; }
-  .has.begin:after { background: CanvasText; forced-color-adjust: none; }
+  .calgrid .day.has { border: 1px solid CanvasText; }
+  .calgrid .day.has.begin:after { background: CanvasText; forced-color-adjust: none; }
   .btn, .datebox, .ib { border: 1px solid ButtonText; }
   .day.picked { outline: 2px solid Highlight; }
 }
@@ -1749,14 +1750,14 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(min-width:761px){.agenda-filters{grid-template-columns:1fr 1fr!important}}
 @media(max-width:340px){.calendar{width:auto!important;padding-inline:8px!important}}
 
-.program-filters{grid-template-columns:minmax(280px,1.6fr) 220px 220px auto}
+.program-filters{grid-template-columns:minmax(280px,1.4fr) 260px 260px auto}
 @media(max-width:1023px){.program-filters{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.program-filters{grid-template-columns:1fr}}
 .hero .btn{white-space:normal}
 
 /* v22 swarm: menu mobile disclosure, bukan hybrid modal */
 .nav .brand{order:1}.nav .navlinks{order:2}.nav .navtools{order:3;margin-left:auto}
-@media(max-width:960px){
+@media(max-width:60rem){
   body.menu .navlinks{padding:12px 16px 18px;border-top:1px solid #ffffff21;overscroll-behavior:contain}
   .navlinks a{min-height:51px}
   .navlinks a[aria-current]{background:#ffffff14;font-weight:750}
@@ -1776,7 +1777,7 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(max-width:760px){.hero .wrap{min-height:0;padding-bottom:32px}.program-filters{display:grid;grid-template-columns:1fr 1fr}.program-filters>*:first-child{grid-column:1/-1}}
 @media(max-width:340px){.agenda-cal{padding-inline:5px}.calgrid{padding-inline:0}}
 @media(forced-colors:active){.hero:before,.gal{background-image:none!important}}
-.btn:active,.cardlink:active{transform:translateY(1px)}
+.btn:active{transform:translateY(1px)}
 
 /* v24 */
 @media(max-width:340px){.filters select{padding-inline:10px 28px}.hero .actions a:last-child{background:rgba(5,24,60,.72);padding-inline:12px;border-radius:8px}}
@@ -1786,13 +1787,13 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 .yearstrip{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:16px 0 4px}
 .monthcell{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 2px;border:1px solid var(--line,#d7dee9);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit}
 .monthcell b{font-size:.78rem}.monthcell small{font-size:.75rem;opacity:.75}
-.monthcell .monthbar{display:block;width:70%;min-height:6px;border-radius:4px 4px 0 0;background:var(--accent,#1456c8)}
+.monthcell .monthbar{display:block;width:70%;min-height:6px;border-radius:4px 4px 0 0;background:var(--accent,#174fb9)}
 .monthcell.zero .monthbar{background:var(--line,#d7dee9)}
-.monthcell.active{outline:2px solid var(--accent,#1456c8);outline-offset:1px}
+.monthcell.active{outline:2px solid var(--accent,#174fb9);outline-offset:1px}
 .statusbar{display:flex;gap:4px;margin:14px 0}
 .statusseg{min-height:52px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:6px 10px;border:1px solid var(--line,#d7dee9);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit;text-align:left;min-width:0}
 .statusseg b{font-size:1.05rem}.statusseg span{font-size:.72rem;line-height:1.25;overflow:hidden}
-.statusseg.active{outline:2px solid var(--accent,#1456c8);outline-offset:1px}
+.statusseg.active{outline:2px solid var(--accent,#174fb9);outline-offset:1px}
 .mh6{height:6px}
 .mh7{height:7px}
 .mh8{height:8px}
@@ -1825,7 +1826,7 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(max-width:480px){.program-filters,.agenda-filters{grid-template-columns:1fr!important}.statusbar{flex-wrap:wrap}.statusseg{flex:1 1 40%!important}.yearstrip{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:340px){.agenda-cal{padding-inline:0!important}.cal{padding-inline:5px!important}}
 @media(prefers-reduced-motion:reduce){.btn:active{transform:none!important}}
-@media(forced-colors:active){select{appearance:auto}.txt{text-decoration:underline}.toast{border:1px solid CanvasText}.monthcell,.statusseg{border:1px solid CanvasText}.monthcell.active,.statusseg.active{outline:2px solid Highlight}}
+@media(forced-colors:active){select{appearance:auto}.txt{text-decoration:underline}#toast{border:1px solid CanvasText}.monthcell,.statusseg{border:1px solid CanvasText}.monthcell.active,.statusseg.active{outline:2px solid Highlight}}
 @media print{:root{color-scheme:light}}
 
 .progrow{grid-template-columns:1fr auto!important}
@@ -1833,18 +1834,17 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 
 /* v26 statusbar grid, target, reflow */
 .statusbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.statusseg{flex:none!important;min-height:44px}.statusseg span{font-size:.8rem}.cardlink{min-width:44px}.search,.program-filters select,.agenda-filters select{min-width:min(200px,100%)}
-@media(max-width:980px){.yearstrip{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:1100px){.yearstrip{grid-template-columns:repeat(6,1fr)}}
 
 /* v27 swarm: kalender 320, fokus, caption strip, hero caveat, kartu pengurus */
 .strip-caption{margin:0 0 8px}
 .statusseg small{opacity:.75;font-size:.78rem}
-.leader-bottom{flex-direction:column;align-items:flex-start;gap:2px}
+.card .leader-bottom{flex-direction:column;align-items:flex-start;gap:2px}
 .hero .herostatus{font-size:.88rem;opacity:.92}
 @media(max-width:480px){.wrap.nav{width:calc(100% - 24px)}}
 @media(max-width:360px){.brand small{letter-spacing:0}}
 @media(max-width:340px){.calgrid button.day{min-width:0;min-height:44px}}
 @media(forced-colors:active){#toast,#feedback{border:1px solid CanvasText}}
-@media(prefers-reduced-motion:reduce){.cardlink:active{transform:none}}
 
 @media(max-width:480px){.brand-fmipa{display:none}}
 @media(max-width:340px){.agenda-cal .calendar{width:auto;margin-inline:0;padding-inline:8px}.brand{font-size:.95rem}}
@@ -1856,16 +1856,16 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 .monthbar.mh0{height:0!important;background:transparent}
 @media(max-width:340px){.agenda-cal .calendar{width:100vw;margin-inline:calc(50% - 50vw);padding-inline:0;border-inline:0;border-radius:0}.calgrid button.day{min-width:44px}.brand small{font-size:.68rem}}
 .calgrid button.day:focus-visible{outline-offset:-3px}
-@media(hover:none){.chip:hover,.btn:hover,.cardlink:hover{transform:none}}
+@media(hover:none){.chip:hover,.btn:hover{transform:none}}
 
 /* v29 cross-review fan-in: strip dua nada, track proporsi, datebox opsi, print, 320 */
 .monthbars{display:flex;align-items:flex-end;gap:2px;height:32px}
 .monthbars .monthbar{width:10px;min-height:0}
-.monthbar.sched{background:#1d7a4f}
-.monthbar.opt{background:#9a6a00}
+.monthbar.sched{background:var(--event-scheduled,#1d7a4f)}
+.monthbar.opt{background:var(--event-option,#9a6a00)}
 .monthcell.zero{border-style:dashed}
 .segtrack{display:block;width:100%;height:5px;margin-top:5px;border-radius:3px;background:var(--line,#d7dee9);overflow:hidden}
-.segfill{display:block;height:100%;background:var(--accent,#1456c8)}
+.segfill{display:block;height:100%;background:var(--accent,#174fb9)}
 .pw0{width:0%}
 .pw1{width:1%}
 .pw2{width:2%}
@@ -1967,7 +1967,7 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 .pw98{width:98%}
 .pw99{width:99%}
 .pw100{width:100%}
-.dateopt{display:block;font-size:.62rem;font-weight:700;letter-spacing:.02em}
+.monthcell,.statusseg,.datebox,.calgrid{font-variant-numeric:tabular-nums}.dateopt{display:block;font-size:.62rem;font-weight:700;letter-spacing:.02em}
 .event.tone-option .datebox{border-style:dashed}
 .monthcell.active,.statusseg.active{font-weight:700}
 @media(max-width:340px){.agenda-cal .calendar{width:308px;margin-inline:calc(50% - 154px)}}
@@ -1976,3 +1976,627 @@ input,select,textarea,.search,.chip,.btn.alt{border-color:var(--line-control)}
 @media(forced-colors:active){.monthbar.sched,.monthbar.opt,.segfill{background:Highlight}.segtrack{border:1px solid CanvasText}}
 @media(max-width:360px){.brand{font-size:.85rem;gap:5px}.brand img{width:32px;height:32px}}
 html,body{overflow-x:clip}
+
+/* v30 */
+.agenda-count{margin:2px 0 10px}
+.monthgroup h3{margin:22px 0 10px;font-size:1.05rem}
+.segfill.seg-sched{background:var(--event-scheduled,#1d7a4f)}
+.segfill.seg-opt{background:var(--event-option,#9a6a00)}
+.segfill.seg-year{background:var(--accent,#174fb9)}
+.segfill.seg-unsched{background:var(--muted,#667085)}
+#toast:not(:empty){bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.agenda-count{margin-left:auto;text-align:right}
+@media(max-width:480px){.statusbar{grid-template-columns:1fr 1fr}.statusseg{min-height:44px;padding:8px}.statusseg b{font-size:1rem}}
+@media(max-width:340px){.agenda-cal .calendar{width:min(312px,calc(100vw - 8px));margin-inline:calc(50% - min(156px,calc(50vw - 4px)))}.agenda-cal .calgrid{padding-inline:0}}
+@media(forced-colors:active){.monthbar.opt{background:Canvas;border:1px dashed CanvasText}.monthbar.sched{background:Highlight}}
+
+/* v32 cross-review */
+.mh4{height:4px}.mh5{height:5px}
+.monthbar.postponed{background:#b42318}
+.monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.45) 3px 4px)}
+.segfill.seg-postponed{background:#b42318}
+.monthcell.active b,.statusseg.active span{text-decoration:underline;text-underline-offset:3px}
+.dateopt{font-size:.75rem}
+@media(max-width:340px){.agenda-cal{width:calc(100vw - 8px);margin-left:calc(50% - 50vw + 4px)}.agenda-cal .calendar{width:100%!important;padding-inline:1px!important}}
+@media(min-width:761px) and (max-width:960px){.agenda-cal{min-width:0!important}}
+@media print{:root,:root[data-mode='dark']{--bg:#fff;--surface:#fff;--ink:#14213d;--muted:#3d4c63;color-scheme:light}body{background:#fff!important;color:#14213d!important}dialog,#toast,.tabs,.chip{display:none!important}.progrow,.calendar,.monthgroup{break-inside:avoid}}
+
+/* v34 swarm: garis awal rentang, strip padat, forced-colors, fokus, brand, hero reflow */
+.calgrid .has.begin{box-shadow:inset 3px 0 0 var(--event,#11684f)}
+.monthcell.zero{border-style:solid;color:var(--muted)}
+.monthbars{height:20px}
+.agenda-main .sectiontop{flex-wrap:wrap}
+.agenda-count{flex-basis:100%;margin:2px 0 0;text-align:left}
+main:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.hero:before{filter:saturate(.72) brightness(.92)}
+.hero .wrap>div{min-width:0}
+.hero h1,.proghead h3{overflow-wrap:anywhere}
+@media(max-width:340px){.yearstrip{grid-template-columns:repeat(4,1fr)}.agenda-cal .calendar .bar,.agenda-cal .legend{padding-inline:10px}}
+@media(max-width:360px){.brand small{display:block;font-size:.62rem;letter-spacing:0;white-space:nowrap}}
+@media(forced-colors:active){
+ .calgrid .has.begin{box-shadow:none;border-left:3px solid CanvasText}
+ .day.has.tone-option{border-style:dashed}
+ .day.has.tone-postponed{border-style:double;border-width:3px}
+ .monthbar.postponed{background:Canvas;border:2px double CanvasText}
+ .monthbar.mh0{border:0!important;background:transparent!important}
+}
+.wrap.nav,footer .wrap,.hero .wrap{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+dialog{max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 16px)}
+
+/* v35 swarm */
+.monthcell.zero small{opacity:1}
+#toast,#feedback{pointer-events:none}
+main:focus-visible{outline:none}
+.hero h1,.proghead h3{overflow-wrap:break-word}
+.wrap{padding-inline:max(env(safe-area-inset-left,0px),0px) max(env(safe-area-inset-right,0px),0px)}
+.has.begin:after{display:none}
+@media(max-width:340px){.yearstrip{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:360px){.brand small{font-size:.7rem}}
+.agenda-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.agenda-count{order:3}
+@media(forced-colors:active){.calgrid .has.begin{border-left-width:3px}}
+.sectiontop{flex-wrap:wrap}.sectiontop .agenda-count{order:3;flex-basis:100%}.sectiontop .txt{order:2;margin-left:auto}
+.savedlabel{white-space:nowrap}.card .bottom{flex-wrap:wrap}
+
+/* v36 */
+@media(max-height:560px) and (orientation:landscape){.sticky{position:static}}
+.search:focus-within{outline-width:3px}
+@media(max-width:480px){.savedlabel{white-space:normal}dialog::backdrop{backdrop-filter:none}}
+.monthcell small,.statusseg small{opacity:1}
+@media(forced-colors:active){.note,.empty{border:1px solid CanvasText}}
+#toast{max-width:calc(100dvw - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px)}
+
+/* v38 fan-in */
+.depprog{display:flex;width:100%;justify-content:flex-start;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.calgrid .day.has.finish{box-shadow:inset -3px 0 0 var(--event,#11684f)}
+.calgrid .day.has.begin.finish{box-shadow:inset 3px 0 0 var(--event,#11684f),inset -3px 0 0 var(--event,#11684f)}
+@media(min-width:761px){.galgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.depprog{color:var(--ink);padding:10px 8px}.depprog:hover,.depprog:active{background:var(--soft)}
+.card:has(.cardlink:active),.progrow:has(.cardlink:active){background:var(--soft)}
+.print-note{display:none}@media print{.print-note{display:block;font-size:.85rem;border:1px solid #999;padding:8px 10px;margin:0 0 12px}}
+.card:has(.cardlink:focus-visible) .cardlink:focus-visible,.progrow:has(.cardlink:focus-visible) .cardlink:focus-visible{outline:none;box-shadow:none}
+@media print{.skip,.txt,.agenda-cal{display:none!important}.proghead{break-after:avoid}}
+
+/* v40 swarm */
+.eyebrow{text-transform:none;letter-spacing:.01em;font-size:.9rem}
+.monthbar.postponed,.segfill.seg-postponed{background:var(--event-postponed)}
+@media print{:root{--event-postponed:#b42318}}
+
+/* v41 swarm: bentuk status kalender, affordance kontrol, forced-colors, hero mobile */
+.day.has.tone-option{border-style:dashed}
+.day.has.tone-postponed{border-style:double;border-width:3px}
+.monthcell,.statusseg{border-color:var(--line-control)}
+@media(max-width:960px){.hero .herostatus{background:rgba(2,18,56,.72);border-left:3px solid #f2b705;padding:10px 12px;border-radius:0 8px 8px 0;opacity:1;font-size:.95rem}}
+@media(min-width:561px) and (max-width:980px){.deptgrid>*:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
+@media(max-width:360px){.brand{gap:4px}.brand small{font-size:.68rem}}
+@media(forced-colors:active){.hero:after,select,.monthbar.opt{background-image:none}}
+
+/* v42 fan-in */
+.day.has.tone-option{border:2px dashed var(--event)}
+.day.has.tone-postponed{border-color:var(--event)}
+dialog{scroll-padding-top:85px}
+button.is-disabled{opacity:.45}
+@media(hover:hover){.monthcell:hover,.statusseg:hover{background:var(--soft);border-color:var(--accent);color:inherit}}
+@media(forced-colors:active){.calgrid .day.has.finish{border-right:3px solid CanvasText}.day.has.tone-option{background-image:none}}
+@media print{:root{--bg:#fff;--surface:#fff;--soft:#f4f7fc;--ink:#14213d;--muted:#52637c;--line:#dce3ed;--pale:#eaf1ff;--accent:#174fb9;--green:#11684f;--mint:#e1f6ee;--warm:#924616;--sand:#fff2e0;--event:#a33b2e;--event-scheduled:#11684f;--event-option:#924616;--event-postponed:#b42318;--line-control:#7c8da6}}
+
+/* v43 fan-in */
+.search input:focus-visible{box-shadow:none}
+@media (hover:none){.event:hover,.progrow:hover,.chip:hover,.btn.alt:hover,.ib:hover{background:inherit;color:inherit}}
+@media (forced-colors:active){button:disabled,[aria-disabled="true"]{opacity:1;color:GrayText}dialog::backdrop{backdrop-filter:none}}
+
+/* v44 fan-in */
+header{min-height:var(--head)}
+.txt{text-decoration:underline;text-underline-offset:3px}
+.depprog.txt{text-decoration:none}
+.ib{border-color:var(--line-control)}
+:root[data-mode="dark"] .monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(9,23,43,.45) 3px 4px)}
+@media(forced-colors:active){.monthbar.opt{background-image:none}}
+
+/* v45 swarm: density, encoding, fokus rapat, target sentuh */
+article.card .cardlink,.progrow .cardlink{min-height:0}
+@media(max-width:1280px){.program-filters{grid-template-columns:1fr 1fr}}
+.monthcell,.statusseg{line-height:1.25}
+.monthcell.active,.statusseg.active{background:var(--pale)}
+.monthcell:focus-visible,.statusseg:focus-visible,.chip:focus-visible{position:relative;z-index:2}
+summary,.skip{min-height:44px}
+.txt{min-width:44px}
+@media(max-width:340px){.yearstrip{gap:2px}}
+.help-aside{display:grid;gap:14px}
+.modalbody .note+.actions,.modalbody .inside+.note{margin-top:14px}
+.event.tone-postponed .datebox{border-style:double;border-width:3px}
+
+/* v47 swarm: fokus terlihat, fallback has, brand sempit, pemisah bantuan */
+.help-aside h2+h2,.help-aside .btn+h2{border-top:1px solid var(--line);padding-top:14px}
+main:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.statusseg>span:not(.segtrack){overflow-wrap:break-word}
+@media(max-width:760px){dialog::backdrop{backdrop-filter:none}}
+@media(max-width:340px){.brand{gap:6px;min-width:0}.brand span{min-width:0}.brand small{font-size:.63rem;letter-spacing:0}}
+@supports not selector(:has(*)){.card:focus-within,.progrow:focus-within{outline:3px solid var(--accent);outline-offset:2px}.card:focus-within .cardlink,.progrow:focus-within .cardlink{outline:none}}
+@media(forced-colors:active){main:focus-visible,.card:focus-within,.progrow:focus-within,.search:focus-within,#modalTitle:focus-visible{outline-color:Highlight}}
+
+
+/* v48 swarm: badge bentuk, kalender persen, print gelap */
+.badge.year{background:transparent;border:1px solid var(--accent);padding:4px 8px}
+.badge.warm{border:1px dashed var(--warm);padding:4px 8px}
+.badge.postponed{border:3px double currentColor;padding:2px 7px}
+@media(max-width:340px){.agenda-cal{width:calc(100% + 24px);margin-left:-12px}.agenda-cal .calendar{width:100%!important;padding-inline:1px!important}}
+@media print{:root,:root[data-mode='dark']{--bg:#fff;--surface:#fff;--soft:#f4f7fc;--ink:#14213d;--muted:#52637c;--line:#dce3ed;--pale:#eaf1ff;--accent:#174fb9;--green:#11684f;--mint:#e1f6ee;--warm:#924616;--sand:#fff2e0;--event:#a33b2e;--event-scheduled:#11684f;--event-option:#924616;--event-postponed:#b42318;--line-control:#7c8da6;color-scheme:light}.monthgroup{break-inside:auto}.event{break-inside:avoid}h1,h2,h3,.sectiontop{break-after:avoid}.badge.postponed,:root[data-mode='dark'] .badge.postponed{background:#fdecea;color:#8f1d14}.formerror,:root[data-mode='dark'] .formerror{color:#8f1d14}}
+
+/* v49 */
+.help-aside h2{font-size:1.25rem;line-height:1.3}
+.calgrid button.day:focus-visible,.monthcell:focus-visible,.statusseg:focus-visible,.chip:focus-visible,.event:focus-visible{box-shadow:none}
+.monthcell.active b,.statusseg.active span,.chip.active{text-decoration:none}
+.statusseg{justify-content:flex-start;gap:2px}.statusseg .segtrack{margin-top:auto}
+.deptgrid .bottom{font-size:.88rem;line-height:1.45;color:var(--muted)}
+@media(min-width:561px) and (max-width:980px){.deptgrid>*:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}}
+.galgrid .gal{margin-inline:0;border-radius:6px}
+.fallback ul,.fallback ol{padding-left:1.25rem}.fallback li{margin-block:7px;line-height:1.5}
+@media(max-width:370px){.dateopt{letter-spacing:0}}
+@media print{body{overflow:visible!important}}
+
+/* v50 swarm: pola opsi konsisten, picked, print beranda, kalender 320, header rem */
+.segfill.seg-opt{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.45) 3px 4px)}
+:root[data-mode="dark"] .segfill.seg-opt{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(9,23,43,.45) 3px 4px)}
+.legend .dot.tone-option,.datepanel .dot.tone-option{background:transparent;border:2px dashed var(--event)}
+.legend .dot.tone-postponed,.datepanel .dot.tone-postponed{background:transparent;border:3px double var(--event)}
+.calgrid .day.picked:not(.has){background:var(--pale);font-weight:800}
+.calgrid .day.has.picked{font-weight:800}
+.nav{height:auto;min-height:var(--head)}
+@media(max-width:340px){.agenda-cal{width:calc(100% + 28px);margin-left:-14px}.agenda-cal .calendar{padding-inline:0!important}}
+@media print{.hero{display:block!important;background:none;color:#14213d}.hero:before,.hero:after,.hero .eyebrow,.hero p,.hero .actions{display:none!important}.hero .wrap{min-height:0;padding:0}.hero h1{font-size:2rem;color:#14213d;margin:0 0 12px}.orgchart{display:block}.grid>*+*,.split>*+*,.orgchart>*+*{margin-top:12px}}
+@media(forced-colors:active){.segfill.seg-opt{background-image:none}.legend .dot.tone-option,.datepanel .dot.tone-option{border-color:CanvasText}.legend .dot.tone-postponed,.datepanel .dot.tone-postponed{border-color:CanvasText}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* v52 */
+dialog{scroll-padding-top:7.5rem;scroll-padding-bottom:4rem}.statusseg span{overflow:visible;min-width:0}.yearstrip{grid-template-columns:repeat(12,minmax(0,1fr))}@media(max-width:1100px){.yearstrip{grid-template-columns:repeat(6,minmax(0,1fr))}}.monthcell{min-width:0}.skip{left:calc(8px + env(safe-area-inset-left,0px))}
+
+/* v53 swarm */
+.caldots .dot.tone-option{background:transparent;border:1.5px dashed var(--event-option)}
+.caldots .dot.tone-postponed{background:transparent;border:2px double var(--event-postponed)}
+.calnote{margin:10px 0 0}
+.monthbars{border-bottom:1px solid var(--line-control,var(--line))}
+.monthcell .n-sched{color:var(--event-scheduled);font-weight:650}
+.monthcell .n-opt{color:var(--event-option);font-weight:650}
+.monthcell .n-postponed{color:var(--event-postponed);font-weight:650}
+.monthcell .n-zero{color:inherit}
+button[aria-disabled="true"]{cursor:not-allowed}
+.copyfallback{margin:14px 0 0}
+@media(max-width:480px){.brand small{font-size:.72rem;letter-spacing:.02em}}
+@media(forced-colors:active){.card:has(.cardlink:focus-visible),.progrow:has(.cardlink:focus-visible){outline-color:Highlight}}
+@media print{.gal{width:min(100%,180px)}.galgrid .card,.galgrid .empty{break-inside:avoid}}
+
+/* v54 swarm: badge bentuk, hover vs aktif, dot legenda, pola ditunda, zoom teks, safe-area menu, stabilitas layout */
+.badge.green{border:1px solid var(--green);padding:4px 8px}
+.badge.muted{background:var(--soft);color:var(--muted);border:1px solid var(--line-control);padding:4px 8px}
+.legend .dot,.datepanel .dot{width:11px;height:11px}
+.caldots .dot{width:7px;height:7px}
+.segtrack{height:6px}
+.monthbar.postponed,.segfill.seg-postponed{background-image:repeating-linear-gradient(-45deg,transparent 0 2px,rgba(255,255,255,.5) 2px 3px)}
+:root[data-mode="dark"] .monthbar.postponed,:root[data-mode="dark"] .segfill.seg-postponed{background-image:repeating-linear-gradient(-45deg,transparent 0 2px,rgba(9,23,43,.45) 2px 3px)}
+@media(hover:hover){
+.chip:hover{background:var(--soft);color:inherit;border-color:var(--line-control)}
+.chip.active:hover{background:var(--pale);color:var(--accent);border-color:var(--accent)}
+.calgrid button.day:hover{outline:1px solid var(--accent);outline-offset:-2px}
+.calgrid button.day.picked:hover{outline:2px solid var(--accent);outline-offset:-2px}
+}
+@media(max-width:60rem){body.menu .navlinks{padding-inline:calc(16px + env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-right,0px))}}
+.datebox{min-width:4.25rem;width:max-content;padding-inline:.35rem}
+@media(max-width:60rem){.datebox{min-width:3.4375rem}}
+@media(max-width:23.125rem){.datebox{min-width:2.9375rem}}
+html{scrollbar-gutter:stable}
+.calgrid{min-height:calc(24px + 6*44px + 12px)}
+@media print{html{scrollbar-gutter:auto}.calgrid{min-height:0}}
+@media(forced-colors:active){.monthbar.postponed,.segfill.seg-postponed{background-image:none}.badge.green,.badge.muted{border-color:CanvasText}}
+
+/* v55 swarm: hover sentuh, border gelap, legenda mini-sel, overflow mobile, target nav */
+@media(hover:none){
+button.event:hover:not(:disabled),button.progrow:hover:not(:disabled){background:inherit;color:inherit}
+button.event:hover .datebox{background:inherit}
+.chip:hover:not(.active),.btn.alt:hover:not(:disabled),.ib:hover:not(:disabled){background:var(--bg);color:var(--ink);border-color:var(--line)}
+article.card:has(.cardlink:hover),.progrow:has(.cardlink:hover){border-color:var(--line)}
+.depprog:hover{background:transparent}
+}
+.monthcell:active,.statusseg:active,.chip:active,.event:active{background:var(--soft)}
+:root[data-mode='dark'] .btn:not(.alt){border-color:#7aa7f0}
+:root[data-mode='dark'] #toast:not(:empty),:root[data-mode='dark'] #feedback:not(:empty){border:1px solid var(--line-control)}
+:root[data-mode='dark'] [aria-invalid='true']{outline-color:#e07a5f}
+:root[data-mode='dark'] .formerror{border-color:#e07a5f}
+.legend .dot.legendcell{width:18px;height:12px;border-radius:4px;flex:none}
+.legend .dot.legendcell.tone-scheduled{background:color-mix(in srgb,var(--event-scheduled) 16%,var(--bg));border:1px solid var(--event-scheduled)}
+.legend .dot.legendcell.tone-option{background:color-mix(in srgb,var(--event-option) 16%,var(--bg))}
+.legend .dot.legendcell.tone-postponed{background:color-mix(in srgb,var(--event-postponed) 16%,var(--bg))}
+.galgrid .empty{align-self:start}
+.eyeline .unitlabel{white-space:normal;min-width:0;overflow-wrap:break-word}
+.eyeline>svg{flex:none}
+.event .body{min-width:0}
+.meta span{min-width:0;overflow-wrap:break-word}
+.proghead h3{min-width:0}
+.navlinks a{min-height:44px}
+@media(forced-colors:active){.legend .dot.legendcell{border-color:CanvasText;background:transparent}}
+
+/* v56 fan-in */
+.segtrack{background:color-mix(in srgb,var(--muted) 28%,var(--bg))}
+.monthbars .monthbar{width:13px}
+.monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.55) 4px 6px)}
+:root[data-mode="dark"] .monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(9,23,43,.55) 4px 6px)}
+.monthcell.zero{border-color:var(--line-control);border-style:solid}
+:root[data-mode="dark"] .calgrid .day.has{background:color-mix(in srgb,var(--event) 25%,var(--bg))}
+:root[data-mode="dark"] .legend .dot.legendcell.tone-scheduled{background:color-mix(in srgb,var(--event-scheduled) 25%,var(--bg))}
+:root[data-mode="dark"] .legend .dot.legendcell.tone-option{background:color-mix(in srgb,var(--event-option) 25%,var(--bg))}
+:root[data-mode="dark"] .legend .dot.legendcell.tone-postponed{background:color-mix(in srgb,var(--event-postponed) 25%,var(--bg))}
+.day.has.tone-option{border-top:2px dashed var(--event);border-bottom:2px dashed var(--event);border-left:0;border-right:0}
+.day.has.tone-option.begin,.day.has.tone-option:nth-child(7n+1){border-left:2px dashed var(--event)}
+.day.has.tone-option.finish,.day.has.tone-option:nth-child(7n){border-right:2px dashed var(--event)}
+@media(min-width:761px) and (max-width:1100px){.split{grid-template-columns:minmax(0,1fr) 356px}}
+@media(max-width:980px){.hero:before{background-image:url(assets/eksplora-800.svg)}}
+@media(forced-colors:active){.day.has.tone-option{border-top:2px dashed CanvasText;border-bottom:2px dashed CanvasText}.day.has.tone-option.begin,.day.has.tone-option:nth-child(7n+1){border-left:2px dashed CanvasText}.day.has.tone-option.finish,.day.has.tone-option:nth-child(7n){border-right:2px dashed CanvasText}}
+
+/* v57 fan-in */
+.dot.tone-option{background:transparent;border:2px dashed var(--event-option)}
+.dot.tone-postponed{background:transparent;border:3px double var(--event-postponed)}
+.event .certainty .dot{width:11px;height:11px;flex:none}
+.caldots .dot{width:7px;height:7px}
+.legend .dot.legendcell{width:18px;height:12px}
+.segfill.seg-year{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 45%,var(--bg)) 0 2px,color-mix(in srgb,var(--ink) 18%,var(--bg)) 2px 5px)}
+@media(min-width:481px) and (max-width:720px){.statusbar{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.yearstrip{grid-template-columns:repeat(3,1fr)}.calgrid .weekday{font-size:min(.8rem,3.6vw)}}
+@media print{.ics,summary svg{display:none!important}}
+@media(prefers-contrast:more){:root{--muted:#33475f;--line-control:#5b6b80}}
+@media(prefers-reduced-transparency:reduce){dialog::backdrop{backdrop-filter:none}}
+
+/* v58 fan-in */
+.segfill.seg-year{background:var(--accent,#174fb9)}
+@media(min-width:661px) and (max-width:760px){.yearstrip{grid-template-columns:repeat(12,1fr)!important}}
+@media(min-width:961px) and (max-width:1100px){.calendar{padding-inline:16px}}
+@media(max-width:720px){.statusbar .statusseg:last-child:nth-child(odd){grid-column:span 2}}
+@media(forced-colors:active){.segfill.seg-year{background:Highlight;background-image:none}}
+@media print{@page{margin:14mm}#feedback,.savedlabel{display:none!important}}
+
+/* v59 fan-in */
+.statusbar{margin:14px 0 20px}
+.segtrack{height:8px;border:1px solid var(--line-control)}
+.monthgroup h3{font-size:1.18rem;margin:20px 0 8px}
+.eyeline{text-transform:none;letter-spacing:.01em;font-size:.88rem}
+@media(pointer:coarse){dialog::backdrop{backdrop-filter:none}}
+@media(forced-colors:active){.segtrack{border:1px solid CanvasText}.calgrid .day.has.tone-scheduled{border-top:2px solid CanvasText;border-bottom:2px solid CanvasText}.skip{border:1px solid CanvasText}}
+@media(max-width:60rem){body.menu .navlinks{top:100%}}
+@media print{.wrap{width:100%}.event>svg,.progmeta>svg,.card .bottom>svg{display:none!important}}
+
+/* v60 swarm */
+.event.tone-option .datebox{border-color:var(--event-option)}
+.event.tone-postponed .datebox{border-color:var(--event-postponed)}
+.badge.year{background:var(--pale)}
+.event .body>*{min-width:0}
+.event .body b,.event .meta{overflow-wrap:anywhere}
+@media(max-width:340px){.agenda-cal{width:100%;margin-left:0;padding-inline:0}.agenda-cal .calendar{width:100%;margin-inline:0}}
+@media(max-width:480px){.brand>span,.brand small{white-space:normal}.brand>span{overflow:visible;text-overflow:clip}}
+@media(prefers-contrast:more){:root[data-mode='dark']{--muted:#d7e5f8;--line-control:#b9cdea}}
+@media(prefers-reduced-transparency:reduce){.hero:after{background:rgba(0,18,53,.88)}@media(max-width:760px){.hero .herostatus{background:#021238}}}
+@media(forced-colors:active){.event.tone-option .datebox,.event.tone-postponed .datebox{border-color:ButtonText}}
+
+/* v61 swarm */
+.monthcell.zero{border-color:var(--line)}
+.agenda-main>div>.bar h2,.agenda-main .sectiontop h2{font-size:1.35rem}
+.monthgroup h3{font-size:1.05rem}
+.progrow{padding-block:13px}
+.progrow b{font-weight:700}
+html:has(#toast:not(:empty)){scroll-padding-bottom:9rem}
+@media(max-width:340px){.agenda-cal{width:calc(100% + 24px);margin-inline:-12px;padding-inline:0}.agenda-cal .calendar{width:100%;margin-inline:0;padding-inline:6px}}
+@media(min-width:761px) and (max-width:910px){.agenda-filters{grid-template-columns:1fr!important}}
+@media(forced-colors:active){.calgrid .day.picked:focus-visible{outline:3px solid HighlightText;outline-offset:-3px}}
+@media print{summary{break-after:avoid}.note,.empty{break-inside:avoid}.dot{border:1px solid var(--event)}@page{margin:14mm 14mm 18mm;@bottom-center{content:"Pratinjau Loka Eksplora 2027, belum situs resmi dan belum pengumuman resmi. Data diperiksa 30 Desember 2026.";font-size:9pt;color:#444}}}
+
+/* v62 swarm */
+.monthgroup h3{font-size:1.18rem}
+.monthbar{border-radius:2px 2px 0 0}
+.monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 2px,rgba(255,255,255,.55) 2px 3px)}
+:root[data-mode="dark"] .monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 2px,rgba(9,23,43,.55) 2px 3px)}
+.segfill.seg-year{background:color-mix(in srgb,var(--ink) 55%,var(--bg))}
+.badge.year{background:var(--surface);border:1px solid var(--line-control,var(--line));color:var(--ink)}
+.calgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:400px){.yearstrip{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:340px){.yearstrip{grid-template-columns:repeat(4,1fr)}.calgrid button.day{min-width:0}}
+@media(max-width:760px){.calgrid{min-height:0}}
+@media(min-width:60rem){.navlinks a:focus-visible{outline-offset:-3px}}
+.search input::-webkit-search-cancel-button{width:24px;height:24px;cursor:pointer}
+@media print{.actions{display:none!important}.galgrid .bottom{display:none!important}}
+@media(forced-colors:active){.segtrack .segfill{background:Highlight;background-image:none}.segtrack .segfill.seg-opt{background:Canvas;border:1px dashed CanvasText}.segtrack .segfill.seg-postponed{background:Canvas;border:2px double CanvasText}}
+
+/* v63 swarm */
+:root{--surface:#fff}
+:root[data-mode='dark']{--surface:#102139}
+.card,.calendar{background:var(--surface)}
+.legend .dot.legendcell.tone-scheduled{background:color-mix(in srgb,var(--event-scheduled) 16%,var(--surface));border:none;box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled)}
+.legend .dot.legendcell.tone-option{background:color-mix(in srgb,var(--event-option) 16%,var(--surface));border:none;border-block:2px dashed var(--event-option)}
+.legend .dot.legendcell.tone-postponed{background:color-mix(in srgb,var(--event-postponed) 16%,var(--surface));border:3px double var(--event-postponed)}
+.legend span{align-items:flex-start}.legend .dot{margin-top:2px}.legend .legendtext{padding-left:24px}
+.monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.4) 4px 6px)}
+:root[data-mode="dark"] .monthbar.opt{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(9,23,43,.4) 4px 6px)}
+.event .body b{font-size:1.08rem}
+@media(min-width:761px){.grid .eyeline{align-items:flex-start;min-height:2.6em}}
+@media(max-width:660px){.statusbar .statusseg:last-child:nth-child(odd) .segtrack{width:calc(50% - 6px)}}
+p,.small,.note,.card p{text-wrap:pretty}
+input::placeholder,textarea::placeholder{opacity:1}
+@media(prefers-reduced-transparency:reduce){dialog::backdrop{background:rgba(0,20,57,.94);backdrop-filter:none}body.home header:not(.scrolled){background:#031336}.hero:after{background:rgba(0,18,53,.94)}.hero .actions .txt{background:#021238}}
+#toast{left:calc(50% + (env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)) / 2)}
+html:has(#toast:not(:empty)){scroll-padding-bottom:calc(11rem + env(safe-area-inset-bottom,0px))}
+
+/* v64 swarm */
+@media(max-width:60rem){body.menu .navlinks{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
+.segtrack .segfill{min-width:12px}
+.segtrack .segfill.seg-year{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 55%,var(--bg)) 0 2px,color-mix(in srgb,var(--ink) 22%,var(--bg)) 2px 5px)}
+.datepanel .dot.legendcell{width:18px;height:12px;border-radius:2px;flex:0 0 18px;margin-top:3px}
+.datepanel .dot.legendcell.tone-scheduled{background:color-mix(in srgb,var(--event-scheduled) 16%,var(--surface));border:none;box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled)}
+.datepanel .dot.legendcell.tone-option{background:color-mix(in srgb,var(--event-option) 16%,var(--surface));border:none;border-block:2px dashed var(--event-option)}
+.datepanel .dot.legendcell.tone-postponed{background:color-mix(in srgb,var(--event-postponed) 16%,var(--surface));border:3px double var(--event-postponed)}
+.hero .herostatus{font-size:.95rem;opacity:1}
+.agenda-main .sectiontop h2{font-size:1.55rem}
+.monthcell.zero:not(.active) b{font-weight:550}
+.pending{font-size:.88rem;font-weight:550}
+@media(max-width:340px){.agenda-cal .calendar{padding-inline:0!important}.agenda-cal .calgrid{padding-inline:0}}
+@media(forced-colors:active){dialog{border:2px solid CanvasText}.formerror{border:1px solid CanvasText}[aria-invalid="true"]{outline:3px double Highlight;outline-offset:2px}}
+
+/* v65 swarm */
+.segtrack .segfill{min-width:4px}
+.segtrack .segfill.seg-year{background:color-mix(in srgb,var(--ink) 55%,var(--bg))}
+html[data-mode="dark"] .segtrack .segfill.seg-unsched{background:color-mix(in srgb,var(--muted) 45%,var(--bg))}
+.legend .dot.legendcell.tone-scheduled,.datepanel .dot.legendcell.tone-scheduled{box-shadow:inset 3px 0 0 var(--event-scheduled)}
+html[data-mode="dark"] .datepanel .dot.legendcell.tone-scheduled{background:color-mix(in srgb,var(--event-scheduled) 25%,var(--surface))}
+html[data-mode="dark"] .datepanel .dot.legendcell.tone-option{background:color-mix(in srgb,var(--event-option) 25%,var(--surface))}
+html[data-mode="dark"] .datepanel .dot.legendcell.tone-postponed{background:color-mix(in srgb,var(--event-postponed) 25%,var(--surface))}
+.monthcell.zero:not(.active):not(:hover):not(:focus-visible){border-color:transparent}
+.day.picked{box-shadow:inset 0 0 0 2px var(--accent)}
+@media(min-width:701px) and (max-width:1100px){.grid.deptgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:341px) and (max-width:361px){.agenda-cal .calendar{padding-inline:1px}.agenda-cal .calgrid{padding-inline:0}}
+.skip:focus{top:calc(6px + env(safe-area-inset-top,0px))}
+@media(max-width:60rem){html:has(body.menu){overflow:hidden}body.menu .navlinks{overflow-y:auto;max-height:calc(100dvh - 4rem)}}
+@media(forced-colors:active){.legend .dot.legendcell.tone-scheduled,.datepanel .dot.legendcell.tone-scheduled{border:1px solid CanvasText;box-shadow:none}}
+@media print{.datepanel .dot.legendcell.tone-scheduled{border:1px solid var(--event-scheduled);box-shadow:none}.deptgrid .card,.orgchart .card{break-inside:avoid}.card{break-inside:auto}}
+
+/* v66 swarm */
+.monthcell.zero:not(.active):not(:hover):not(:focus-visible){border-color:var(--line)}
+@media screen and (min-width:561px){.galgrid .gal{width:min(100%,440px);margin-inline:auto}.galgrid .empty{align-self:stretch;border:1px solid var(--line);border-radius:15px}}
+.legend .dot.legendcell,.datepanel .dot.legendcell{width:24px;flex-basis:24px}
+.legend .dot.legendcell.tone-scheduled,.datepanel .dot.legendcell.tone-scheduled{box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled)}
+.eyebrow{color:var(--muted);font-weight:700}
+.hero .eyebrow{color:#dbeafe}
+@media print{.grid .card,.datepanel,.help-aside{break-inside:avoid}}
+
+/* v67 */
+.monthbars{width:100%;justify-content:center;height:21px}
+.datepanel ul{margin-bottom:0}
+.legend .legendtext{padding-left:30px}
+.progcaveat{display:block;color:var(--muted);margin-top:6px}
+.day.today{box-shadow:inset 0 0 0 2px var(--accent)}
+@media(forced-colors:active){.gal{forced-color-adjust:none;border:1px solid CanvasText}}
+:root[data-mode='dark']{--soft:#0c1a30}
+
+/* v68 */
+body.home .sectiontop h2,body.home .homefoot h2{font-size:clamp(1.38rem,2.55vw,1.7rem)}
+.monthgroup h3{font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.depprog b{font-weight:650}.depprog small{color:var(--muted);font-size:.88rem}
+.event{align-items:start}.event>svg{align-self:center}.eventcaveat{color:var(--muted);font-weight:550}
+.card .bottom .savedlabel{margin-left:auto}
+.day.today{box-shadow:inset 0 3px 0 var(--accent)}
+.day.today.picked{box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 2px var(--accent)}
+.day.today.begin{box-shadow:inset 0 3px 0 var(--accent),inset 3px 0 0 var(--event-scheduled)}
+.day.today.finish{box-shadow:inset 0 3px 0 var(--accent),inset -3px 0 0 var(--event-scheduled)}
+.day.today.begin.finish{box-shadow:inset 0 3px 0 var(--accent),inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled)}
+.fallback{max-width:82ch}.fallback h2{font-size:1.35rem;margin-top:1.6em}.fallback li{max-width:78ch;margin-bottom:.35em}
+dialog:has(#feedback:not(:empty)){scroll-padding-bottom:9rem}
+@media(prefers-reduced-data:reduce){.hero:before{background-image:url(assets/eksplora-800.svg)}}
+@media(forced-colors:active){.day.today:not(.picked){outline:2px dashed CanvasText;outline-offset:-4px}.segtrack .segfill.seg-unsched{background:Canvas;border:1px solid CanvasText}.calendar .ib,.modalbar .ib{border:1px solid ButtonText}}
+@media print{.leader-bottom .txt{display:inline-flex!important;min-height:0;color:#14213d}.leader-bottom .txt svg{display:none}}
+
+/* v69 */
+.day.today.tone-scheduled.begin{box-shadow:inset 3px 0 0 var(--event-scheduled),inset 0 3px 0 var(--accent)}
+.day.today.tone-scheduled.finish{box-shadow:inset -3px 0 0 var(--event-scheduled),inset 0 3px 0 var(--accent)}
+.day.today.tone-scheduled.begin.finish{box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled),inset 0 3px 0 var(--accent)}
+.segtrack .segfill.seg-year{background:color-mix(in srgb,var(--ink) 70%,var(--bg))}
+.strip-caption{font-size:.82rem;margin:14px 0 6px}
+.yearstrip,.statusbar{margin-top:0}
+.monthcell .n-opt{text-decoration:underline dashed 1px;text-underline-offset:3px}
+.monthcell .n-postponed{text-decoration:underline double 1px;text-underline-offset:3px}
+
+/* v70 */
+:root[data-mode='dark']{--soft:#1a2f52}
+html[data-mode="dark"] .segtrack .segfill.seg-unsched{background:color-mix(in srgb,var(--muted) 75%,var(--bg))}
+html:not([data-mode="dark"]) .segtrack .segfill.seg-year{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+@media(max-width:370px){.dateopt{font-size:.72rem}}
+@media(hover:hover){.ib[aria-disabled="true"]:hover{background:transparent}}
+@media(prefers-reduced-data:reduce){.hero:before{background-image:none}}
+@media(forced-colors:active){html .segtrack .segfill.seg-year{background:Canvas;background-image:none;border:1px solid CanvasText;box-sizing:border-box}}
+
+.calgrid .day.has.begin:not(.today){box-shadow:inset 2px 0 0 var(--bg)}
+.calgrid .day.has.finish:not(.today){box-shadow:inset -2px 0 0 var(--bg)}
+button.event.tone-scheduled .datebox{background:color-mix(in srgb,var(--event-scheduled) 10%,var(--soft));border-left:3px solid var(--event-scheduled)}
+
+/* v72 */
+.calgrid .day.has.tone-scheduled.begin:not(.today):not(.picked){box-shadow:inset 3px 0 0 var(--event-scheduled)}
+.calgrid .day.has.tone-scheduled.finish:not(.today):not(.picked){box-shadow:inset -3px 0 0 var(--event-scheduled)}
+.calgrid .day.has.tone-scheduled.begin.finish:not(.today):not(.picked){box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled)}
+@media(hover:hover){button.event.tone-scheduled:hover .datebox{background:color-mix(in srgb,var(--event-scheduled) 20%,var(--soft))}}
+@media(forced-colors:active){button.event.tone-scheduled .datebox{border-color:ButtonText}}
+@media(max-width:60rem){body.menu .navlinks{max-height:calc(100dvh - var(--head))}}
+@media print{html:has(body.menu),body:has(dialog[open]){overflow:visible!important}body.menu .navlinks{display:none!important}.orgchart article:first-child:after,.orgchart article:not(:first-child):before,.orgchart article:last-child:before{display:none!important;content:none!important}}
+
+/* v73 */
+.calgrid .day.has.tone-scheduled.picked.begin{box-shadow:inset 3px 0 0 var(--event-scheduled),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-scheduled.picked.finish{box-shadow:inset -3px 0 0 var(--event-scheduled),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-scheduled.picked.begin.finish{box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled),inset 0 0 0 2px var(--accent)}
+.calgrid .day.today.picked.begin{box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-scheduled.today.picked.begin{box-shadow:inset 3px 0 0 var(--event-scheduled),inset 0 3px 0 var(--accent),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-scheduled.today.picked.finish{box-shadow:inset -3px 0 0 var(--event-scheduled),inset 0 3px 0 var(--accent),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-scheduled.today.picked.begin.finish{box-shadow:inset 3px 0 0 var(--event-scheduled),inset -3px 0 0 var(--event-scheduled),inset 0 3px 0 var(--accent),inset 0 0 0 2px var(--accent)}
+
+/* v74 */
+.calgrid .day.today.tone-option.begin,.calgrid .day.today.tone-postponed.begin{box-shadow:inset 0 3px 0 var(--accent),inset 2px 0 0 var(--bg)}
+.calgrid .day.today.tone-option.finish,.calgrid .day.today.tone-postponed.finish{box-shadow:inset 0 3px 0 var(--accent),inset -2px 0 0 var(--bg)}
+.calgrid .day.today.tone-option.begin.finish,.calgrid .day.today.tone-postponed.begin.finish{box-shadow:inset 0 3px 0 var(--accent),inset 2px 0 0 var(--bg),inset -2px 0 0 var(--bg)}
+.calgrid .day.has.tone-option.picked.begin,.calgrid .day.has.tone-postponed.picked.begin{box-shadow:inset 2px 0 0 var(--bg),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-option.picked.finish,.calgrid .day.has.tone-postponed.picked.finish{box-shadow:inset -2px 0 0 var(--bg),inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-option.picked.begin.finish,.calgrid .day.has.tone-postponed.picked.begin.finish{box-shadow:inset 2px 0 0 var(--bg),inset -2px 0 0 var(--bg),inset 0 0 0 2px var(--accent)}
+.monthcell:focus-visible,.statusseg:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--star,#f2b705) 55%,transparent)}
+@media(hover:hover){button.event.tone-option:hover .datebox{background:color-mix(in srgb,var(--event-option) 20%,var(--soft))}button.event.tone-postponed:hover .datebox{background:color-mix(in srgb,var(--event-postponed) 20%,var(--soft))}}
+html[data-mode="dark"] .datepanel .dot.legendcell.tone-scheduled{background:color-mix(in srgb,var(--event-scheduled) 25%,var(--bg))}
+html[data-mode="dark"] .datepanel .dot.legendcell.tone-option{background:color-mix(in srgb,var(--event-option) 25%,var(--bg))}
+html[data-mode="dark"] .datepanel .dot.legendcell.tone-postponed{background:color-mix(in srgb,var(--event-postponed) 25%,var(--bg))}
+@media(min-width:341px) and (max-width:343px){.agenda-cal{width:calc(100% + 28px);margin-inline:-14px}.agenda-cal .calendar{padding-inline:0}}
+html[data-save-data="1"] .hero:before{background-image:none}
+@media print{@page{@bottom-right{content:"Halaman " counter(page) " dari " counter(pages);font-size:9pt;color:#444}}}
+
+/* v75 */
+.calgrid .day.has.tone-option.picked.begin,.calgrid .day.has.tone-postponed.picked.begin,.calgrid .day.has.tone-option.picked.finish,.calgrid .day.has.tone-postponed.picked.finish,.calgrid .day.has.tone-option.picked.begin.finish,.calgrid .day.has.tone-postponed.picked.begin.finish{box-shadow:inset 0 0 0 2px var(--accent)}
+.calgrid .day.has.tone-option.today.picked.begin,.calgrid .day.has.tone-postponed.today.picked.begin,.calgrid .day.has.tone-option.today.picked.finish,.calgrid .day.has.tone-postponed.today.picked.finish,.calgrid .day.has.tone-option.today.picked.begin.finish,.calgrid .day.has.tone-postponed.today.picked.begin.finish{box-shadow:inset 0 3px 0 var(--accent),inset 0 0 0 2px var(--accent)}
+@media(min-width:341px) and (max-width:343px){.agenda-cal .calendar{width:100%;margin-inline:0}.agenda-cal .calendar .bar,.agenda-cal .calendar .legend,.agenda-cal .calendar .calnote{padding-inline:14px}}
+button.event.tone-option .datebox{background:color-mix(in srgb,var(--event-option) 10%,var(--soft))}
+button.event.tone-postponed .datebox{background:color-mix(in srgb,var(--event-postponed) 10%,var(--soft))}
+@media print{@page{@bottom-right{content:none}@top-right{content:"Halaman " counter(page) " dari " counter(pages);font-size:9pt;color:#444}}}
+
+/* v76 */
+.monthcell.zero:not(.active):not(:hover):not(:focus-visible){border-color:var(--line-control)}
+@media(forced-colors:active){header :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:Highlight;box-shadow:none}.segfill.seg-year{background:Canvas;border:1px dotted CanvasText}}
+@media print{*:focus-visible,.card:has(.cardlink:focus-visible),.progrow:has(.cardlink:focus-visible){outline:none!important;box-shadow:none!important}.progrow:hover{background:transparent}}
+
+/* v77 */
+.unitlabel{font-weight:700;color:var(--muted);align-self:center}
+@media print{.leader-bottom .txt{text-decoration:none;color:#14213d}}
+
+/* v78 */
+.event.tone-option .datebox{border-width:2px}
+.progindex{border-top:0}
+.segtrack .segfill.seg-opt.pw2{background-image:none}
+
+/* v79 */
+.monthbars{width:fit-content;margin-inline:auto}
+.seglabel-opt{text-decoration:underline dashed 1px;text-underline-offset:3px}
+.seglabel-postponed{text-decoration:underline double 1px;text-underline-offset:3px}
+@media(min-width:440px) and (max-width:480px){.agenda-filters{grid-template-columns:1fr 1fr!important}}
+input[type="search"]::-webkit-search-cancel-button{width:44px;height:44px}
+@media(forced-colors:active){html .segtrack .segfill.seg-year{border:1px dotted CanvasText;background:Canvas}}
+@media(min-width:981px) and (max-width:1100px) and (max-resolution:1.5dppx){.hero:before{background-image:url("assets/eksplora-800.svg")}}
+@media print{.cardlink{cursor:default;text-decoration:none}}
+
+/* v80 */
+.monthcell .n-zero{color:var(--muted)}
+.legend .dot.legendcell.tone-option,.datepanel .dot.legendcell.tone-option{border-inline:2px dashed var(--event-option)}
+@media print{:root,:root[data-mode='dark']{--line:#9fb0c6}}
+
+/* v81: print dark reset, begin dot off, forced-colors today picked */
+@media print{:root[data-mode='dark']{--surface:#fff;--soft:#f4f7fc;--muted:#52627d;--line:#9fb0c6;color-scheme:light}}
+.calgrid .day.has.begin:after{display:none}
+@media(forced-colors:active){.calgrid .day.today.picked{outline:3px dashed HighlightText;outline-offset:-6px}}
+
+/* v82: forced-colors picked, print contrast line, print home spacing, reduced-data cascade */
+@media(forced-colors:active){.calgrid button.day.picked{background:Highlight;color:HighlightText}.calgrid .day.today.picked{outline:3px dashed HighlightText;outline-offset:-6px}.calgrid .day.picked:focus-visible,.calgrid .day.today:focus-visible{outline:3px solid HighlightText;outline-offset:-3px}}
+@media print{:root[data-mode='dark']{--line-control:#5b6b80}body.home .section{padding-block:18px 0}}
+@media(prefers-reduced-data:reduce){.hero:before{background-image:none}}
+
+/* v83: forced-colors today focus */
+@media(forced-colors:active){.calgrid .day.today:not(.picked):focus-visible{outline:3px solid Highlight;outline-offset:-3px}}
+
+/* v84: print sr-only notes, forced-colors today focus pembeda */
+@media print{#yearstrip-note,#statusbar-note{display:none!important}}
+@media(forced-colors:active){.calgrid .day.today:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}}
+
+/* v85: legenda today, fokus today normal */
+.legend .dot.legendcell.tone-today{background:var(--surface);border:1px solid var(--line-control);box-shadow:inset 0 3px 0 var(--accent)}
+.calgrid .day.today:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+@media(forced-colors:active){.legend .dot.legendcell.tone-today{border:1px solid CanvasText;box-shadow:none;outline:2px dashed CanvasText;outline-offset:-4px}}
+
+/* v86 fan-in */
+#feedback:not(:empty){left:auto;transform:none;width:auto;max-width:min(90vw,calc(100% - 24px));margin-inline:auto}
+#modalTitle:focus-visible{outline:none;box-shadow:none}
+.calendar .ib{background:transparent}
+.calendar .ib:hover{background:var(--soft)}
+@media(min-width:761px) and (max-width:1100px){.progrow{grid-template-columns:minmax(0,1fr) minmax(0,52%)!important}.progmeta{max-width:560px}}
+@media(forced-colors:active){#modalTitle:focus-visible{outline:none}}
+
+/* v87 fan-in */
+#feedback:not(:empty){width:fit-content}
+#modalTitle:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+@media(forced-colors:active){#modalTitle:focus-visible{outline:3px solid Highlight;outline-offset:3px}}
+@media(min-width:761px) and (max-width:1100px){.progrow{grid-template-columns:minmax(0,1fr) minmax(0,38%)!important}}
+@media(min-width:761px) and (max-width:860px){.split{grid-template-columns:1fr}.agenda-split .agenda-main,.agenda-split .agenda-cal{grid-column:1;grid-row:auto}.sticky{position:static}}
+@media(hover:hover){.calendar .ib:not(.is-disabled):hover{background:var(--soft)}}
+@media(hover:none){.calendar .ib:hover{background:transparent}.calgrid button.day:hover:not(.picked){outline:none}}
+@media print and (min-width:761px){.progrow{grid-template-columns:minmax(0,1fr) minmax(0,38%)!important}.progmeta{grid-column:2}}
+
+/* v88 fan-in */
+@media(min-width:761px) and (max-width:860px){.agenda-split .agenda-cal{width:min(440px,100%);justify-self:start}}
+@media screen and (min-width:761px) and (max-width:1100px){.progrow{padding-right:30px}.progmeta>svg{position:absolute;right:4px;top:15px}}
+#modalTitle:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 5px var(--star)}
+@media(forced-colors:active){#modalTitle:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}}
+.calendar .ib.is-disabled:hover{background:transparent;cursor:default}
+@media(hover:none){.calgrid button.day:hover:not(.picked):not(:focus-visible){outline:none}}
+summary h2{font:inherit;margin:0;display:inline}
+@media print and (min-width:560px){.progrow{grid-template-columns:minmax(0,1fr) minmax(0,38%)!important}.progmeta{grid-column:2}}
+
+/* v89 fan-in */
+@media print and (min-width:560px){.progmeta{grid-column:2!important;justify-content:flex-end}}
+@media(min-width:761px) and (max-width:860px){.yearstrip{grid-template-columns:repeat(12,1fr)!important}.agenda-filters{grid-template-columns:1fr 1fr!important}}
+@media(hover:none){.monthcell:hover:not(.active):not(:active),.statusseg:hover:not(.active):not(:active){background:inherit}.monthcell:not(.zero):hover,.statusseg:hover{color:var(--ink)}.monthcell.zero:hover{color:var(--muted);border-color:var(--line-control)}.chip:hover:not(.active),.btn.alt:hover:not(:disabled),.ib:hover:not(:disabled){border-color:var(--line-control)}}
+@media(min-width:481px) and (max-width:660px){.statusbar{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:661px) and (max-width:720px){.statusbar{grid-template-columns:repeat(4,1fr)}.statusbar .statusseg:last-child:nth-child(odd){grid-column:auto}}
+dialog .gal{width:min(100%,340px,max(120px,calc((90dvh - 250px)*640/656)))}
+@media print{details::details-content{content-visibility:visible}}
+
+/* v90 fan-in */
+@media(forced-colors:active){.progrow{border:none;border-bottom:1px solid CanvasText}.segtrack{height:10px}}
+@media print{.orgchart article:first-child{margin-inline:auto}}
+@media(max-width:319px){.calgrid button.day{min-width:0}}
+
+/* v91 fan-in */
+.deptgrid .bottom{flex-wrap:nowrap}.deptgrid .bottom>svg{flex:none}
+@media print{.galgrid .gal{width:min(100%,180px);margin-inline:0}}
+
+/* v92 swarm */
+.deptgrid .bottom{align-items:flex-end}.deptgrid .bottom>svg{margin-bottom:2px}.gal-clean{aspect-ratio:640/602}
+@media(max-width:640px){.program-filters{grid-template-columns:1fr!important}}
+
+/* v93 swarm */
+@media(min-width:1101px){.progrow{grid-template-columns:minmax(0,1fr) minmax(0,38%)!important}}
+@media(max-width:1280px){.program-filters .chip{justify-self:start;align-self:end;max-width:100%}}
+@media print{.deptgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deptgrid>*{margin-top:0}}
+
+/* v94 swarm */
+@media screen and (min-width:761px){.progrow{padding-right:30px}.progmeta>svg{position:absolute;right:4px;top:15px}}
+.card .eyeline{flex-wrap:nowrap}
+/* v105 swarm */
+@media screen and (max-width:900px){.orgchart{grid-template-columns:1fr;gap:14px;max-width:680px;margin-inline:auto}.orgchart article:first-child{width:100%}.orgchart article:nth-child(n):before,.orgchart article:first-child:after{display:none}}
+@media print{.grid.deptgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid.deptgrid>*{margin-top:0}}
+
+/* v95 swarm */
+.calgrid{align-content:start}
+@media(min-width:761px){.grid .eyeline{line-height:1.3}}
+/* 18px = gap 16px + dua border kartu 1px, persen mengacu padding box */
+.orgchart article:not(:first-child):not(:last-child):before{width:calc(100% + 18px)}
+
+/* v96 swarm */
+@media print{.orgchart article:first-child{width:min(100%,510px);margin-inline:auto}}
+
+/* v97 swarm */
+@media(forced-colors:active){html .segtrack .segfill.seg-opt{background:Highlight;border:1px dashed CanvasText}}
+
+/* v98 swarm */
+@media(forced-colors:active){html .segtrack .segfill.seg-opt{background:Canvas;border:2px dashed CanvasText;min-width:10px}html .segtrack .segfill.seg-year{background:Canvas;border:2px dotted CanvasText;min-width:10px}html .segtrack .segfill.seg-unsched{background:GrayText}}
+@media(max-width:1120px){.yearstrip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* v100 swarm */
+@media(max-width:1100px){.hero .herostatus{background:rgba(2,18,56,.72);border-left:3px solid #f2b705;padding:10px 12px;border-radius:0 8px 8px 0;opacity:1;font-size:.95rem;max-width:min(100%,603px)}}
+@media(prefers-reduced-transparency:reduce){@media(max-width:1100px){.hero .herostatus{background:#021238}}}
+@media(min-width:401px) and (max-width:860px){.agenda-split .agenda-cal{width:min(440px,100%);justify-self:center}}
+
+/* v101 swarm */ /* lebar wrap monoton di batas 580 dan 1100 */
+
+/* v102 swarm */
+.search-wrap{display:grid;gap:4px;width:100%;min-width:0}.search-cap{font-size:.78rem;line-height:1.35;color:var(--muted)}
+
+/* v103 swarm */
+/* v104 swarm */
+.program-filters .search-wrap{position:relative}.program-filters .search-cap{position:absolute;right:0;bottom:calc(100% + 4px);max-width:55%;white-space:normal;text-align:right}
+
+/* v106 swarm */
+@media(min-width:581px) and (max-width:760px){.hero .btn{flex:0 1 auto}}
+@media(min-width:885px) and (max-width:910px){.agenda-filters{grid-template-columns:1fr 1fr!important}}
